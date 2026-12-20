@@ -6,6 +6,7 @@ date:       2024-04-10
 author:     LXG
 header-img: img/post-bg-electronics.jpg
 catalog: true
+series: rockchip-bsp
 tags:
     - Rockchip
     - 驱动

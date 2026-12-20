@@ -9,19 +9,14 @@ header-img: "img/post-bg-rwd.jpg"
 {% assign featured_posts = site.posts | where: "featured", true %}
 <div class="featured-index">
 {% if featured_posts.size == 0 %}
-    <p class="featured-empty">暂无精选文章。在文章 front matter 中添加 <code>featured: true</code> 和 <code>type: ...</code> 即可显示在这里。</p>
+    <p class="featured-empty">暂无精选文章。</p>
 {% else %}
     {% assign types = "source-analysis|troubleshooting|project|ai-practice|tutorial|other" | split: "|" %}
     {% assign type_names = "源码与系统分析|问题排查|工程项目|AI 实践|教程|其他" | split: "|" %}
     {% for t in types %}
         {% assign idx = forloop.index0 %}
         {% if t == "other" %}
-            {% assign group = "" | split: "" %}
-            {% for p in featured_posts %}
-                {% unless p.type == "source-analysis" or p.type == "troubleshooting" or p.type == "project" or p.type == "ai-practice" or p.type == "tutorial" %}
-                    {% assign group = group | push: p %}
-                {% endunless %}
-            {% endfor %}
+            {% assign group = featured_posts | where_exp: "p", "p.type != 'source-analysis' and p.type != 'troubleshooting' and p.type != 'project' and p.type != 'ai-practice' and p.type != 'tutorial'" %}
         {% else %}
             {% assign group = featured_posts | where: "type", t %}
         {% endif %}
@@ -34,7 +29,7 @@ header-img: "img/post-bg-rwd.jpg"
                     <a class="featured-title" href="{{ p.url | prepend: site.baseurl }}">{{ p.title }}</a>
                     <span class="featured-date">{{ p.date | date: "%Y-%m-%d" }}</span>
                     {% if p.featured_reason %}<div class="featured-reason">{{ p.featured_reason }}</div>{% endif %}
-                    {% if p.description %}<div class="featured-desc">{{ p.description }}</div>{% endif %}
+                    {% if p.description %}<div class="featured-desc">{{ p.description }}</div>{% elsif p.subtitle %}<div class="featured-desc">{{ p.subtitle }}</div>{% endif %}
                     <div class="featured-tags">{% for tag in p.tags %}<span>{{ tag }}</span>{% endfor %}</div>
                 </li>
                 {% endfor %}

@@ -1,0 +1,173 @@
+---
+layout: default
+title: "归档"
+description: "全部文章按年月归档"
+permalink: /archive/
+---
+
+<!-- Page Header -->
+<header class="intro-header" style="background-image: url('{{ site.baseurl }}/img/post-bg-rwd.jpg')">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <div class="site-heading">
+                    <h1>归档</h1>
+                    <span class="subheading">{{ site.posts | size }} 篇文章 · 按年月浏览</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<div class="container">
+    <div class="row">
+        <!-- 左侧文章列表 -->
+        <div class="col-lg-8 col-md-8">
+
+            <!-- 按年份分组 -->
+            {% assign postsByYear = site.posts | group_by_exp:"post", "post.date | date: '%Y'" %}
+            {% for year in postsByYear %}
+            <div class="archive-year" id="year-{{ year.name }}">
+                <h2 class="archive-year-header">
+                    <i class="fa fa-calendar"></i> {{ year.name }}
+                    <span class="archive-year-count"> ({{ year.items | size }} 篇)</span>
+                </h2>
+
+                <!-- 按月份分组 -->
+                {% assign postsByMonth = year.items | group_by_exp:"post", "post.date | date: '%m'" %}
+                {% for month in postsByMonth %}
+                <div class="archive-month" id="month-{{ year.name }}-{{ month.name }}">
+                    <h3 class="archive-month-header">
+                        <i class="fa fa-calendar-o"></i> {{ month.name }} 月
+                    </h3>
+
+                    {% for post in month.items %}
+                    <div class="post-card">
+                        <a href="{{ post.url | prepend: site.baseurl }}" class="post-card-link">
+                            <div class="post-card-content">
+                                <h4 class="post-card-title">{{ post.title }}</h4>
+                                {% if post.subtitle %}
+                                <p class="post-card-subtitle">{{ post.subtitle }}</p>
+                                {% endif %}
+                                {% if post.tags.size > 0 %}
+                                <div class="post-card-tags">
+                                    {% for tag in post.tags limit:3 %}
+                                    <span class="post-tag">{{ tag }}</span>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                                <div class="post-card-meta">
+                                    <span><i class="fa fa-calendar"></i> {{ post.date | date: "%Y-%m-%d" }}</span>
+                                    {% if post.author %}
+                                    <span><i class="fa fa-user"></i> {{ post.author }}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="post-card-arrow">
+                                <i class="fa fa-arrow-right"></i>
+                            </div>
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+            </div>
+            <hr style="margin: 40px 0;">
+            {% endfor %}
+        </div>
+
+        <!-- 右侧月份导航 -->
+        <div class="col-lg-4 col-md-4">
+            <div class="sidebar-module month-navigation-wrap">
+                <h4 class="month-nav-title">
+                    <i class="fa fa-list"></i> 快速导航
+                </h4>
+                <div class="month-navigation">
+                    {% assign postsByYear = site.posts | group_by_exp:"post", "post.date | date: '%Y'" %}
+                    {% for year in postsByYear %}
+                    <div class="year-nav">
+                        <h5 class="year-nav-title">
+                            <i class="fa fa-calendar"></i> <a href="#year-{{ year.name }}">{{ year.name }}</a>
+                        </h5>
+                        {% assign postsByMonth = year.items | group_by_exp:"post", "post.date | date: '%m'" %}
+                        <ul class="month-nav-list">
+                            {% for month in postsByMonth %}
+                            <li>
+                                <a href="#month-{{ year.name }}-{{ month.name }}" class="month-link">
+                                    <i class="fa fa-angle-right"></i> {{ month.name }} 月
+                                    <span class="month-nav-count">({{ month.items | size }})</span>
+                                </a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const monthLinks = document.querySelectorAll('.month-link');
+
+    monthLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+            if (!targetElement) return;
+
+            monthLinks.forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+
+            const offsetTop = targetElement.getBoundingClientRect().top + window.scrollY - 80;
+            window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+        });
+    });
+
+    // 滚动高亮当前月份: 缓存 offsetTop, 避免滚动时反复触发布局计算
+    const months = Array.prototype.slice.call(document.querySelectorAll('.archive-month'));
+    let isScrolling = false;
+    let scrollTicking = false;
+
+    function updateOffsets() {
+        months.forEach(function(m) { m.dataset.offsetTop = m.offsetTop; });
+    }
+
+    function highlight() {
+        const scrollPosition = window.scrollY + 150;
+        for (let i = 0; i < months.length; i++) {
+            const monthTop = Number(months[i].dataset.offsetTop);
+            const monthBottom = monthTop + months[i].offsetHeight;
+            if (scrollPosition >= monthTop && scrollPosition < monthBottom) {
+                const href = '#' + months[i].id;
+                monthLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === href));
+                break;
+            }
+        }
+    }
+
+    updateOffsets();
+    window.addEventListener('resize', updateOffsets);
+    window.addEventListener('load', updateOffsets);
+
+    window.addEventListener('scroll', function() {
+        if (isScrolling || scrollTicking) return;
+        scrollTicking = true;
+        window.requestAnimationFrame(function() {
+            scrollTicking = false;
+            highlight();
+        });
+    });
+
+    monthLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            isScrolling = true;
+            setTimeout(() => { isScrolling = false; }, 1000);
+        });
+    });
+});
+</script>

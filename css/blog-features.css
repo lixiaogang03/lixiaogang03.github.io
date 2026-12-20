@@ -608,3 +608,62 @@
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 16px; }
 .lightbox-overlay { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.85); cursor: zoom-out; outline: none; }
 .lightbox-overlay img { max-width: 95vw; max-height: 95vh; cursor: zoom-out; }
+
+/* ===== 首页 / 归档页 文章卡片与月份导航 ===== */
+.post-card { background: #fff; border-radius: 12px; padding: 25px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); transition: all 0.3s ease; border-left: 4px solid #0085a1; }
+.post-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); border-left-color: #667eea; }
+.post-card-link { text-decoration: none; color: inherit; display: flex; justify-content: space-between; align-items: center; }
+.post-card-content { flex: 1; }
+.post-card-title { margin: 0 0 10px 0; color: #333; font-size: 20px; font-weight: bold; transition: color 0.3s; }
+.post-card:hover .post-card-title { color: #0085a1; }
+.post-card-subtitle { margin: 0 0 15px 0; color: #666; font-size: 15px; font-weight: normal; }
+.post-card-tags { margin-bottom: 15px; }
+.post-tag { display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; padding: 4px 12px; border-radius: 15px; font-size: 12px; margin-right: 8px; margin-bottom: 5px; }
+.post-card-meta { display: flex; flex-wrap: wrap; gap: 15px; color: #999; font-size: 13px; }
+.post-card-meta i { margin-right: 5px; color: #0085a1; }
+.post-card-arrow { color: #0085a1; font-size: 24px; opacity: 0; transform: translateX(-10px); transition: all 0.3s; }
+.post-card:hover .post-card-arrow { opacity: 1; transform: translateX(0); }
+
+.home-section-title { border-bottom: 2px solid #0085a1; padding-bottom: 10px; margin-bottom: 20px; color: #0085a1; }
+.home-more { margin: 24px 0 40px; text-align: center; }
+.home-more-link { display: inline-block; padding: 10px 22px; background: #0085a1; color: #fff; border-radius: 6px; text-decoration: none; }
+.home-more-link:hover { color: #fff; opacity: .9; text-decoration: none; }
+.sidebar-module { background: #f9f9f9; padding: 20px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); }
+.home-sidebar { position: sticky; top: 80px; }
+.month-nav-title { border-bottom: 2px solid #0085a1; padding-bottom: 10px; margin-bottom: 15px; }
+.home-years-title { margin-top: 20px; }
+.home-quick-links, .home-year-list { list-style: none; padding-left: 0; margin: 0; }
+.home-quick-links li { margin-bottom: 10px; }
+.home-quick-links a { color: #555; text-decoration: none; }
+.home-quick-links a:hover { color: #0085a1; }
+.home-quick-links i { color: #0085a1; width: 18px; }
+.home-year-list li { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed #e5e5e5; }
+.home-year-list a { color: #555; }
+.home-year-list a:hover { color: #0085a1; }
+.month-nav-count { color: #999; font-size: 12px; }
+
+.archive-year-header { border-bottom: 2px solid #0085a1; padding-bottom: 10px; margin-bottom: 20px; color: #0085a1; }
+.archive-year-count { font-size: 16px; color: #999; }
+.archive-month-header { color: #0085a1; margin-top: 25px; margin-bottom: 15px; }
+.month-navigation-wrap { position: sticky; top: 80px; }
+.year-nav { margin-bottom: 15px; }
+.year-nav-title { color: #0085a1; margin-bottom: 10px; font-weight: bold; }
+.year-nav-title a { color: inherit; }
+.month-nav-list { list-style: none; padding-left: 10px; margin: 0; }
+.month-nav-list li { margin-bottom: 8px; }
+.month-link { color: #666; text-decoration: none; display: block; padding: 5px 10px; border-radius: 3px; transition: all 0.3s; }
+.month-link:hover { background-color: #f5f5f5; color: #0085a1; padding-left: 15px; }
+.month-link.active { background-color: #0085a1; color: #fff; }
+.month-link.active .month-nav-count { color: #e8f6f8; }
+
+.series-nav-details { margin-bottom: 10px; }
+.series-nav-details summary { cursor: pointer; color: #0085a1; }
+.series-subtitle { color: #888; font-size: 13px; }
+
+@media (max-width: 991px) {
+    .home-sidebar, .month-navigation-wrap { position: relative; top: 0; margin-top: 30px; }
+}
+@media (max-width: 768px) {
+    .post-card { padding: 20px; }
+    .post-card-arrow { display: none; }
+}

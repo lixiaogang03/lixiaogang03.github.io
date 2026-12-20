@@ -1,17 +1,16 @@
 # 系列定义。文章 front matter 中设置 `series: <key>` 即可加入该系列。
-# TODO(站长): 补充每个系列的导读 (intro)。
 android-framework:
   title: "Android 系统与 Framework"
-  intro: "TODO: 一两句话说明这个系列解决什么问题、推荐阅读顺序、前置知识。"
+  intro: "Android 系统服务与源码分析：属性系统、权限、AppOps、网络共享、存储与电量等，按 Service 逐个拆解，适合系统定制与问题排查。"
 rockchip-bsp:
   title: "Rockchip / Allwinner BSP 与固件"
-  intro: "TODO: 一两句话导读。"
+  intro: "RK3568 / RK3588 / RK3399 平台的移植笔记：设备树、外设驱动、Ubuntu 与 Buildroot 固件，以及平台常见问题。"
 ros2-robot:
   title: "ROS2 与无人车"
-  intro: "TODO: 一两句话导读。"
+  intro: "从 ROS2 基础与仿真环境，到 RtabMap SLAM、导航、底盘与传感器的完整学习路径，记录无人车方案的落地过程。"
 ai-practice:
   title: "AI 与大模型实践"
-  intro: "TODO: 一两句话导读。"
+  intro: "深度学习基础（注意力机制、Transformer、RNN）到大模型本地部署、机器人模型实践的系列笔记。"
 linux-driver:
   title: "Linux 与驱动"
-  intro: "TODO: 一两句话导读。"
+  intro: "Linux 内核子系统、驱动调试与板级适配：时钟、看门狗、I2C、USB 转串口、音频与显示等。"

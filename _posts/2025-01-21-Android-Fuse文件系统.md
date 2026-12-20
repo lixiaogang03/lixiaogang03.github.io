@@ -6,6 +6,7 @@ date:       2025-01-21
 author:     LXG
 header-img: img/post-bg-xiaomi.jpg
 catalog: true
+series: android-framework
 tags:
     - Android
 ---

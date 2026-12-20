@@ -67,14 +67,17 @@ The site automatically deploys to GitHub Pages when pushing to the `master` bran
   - `blog-features.js`: Hand-maintained feature bundle (search overlay, code-block copy button, like button, back-to-top); reads `window.__BLOG__` (baseurl/version) injected by `footer.html`
 
 ### Key Features
+- **Home / Archive**: Homepage renders only the latest 20 posts; the full year/month directory lives at `archive/index.html` (`/archive/`). Keep heavy archive markup out of `index.html`
+- **Series**: `_data/series.yml` defines series (`title` + `intro`); posts join a series with `series: <key>` in front matter. `/series/` lists all series, and posts show a series nav with prev/next (`_includes/series-nav.html`)
+- **Featured**: `/featured/` groups posts with `featured: true` by `type` (`source-analysis|troubleshooting|project|ai-practice|tutorial|other`); optional `featured_reason` is shown under the title
 - **Giscus Comments**: GitHub Discussions-based comments (configured under `giscus:` in `_config.yml`)
 - **Like System**: One-way like button (like once per browser, cannot un-like) with a real global count via the free CountAPI service (`https://countapi.mileshilliard.com`, key format `lxgblog_like_<djb2 hash of post URL>`); per-browser liked flag and a cached last-seen count live in `localStorage` (in `js/blog-features.js`). The upstream service is slow/flaky, so the code request-times-out at 8s, retries once only on explicit failures (a timed-out `hit` may already have counted), gives optimistic feedback and rolls it back on failure
 - **Side Catalog**: Auto-generated table of contents for posts with `catalog: true`
 - **Tag System**: Featured tags on homepage and dedicated tags page
-- **Search**: Title/tag search via SimpleJekyllSearch and `search.json`
+- **Search**: Title/tag/subtitle search via SimpleJekyllSearch and `search.json`
 - **Code Blocks**: Language label + copy button enhancement
 - **Back to Top**: Floating button with scroll progress ring
-- **SEO**: Open Graph/Twitter Card meta in `_includes/head.html`, JSON-LD in `post.html`, `sitemap.xml` + `robots.txt`
+- **SEO**: Open Graph/Twitter Card meta in `_includes/head.html`, single JSON-LD `BlogPosting` block in `_layouts/post.html`, `sitemap.xml` + `robots.txt`
 - **PWA Support**: Progressive web app with service worker (`sw.js`)
 
 ## Working with Content
@@ -91,6 +94,10 @@ date: YYYY-MM-DD
 author: LXG
 header-img: img/post-bg-image.jpg
 catalog: true
+series: android-framework   # optional: key defined in _data/series.yml
+featured: true              # optional: show on /featured/
+type: tutorial              # optional (with featured): source-analysis|troubleshooting|project|ai-practice|tutorial|other
+featured_reason: "一句话推荐理由"   # optional (with featured)
 mathjax: true   # optional: add ONLY if the post contains LaTeX math ($...$ / $$...$$)
 tags:
     - Tag1
@@ -114,14 +121,19 @@ Edit the navigation bar in `_includes/nav.html`. The footer links are in `_inclu
 - **Navigation**: Nav links are an explicit whitelist in `_config.yml` (`nav_links`); add new pages there, they no longer auto-appear
 - **Comments**: Giscus comments are tied to GitHub Discussions in this repository
 - **MathJax**: Disabled site-wide (`mathjax: false`); enable per post with `mathjax: true`
-- **Analytics**: Baidu Analytics tracking ID is configured (ID: 48fe9730565c2edaf9f27e1ecbfcb514)
-- **Pagination**: Set to 10 posts per page
+- **Analytics**: GA4 only; set `ga_measurement_id` in `_config.yml` (empty by default, script not loaded)
+- **Pagination**: `paginate: 10` is configured but the homepage is a custom latest-20 list, not jekyll-paginate
 - **Markdown Engine**: Uses kramdown with GFM (GitHub Flavored Markdown)
 - **Syntax Highlighting**: Uses rouge highlighter
 
+## Checks
+
+- `scripts/check_posts.py` validates front matter and image refs (new posts must have a 30-160 char `description`; modified old posts only warn). CI runs it plus `bundle exec jekyll build` on every push to `master` and on PRs (`.github/workflows/check.yml`)
+- `scripts/new_post.py` scaffolds a new post; `scripts/scan_secrets.py` scans for accidental secrets
+
 ## Dependencies
 
-- **Jekyll**: Static site generator (install via Ruby gems)
+- **Jekyll**: Static site generator (install via Ruby gems; `Gemfile` pins `github-pages`)
 - **Grunt**: Task runner for asset compilation (install via npm)
 - **Node Modules**: Bootstrap, Less compiler, jQuery (see `package.json`)
 
@@ -130,7 +142,8 @@ Edit the navigation bar in `_includes/nav.html`. The footer links are in `_inclu
 - `_config.yml`: Core site configuration
 - `CNAME`: Custom domain configuration for GitHub Pages (bare domain, no scheme)
 - `sw.js`: Service worker for PWA functionality
-- `search.json`: Search index template (title/url/date/tags)
+- `search.json`: Search index template (title/url/date/tags/description/series)
+- `_data/series.yml`: Series definitions (title/intro) used by `/series/` and the in-post series nav
 - `sitemap.xml` / `robots.txt`: SEO files (Liquid-generated sitemap; robots.txt points to it)
 - `js/blog-features.js` + `css/blog-features.css`: Custom feature bundle loaded on every page (referenced from `_includes/footer.html` and `_includes/head.html`)
 - `Gruntfile.js`: Asset build configuration (compiles `less/hux-blog.less` → `css/hux-blog.(min.)css`, uglifies `js/hux-blog.js`)

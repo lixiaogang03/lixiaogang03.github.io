@@ -6,6 +6,10 @@ date:       2020-12-21
 author:     LXG
 header-img: img/post-bg-android.jpg
 catalog: true
+series: android-framework
+featured: true
+type: source-analysis
+featured_reason: "Android 11 属性系统全链路，系统开发必备"
 tags:
     - Android
 ---

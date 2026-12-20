@@ -6,6 +6,10 @@ date:       2019-08-28
 author:     LXG
 header-img: img/post-bg-universe.jpg
 catalog: true
+series: android-framework
+featured: true
+type: source-analysis
+featured_reason: "Android StateMachine 状态机原理，Activity 与 WMS 的基础"
 tags:
     - Android
 ---

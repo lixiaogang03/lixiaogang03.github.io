@@ -6,6 +6,7 @@ date:       2026-04-27
 author:     LXG
 header-img: img/post-bg-board.jpg
 catalog: true
+series: ai-practice
 tags:
     - AI
 ---

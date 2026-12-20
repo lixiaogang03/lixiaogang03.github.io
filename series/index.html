@@ -6,7 +6,9 @@ permalink: /series/
 header-img: "img/post-bg-rwd.jpg"
 ---
 
+{% assign total_series_posts = site.posts | where_exp: "p", "p.series != nil and p.series != ''" | size %}
 <div class="series-index">
+    <p class="series-intro">共 {{ total_series_posts }} 篇系列文章，按主题组织，推荐按顺序阅读。</p>
 {% for entry in site.data.series %}
     {% assign key = entry[0] %}
     {% assign info = entry[1] %}
@@ -17,11 +19,11 @@ header-img: "img/post-bg-rwd.jpg"
         {% if list.size > 0 %}
         <ol class="series-list">
             {% for p in list %}
-            <li><a href="{{ p.url | prepend: site.baseurl }}">{{ p.title }}</a> <span class="series-date">{{ p.date | date: "%Y-%m-%d" }}</span></li>
+            <li><a href="{{ p.url | prepend: site.baseurl }}">{{ p.title }}</a>{% if p.subtitle %} <span class="series-subtitle">{{ p.subtitle }}</span>{% endif %} <span class="series-date">{{ p.date | date: "%Y-%m-%d" }}</span></li>
             {% endfor %}
         </ol>
         {% else %}
-        <p class="series-empty">该系列暂无文章。在文章 front matter 中添加 <code>series: {{ key }}</code> 即可加入。</p>
+        <p class="series-empty">该系列暂无文章。</p>
         {% endif %}
     </section>
 {% endfor %}

@@ -6,6 +6,7 @@ date:       2022-12-02
 author:     LXG
 header-img: img/post-bg-miui-ux.jpg
 catalog: true
+series: rockchip-bsp
 tags:
     - Rockchip
     - 驱动

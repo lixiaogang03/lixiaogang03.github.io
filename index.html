@@ -4,7 +4,7 @@ description: "Rome was not built in a day."
 ---
 
 <!-- Page Header -->
-<header class="intro-header" style="background-image: url('{{ site.baseurl }}/{% if page.header-img %}{{ site.header-img }}{% else %}{{ site.header-img }}{% endif %}')">
+<header class="intro-header" style="background-image: url('{{ site.baseurl }}/{{ site.header-img }}')">
     <div class="container">
         <div class="row">
             <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
@@ -20,297 +20,74 @@ description: "Rome was not built in a day."
 <!-- Main Content -->
 <div class="container">
     <div class="row">
-        <!-- 左侧文章列表 -->
+        <!-- 左侧: 最新文章 -->
         <div class="col-lg-8 col-md-8">
-
-            <!-- 按年份分组 -->
-            {% assign postsByYear = site.posts | group_by_exp:"post", "post.date | date: '%Y'" %}
-            {% for year in postsByYear %}
-            <div class="archive-year">
-                <h2 class="archive-year-header" style="border-bottom: 2px solid #0085a1; padding-bottom: 10px; margin-bottom: 20px;">
-                    <i class="fa fa-calendar"></i> {{ year.name }}
-                    <span style="font-size: 16px; color: #999;"> ({{ year.items | size }} 篇)</span>
-                </h2>
-
-                <!-- 按月份分组 -->
-                {% assign postsByMonth = year.items | group_by_exp:"post", "post.date | date: '%m'" %}
-                {% for month in postsByMonth %}
-                <div class="archive-month" id="month-{{ year.name }}-{{ month.name }}">
-                    <h3 style="color: #0085a1; margin-top: 25px; margin-bottom: 15px;">
-                        <i class="fa fa-calendar-o"></i> {{ month.name }} 月
-                    </h3>
-
-                    <!-- 文章列表 -->
-                    {% for post in month.items %}
-                    <div class="post-card">
-                        <a href="{{ post.url | prepend: site.baseurl }}" class="post-card-link">
-                            <div class="post-card-content">
-                                <h4 class="post-card-title">
-                                    {{ post.title }}
-                                </h4>
-                                {% if post.subtitle %}
-                                <p class="post-card-subtitle">
-                                    {{ post.subtitle }}
-                                </p>
-                                {% endif %}
-
-                                <!-- 文章标签 -->
-                                {% if post.tags.size > 0 %}
-                                <div class="post-card-tags">
-                                    {% for tag in post.tags limit:3 %}
-                                    <span class="post-tag">{{ tag }}</span>
-                                    {% endfor %}
-                                </div>
-                                {% endif %}
-
-                                <!-- 文章元信息 -->
-                                <div class="post-card-meta">
-                                    <span><i class="fa fa-calendar"></i> {{ post.date | date: "%Y-%m-%d" }}</span>
-                                    {% if post.author %}
-                                    <span><i class="fa fa-user"></i> {{ post.author }}</span>
-                                    {% endif %}
-                                    <span><i class="fa fa-book"></i> {{ post.content | strip_html | number_of_words | divided_by: 300 | plus: 1 }} 分钟</span>
-                                </div>
-                            </div>
-                            <div class="post-card-arrow">
-                                <i class="fa fa-arrow-right"></i>
-                            </div>
-                        </a>
+            <h2 class="home-section-title">
+                <i class="fa fa-clock-o"></i> 最新文章
+            </h2>
+            {% for post in site.posts limit: 20 %}
+            <div class="post-card">
+                <a href="{{ post.url | prepend: site.baseurl }}" class="post-card-link">
+                    <div class="post-card-content">
+                        <h4 class="post-card-title">{{ post.title }}</h4>
+                        {% if post.subtitle %}
+                        <p class="post-card-subtitle">{{ post.subtitle }}</p>
+                        {% endif %}
+                        {% if post.tags.size > 0 %}
+                        <div class="post-card-tags">
+                            {% for tag in post.tags limit:3 %}
+                            <span class="post-tag">{{ tag }}</span>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        <div class="post-card-meta">
+                            <span><i class="fa fa-calendar"></i> {{ post.date | date: "%Y-%m-%d" }}</span>
+                            {% if post.author %}
+                            <span><i class="fa fa-user"></i> {{ post.author }}</span>
+                            {% endif %}
+                            <span><i class="fa fa-book"></i> {{ post.content | strip_html | number_of_words | divided_by: 300 | plus: 1 }} 分钟</span>
+                        </div>
                     </div>
-                    {% endfor %}
-                </div>
-                {% endfor %}
+                    <div class="post-card-arrow">
+                        <i class="fa fa-arrow-right"></i>
+                    </div>
+                </a>
             </div>
-            <hr style="margin: 40px 0;">
             {% endfor %}
+
+            <div class="home-more">
+                <a class="home-more-link" href="{{ site.baseurl }}/archive/">
+                    查看全部 {{ site.posts | size }} 篇文章 · 按年月归档 <i class="fa fa-arrow-right"></i>
+                </a>
+            </div>
         </div>
 
-        <!-- 右侧月份导航 -->
+        <!-- 右侧: 快速入口 -->
         <div class="col-lg-4 col-md-4">
-            <div class="sidebar-module" style="position: sticky; top: 80px;">
-                <h4 style="border-bottom: 2px solid #0085a1; padding-bottom: 10px; margin-bottom: 15px;">
-                    <i class="fa fa-list"></i> 快速导航
+            <div class="sidebar-module home-sidebar">
+                <h4 class="month-nav-title">
+                    <i class="fa fa-compass"></i> 快速入口
                 </h4>
-                <div class="month-navigation">
-                    {% assign postsByYear = site.posts | group_by_exp:"post", "post.date | date: '%Y'" %}
+                <ul class="home-quick-links">
+                    <li><a href="{{ site.baseurl }}/featured/"><i class="fa fa-star"></i> 精选文章</a></li>
+                    <li><a href="{{ site.baseurl }}/series/"><i class="fa fa-list-ol"></i> 系列文章</a></li>
+                    <li><a href="{{ site.baseurl }}/archive/"><i class="fa fa-archive"></i> 全部归档 ({{ site.posts | size }})</a></li>
+                    <li><a href="{{ site.baseurl }}/tags/"><i class="fa fa-tags"></i> 标签</a></li>
+                </ul>
+
+                <h4 class="month-nav-title home-years-title">
+                    <i class="fa fa-calendar"></i> 按年份浏览
+                </h4>
+                {% assign postsByYear = site.posts | group_by_exp:"post", "post.date | date: '%Y'" %}
+                <ul class="home-year-list">
                     {% for year in postsByYear %}
-                    <div class="year-nav" style="margin-bottom: 15px;">
-                        <h5 style="color: #0085a1; margin-bottom: 10px; font-weight: bold;">
-                            <i class="fa fa-calendar"></i> {{ year.name }}
-                        </h5>
-                        {% assign postsByMonth = year.items | group_by_exp:"post", "post.date | date: '%m'" %}
-                        <ul style="list-style: none; padding-left: 10px;">
-                            {% for month in postsByMonth %}
-                            <li style="margin-bottom: 8px;">
-                                <a href="#month-{{ year.name }}-{{ month.name }}" class="month-link" style="color: #666; text-decoration: none; display: block; padding: 5px 10px; border-radius: 3px; transition: all 0.3s;">
-                                    <i class="fa fa-angle-right"></i> {{ month.name }} 月
-                                    <span style="color: #999; font-size: 12px;">({{ month.items | size }})</span>
-                                </a>
-                            </li>
-                            {% endfor %}
-                        </ul>
-                    </div>
+                    <li>
+                        <a href="{{ site.baseurl }}/archive/#year-{{ year.name }}">{{ year.name }}</a>
+                        <span class="month-nav-count">{{ year.items | size }} 篇</span>
+                    </li>
                     {% endfor %}
-                </div>
+                </ul>
             </div>
         </div>
     </div>
 </div>
-
-<style>
-/* 文章卡片优化 */
-.post-card {
-    background: white;
-    border-radius: 12px;
-    padding: 25px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    transition: all 0.3s ease;
-    border-left: 4px solid #0085a1;
-}
-
-.post-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-    border-left-color: #667eea;
-}
-
-.post-card-link {
-    text-decoration: none;
-    color: inherit;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.post-card-content {
-    flex: 1;
-}
-
-.post-card-title {
-    margin: 0 0 10px 0;
-    color: #333;
-    font-size: 20px;
-    font-weight: bold;
-    transition: color 0.3s;
-}
-
-.post-card:hover .post-card-title {
-    color: #0085a1;
-}
-
-.post-card-subtitle {
-    margin: 0 0 15px 0;
-    color: #666;
-    font-size: 15px;
-    font-weight: normal;
-}
-
-.post-card-tags {
-    margin-bottom: 15px;
-}
-
-.post-tag {
-    display: inline-block;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    padding: 4px 12px;
-    border-radius: 15px;
-    font-size: 12px;
-    margin-right: 8px;
-    margin-bottom: 5px;
-}
-
-.post-card-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    color: #999;
-    font-size: 13px;
-}
-
-.post-card-meta i {
-    margin-right: 5px;
-    color: #0085a1;
-}
-
-.post-card-arrow {
-    color: #0085a1;
-    font-size: 24px;
-    opacity: 0;
-    transform: translateX(-10px);
-    transition: all 0.3s;
-}
-
-.post-card:hover .post-card-arrow {
-    opacity: 1;
-    transform: translateX(0);
-}
-
-/* 旧样式保留 */
-.month-link:hover {
-    background-color: #f5f5f5;
-    color: #0085a1 !important;
-    padding-left: 15px !important;
-}
-
-.month-link.active {
-    background-color: #0085a1;
-    color: #fff !important;
-}
-
-.sidebar-module {
-    background: #f9f9f9;
-    padding: 20px;
-    border-radius: 5px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
-
-/* 响应式设计 */
-@media (max-width: 991px) {
-    .sidebar-module {
-        position: relative !important;
-        top: 0 !important;
-        margin-top: 30px;
-    }
-}
-
-@media (max-width: 768px) {
-    .post-card {
-        padding: 20px;
-    }
-
-    .post-card-arrow {
-        display: none;
-    }
-}
-</style>
-
-<script>
-// 平滑滚动
-document.addEventListener('DOMContentLoaded', function() {
-    const monthLinks = document.querySelectorAll('.month-link');
-
-    monthLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href');
-            const targetElement = document.querySelector(targetId);
-
-            if (targetElement) {
-                // 移除所有活动状态
-                monthLinks.forEach(l => l.classList.remove('active'));
-                // 添加当前活动状态
-                this.classList.add('active');
-
-                // 平滑滚动
-                const offsetTop = targetElement.offsetTop - 80;
-                window.scrollTo({
-                    top: offsetTop,
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
-
-    // 监听滚动，高亮当前月份（rAF 节流，避免滚动时高频布局计算）
-    let isScrolling = false;
-    let scrollTicking = false;
-    window.addEventListener('scroll', function() {
-        if (isScrolling || scrollTicking) return;
-        scrollTicking = true;
-
-        window.requestAnimationFrame(function() {
-            scrollTicking = false;
-
-            const scrollPosition = window.scrollY + 150;
-            const months = document.querySelectorAll('.archive-month');
-
-            for (let i = 0; i < months.length; i++) {
-                const month = months[i];
-                const monthTop = month.offsetTop;
-                const monthBottom = monthTop + month.offsetHeight;
-
-                if (scrollPosition >= monthTop && scrollPosition < monthBottom) {
-                    const monthId = month.getAttribute('id');
-                    monthLinks.forEach(link => {
-                        if (link.getAttribute('href') === '#' + monthId) {
-                            monthLinks.forEach(l => l.classList.remove('active'));
-                            link.classList.add('active');
-                        }
-                    });
-                    break;
-                }
-            }
-        });
-    });
-
-    // 点击后短暂禁用滚动监听
-    monthLinks.forEach(link => {
-        link.addEventListener('click', function() {
-            isScrolling = true;
-            setTimeout(() => { isScrolling = false; }, 1000);
-        });
-    });
-});
-</script>

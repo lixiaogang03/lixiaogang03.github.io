@@ -42,10 +42,10 @@ def parse_front_matter(text):
     return data, body
 
 
-def changed_files(base):
+def changed_files(base, diff_filter="AM"):
     try:
         out = subprocess.check_output(
-            ["git", "diff", "--name-only", "--diff-filter=AM", base + "...HEAD"],
+            ["git", "diff", "--name-only", "--diff-filter=" + diff_filter, base + "...HEAD"],
             cwd=ROOT, stderr=subprocess.DEVNULL).decode("utf-8")
     except Exception:
         return set()
@@ -67,6 +67,8 @@ def main():
     args = ap.parse_args()
 
     changed = changed_files(args.base)
+    # description 只对本次新增的文章强制要求, 修改老文章不追溯
+    added = changed_files(args.base, "A")
     errors, warns = [], []
     no_desc = 0
 
@@ -99,9 +101,9 @@ def main():
         desc = fm.get("description")
         if not desc:
             no_desc += 1
-            if strict:
+            if rel in added:
                 issue("缺少 description")
-        elif strict and not (30 <= len(str(desc)) <= 160):
+        elif rel in added and not (30 <= len(str(desc)) <= 160):
             issue("description 长度应在 30-160 字符 (当前 %d)" % len(str(desc)))
 
         for ref in IMG_MD.findall(body) + IMG_HTML.findall(body):

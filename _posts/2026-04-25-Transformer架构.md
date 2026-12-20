@@ -6,6 +6,10 @@ date:       2026-04-25
 author:     LXG
 header-img: img/post-bg-digital_circuits.jpg
 catalog: true
+series: ai-practice
+featured: true
+type: ai-practice
+featured_reason: "Transformer 架构深度笔记"
 tags:
     - AI
 ---

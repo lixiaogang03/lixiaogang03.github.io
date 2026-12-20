@@ -6,6 +6,7 @@ date:       2024-05-20
 author:     LXG
 header-img: img/post-bg-smart_phone.jpg
 catalog: true
+series: rockchip-bsp
 tags:
     - Rockchip
     - 驱动

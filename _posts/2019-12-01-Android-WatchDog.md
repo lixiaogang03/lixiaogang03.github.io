@@ -6,6 +6,7 @@ date:       2019-12-01
 author:     LXG
 header-img: img/post-bg-kuaidi.jpg
 catalog: true
+series: android-framework
 tags:
     - Android
 ---

@@ -537,7 +537,7 @@
     });
 })();
 
-/* ===== Post content enhancements: lazy images / alt fallback / lightbox / scrollable tables ===== */
+/* ===== Post content enhancements: alt fallback / lightbox / scrollable tables ===== */
 (function () {
     'use strict';
 
@@ -552,11 +552,9 @@
 
         var title = (document.title || '').split(' - ')[0];
 
-        // 1. lazy loading + alt fallback
+        // 1. alt fallback (loading="lazy" / decoding="async" 由 post layout 在服务端输出)
         var imgs = container.querySelectorAll('img');
         Array.prototype.forEach.call(imgs, function (img, i) {
-            if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
-            if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
             if (!img.getAttribute('alt')) img.setAttribute('alt', title + ' - 图 ' + (i + 1));
         });
 

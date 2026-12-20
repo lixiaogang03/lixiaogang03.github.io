@@ -13,7 +13,7 @@
     {% endif %}
 
     <meta name="description" content="{{ meta_description | strip_html | escape }}">
-    <meta name="keywords"  content="{{ site.keyword }}">
+    <meta name="keywords"  content="{% if page.tags %}{{ page.tags | join: ',' | escape }},{{ site.keyword }}{% else %}{{ site.keyword }}{% endif %}">
     <meta name="theme-color" content="{{ site.chrome-tab-theme-color }}">
 
     <title>{% if page.title %}{{ page.title }} - {{ site.SEOTitle }}{% else %}{{ site.SEOTitle }}{% endif %}</title>
@@ -53,22 +53,6 @@
     <meta name="twitter:description" content="{{ meta_description | strip_html | escape }}">
     <meta name="twitter:image" content="{{ site.url }}{{ site.baseurl }}/{{ og_image }}">
     <meta name="author" content="{{ page.author | default: site.title | escape }}">
-
-    {% if page.layout == 'post' %}
-    <!-- JSON-LD structured data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": {{ page.title | jsonify }},
-      "description": {{ meta_description | strip_html | jsonify }},
-      "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
-      "author": { "@type": "Person", "name": {{ page.author | default: "李晓刚" | jsonify }} },
-      "image": {{ og_image | prepend: "/" | prepend: site.baseurl | prepend: site.url | jsonify }},
-      "mainEntityOfPage": {{ page.url | prepend: site.baseurl | prepend: site.url | jsonify }}
-    }
-    </script>
-    {% endif %}
 
     <!-- Bootstrap Core CSS -->
     <link rel="stylesheet" href="{{ "/css/bootstrap.min.css" | prepend: site.baseurl }}?v={{ site.asset_version }}">

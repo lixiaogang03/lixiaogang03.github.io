@@ -3,7 +3,7 @@ name: Check
 on:
   pull_request:
   push:
-    branches-ignore:
+    branches:
       - master
 
 jobs:
@@ -22,4 +22,12 @@ jobs:
       - name: Check posts
         run: |
           pip install pyyaml
-          python3 scripts/check_posts.py --base origin/master
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE="origin/${{ github.base_ref }}"
+          elif [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+            BASE="${{ github.event.before }}"
+          else
+            BASE="HEAD~1"
+          fi
+          echo "diff base: $BASE"
+          python3 scripts/check_posts.py --base "$BASE"

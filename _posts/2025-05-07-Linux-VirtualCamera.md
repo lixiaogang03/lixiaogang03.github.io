@@ -6,6 +6,7 @@ date:       2025-05-07
 author:     LXG
 header-img: img/post-bg-camera.jpg
 catalog: true
+series: linux-driver
 tags:
     - Linux
     - 相机

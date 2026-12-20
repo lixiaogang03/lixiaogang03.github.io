@@ -6,6 +6,10 @@ date:       2020-12-13
 author:     LXG
 header-img: img/post-bg-miui-ux.jpg
 catalog: true
+series: android-framework
+featured: true
+type: source-analysis
+featured_reason: "bugreport 抓取与日志解读，问题定位利器"
 tags:
     - Android
 ---

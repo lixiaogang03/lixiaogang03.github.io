@@ -6,6 +6,7 @@ date:       2026-04-23
 author:     LXG
 header-img: img/post-bg-digital_circuits.jpg
 catalog: true
+series: ai-practice
 tags:
     - AI
 ---

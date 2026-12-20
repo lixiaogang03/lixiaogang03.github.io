@@ -6,6 +6,7 @@ date:       2026-07-22
 author:     LXG
 header-img: img/post-bg-nvida.jpg
 catalog: true
+series: ros2-robot
 tags:
     - ROS2
 ---

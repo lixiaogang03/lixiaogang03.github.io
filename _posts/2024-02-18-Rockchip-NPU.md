@@ -6,6 +6,7 @@ date:       2024-02-18
 author:     LXG
 header-img: img/post-bg-nvida.jpg
 catalog: true
+series: rockchip-bsp
 tags:
     - Rockchip
     - AI

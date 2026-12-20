@@ -6,6 +6,7 @@ date:       2019-09-12
 author:     LXG
 header-img: img/post-bg-iWatch.jpg
 catalog: true
+series: android-framework
 tags:
     - Android
 ---

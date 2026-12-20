@@ -6,6 +6,7 @@ date:       2021-01-11
 author:     LXG
 header-img: img/post-bg-android.jpg
 catalog: true
+series: android-framework
 tags:
     - Android
 ---
