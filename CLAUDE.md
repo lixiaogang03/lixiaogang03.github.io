@@ -38,6 +38,8 @@ grunt watch
 ```
 
 ### Deploy
+**修改 CSS/JS 后需递增 `_config.yml` 中的 `asset_version`**(静态资源 `?v=` 参数不再随构建时间变化)。
+
 The site automatically deploys to GitHub Pages when pushing to the `master` branch. No manual deployment is needed.
 
 ## Architecture

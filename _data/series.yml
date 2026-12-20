@@ -1,0 +1,17 @@
+# 系列定义。文章 front matter 中设置 `series: <key>` 即可加入该系列。
+# TODO(站长): 补充每个系列的导读 (intro)。
+android-framework:
+  title: "Android 系统与 Framework"
+  intro: "TODO: 一两句话说明这个系列解决什么问题、推荐阅读顺序、前置知识。"
+rockchip-bsp:
+  title: "Rockchip / Allwinner BSP 与固件"
+  intro: "TODO: 一两句话导读。"
+ros2-robot:
+  title: "ROS2 与无人车"
+  intro: "TODO: 一两句话导读。"
+ai-practice:
+  title: "AI 与大模型实践"
+  intro: "TODO: 一两句话导读。"
+linux-driver:
+  title: "Linux 与驱动"
+  intro: "TODO: 一两句话导读。"

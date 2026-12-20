@@ -536,3 +536,70 @@
         });
     });
 })();
+
+/* ===== Post content enhancements: lazy images / alt fallback / lightbox / scrollable tables ===== */
+(function () {
+    'use strict';
+
+    function ready(fn) {
+        if (document.readyState !== 'loading') { fn(); }
+        else { document.addEventListener('DOMContentLoaded', fn); }
+    }
+
+    ready(function () {
+        var container = document.querySelector('.post-container');
+        if (!container) return;
+
+        var title = (document.title || '').split(' - ')[0];
+
+        // 1. lazy loading + alt fallback
+        var imgs = container.querySelectorAll('img');
+        Array.prototype.forEach.call(imgs, function (img, i) {
+            if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
+            if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
+            if (!img.getAttribute('alt')) img.setAttribute('alt', title + ' - 图 ' + (i + 1));
+        });
+
+        // 2. wrap tables so wide tables scroll horizontally
+        Array.prototype.forEach.call(container.querySelectorAll('table'), function (table) {
+            if (table.parentNode.classList && table.parentNode.classList.contains('table-scroll')) return;
+            var wrap = document.createElement('div');
+            wrap.className = 'table-scroll';
+            table.parentNode.insertBefore(wrap, table);
+            wrap.appendChild(table);
+        });
+
+        // 3. minimal lightbox (images not wrapped in links)
+        var overlay = null;
+        function closeLightbox() {
+            if (!overlay) return;
+            document.body.removeChild(overlay);
+            overlay = null;
+            document.removeEventListener('keydown', onKey);
+        }
+        function onKey(e) { if (e.key === 'Escape') closeLightbox(); }
+        function openLightbox(src, alt) {
+            closeLightbox();
+            overlay = document.createElement('div');
+            overlay.className = 'lightbox-overlay';
+            overlay.setAttribute('role', 'dialog');
+            overlay.setAttribute('aria-modal', 'true');
+            overlay.setAttribute('aria-label', '图片预览');
+            overlay.tabIndex = -1;
+            var big = document.createElement('img');
+            big.src = src;
+            big.alt = alt || '';
+            overlay.appendChild(big);
+            overlay.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', onKey);
+            document.body.appendChild(overlay);
+            overlay.focus();
+        }
+        container.addEventListener('click', function (e) {
+            var t = e.target;
+            if (!t || t.tagName !== 'IMG') return;
+            if (t.closest('a')) return;
+            openLightbox(t.currentSrc || t.src, t.alt);
+        });
+    });
+})();

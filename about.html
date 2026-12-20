@@ -27,113 +27,72 @@ header-img: "img/post-bg-rwd.jpg"
         </div>
     </div>
 
-    <!-- 技能栈 -->
+    <!-- 技术方向 (替代原百分比技能条: 用系列与文章数作为证据) -->
     <div class="skills-section">
         <h3 class="section-title">
-            <i class="fa fa-code"></i> 技术栈
+            <i class="fa fa-code"></i> 技术方向
         </h3>
-        <div class="skills-grid">
-            <div class="skill-item">
-                <div class="skill-header">
-                    <span class="skill-name">Android Framework</span>
-                    <span class="skill-level">92%</span>
-                </div>
-                <div class="skill-bar">
-                    <div class="skill-progress" style="width: 92%"></div>
-                </div>
+        <div class="direction-grid">
+            <!-- TODO(站长): 修改每个方向的一两行说明; 标签名需与文章 tags 一致 -->
+            <div class="direction-card">
+                <h4>Android 系统 / Framework</h4>
+                <p>系统源码分析、权限与安全、调试工具。</p>
+                <div class="direction-meta">{{ site.tags["Android"] | size }} 篇 · <a href="{{ site.baseurl }}/series/#android-framework">系列</a></div>
             </div>
-
-            <div class="skill-item">
-                <div class="skill-header">
-                    <span class="skill-name">Linux 内核/驱动</span>
-                    <span class="skill-level">88%</span>
-                </div>
-                <div class="skill-bar">
-                    <div class="skill-progress" style="width: 88%"></div>
-                </div>
+            <div class="direction-card">
+                <h4>Linux / 驱动 / 硬件</h4>
+                <p>内核、驱动开发与硬件调试。</p>
+                <div class="direction-meta">{{ site.tags["Linux"] | size }} + {{ site.tags["驱动"] | size }} + {{ site.tags["硬件"] | size }} 篇 · <a href="{{ site.baseurl }}/series/#linux-driver">系列</a></div>
             </div>
-
-            <div class="skill-item">
-                <div class="skill-header">
-                    <span class="skill-name">芯片硬件(Rockchip/全志)</span>
-                    <span class="skill-level">85%</span>
-                </div>
-                <div class="skill-bar">
-                    <div class="skill-progress" style="width: 85%"></div>
-                </div>
+            <div class="direction-card">
+                <h4>Rockchip / Allwinner BSP</h4>
+                <p>平台适配、固件制作与系统定制。</p>
+                <div class="direction-meta">{{ site.tags["Rockchip"] | size }} + {{ site.tags["Allwinner"] | size }} 篇 · <a href="{{ site.baseurl }}/series/#rockchip-bsp">系列</a></div>
             </div>
-
-            <div class="skill-item">
-                <div class="skill-header">
-                    <span class="skill-name">Java / Kotlin</span>
-                    <span class="skill-level">85%</span>
-                </div>
-                <div class="skill-bar">
-                    <div class="skill-progress" style="width: 85%"></div>
-                </div>
+            <div class="direction-card">
+                <h4>ROS2 / 机器人</h4>
+                <p>ROS2 学习、SLAM 与无人车实践。</p>
+                <div class="direction-meta">{{ site.tags["ROS2"] | size }} 篇 · <a href="{{ site.baseurl }}/series/#ros2-robot">系列</a></div>
             </div>
-
-            <div class="skill-item">
-                <div class="skill-header">
-                    <span class="skill-name">系统性能优化</span>
-                    <span class="skill-level">85%</span>
-                </div>
-                <div class="skill-bar">
-                    <div class="skill-progress" style="width: 85%"></div>
-                </div>
-            </div>
-
-            <div class="skill-item">
-                <div class="skill-header">
-                    <span class="skill-name">系统Debug/分析工具</span>
-                    <span class="skill-level">85%</span>
-                </div>
-                <div class="skill-bar">
-                    <div class="skill-progress" style="width: 85%"></div>
-                </div>
-            </div>
-
-            <div class="skill-item">
-                <div class="skill-header">
-                    <span class="skill-name">C/C++ & 嵌入式</span>
-                    <span class="skill-level">82%</span>
-                </div>
-                <div class="skill-bar">
-                    <div class="skill-progress" style="width: 82%"></div>
-                </div>
-            </div>
-
-            <div class="skill-item">
-                <div class="skill-header">
-                    <span class="skill-name">网络协议/通信</span>
-                    <span class="skill-level">80%</span>
-                </div>
-                <div class="skill-bar">
-                    <div class="skill-progress" style="width: 80%"></div>
-                </div>
-            </div>
-
-            <div class="skill-item">
-                <div class="skill-header">
-                    <span class="skill-name">技术方案设计</span>
-                    <span class="skill-level">80%</span>
-                </div>
-                <div class="skill-bar">
-                    <div class="skill-progress" style="width: 80%"></div>
-                </div>
-            </div>
-
-            <div class="skill-item">
-                <div class="skill-header">
-                    <span class="skill-name">AI/深度学习</span>
-                    <span class="skill-level">75%</span>
-                </div>
-                <div class="skill-bar">
-                    <div class="skill-progress" style="width: 75%"></div>
-                </div>
+            <div class="direction-card">
+                <h4>AI 与大模型实践</h4>
+                <p>大模型在开发与落地中的应用。</p>
+                <div class="direction-meta">{{ site.tags["AI"] | size }} 篇 · <a href="{{ site.baseurl }}/series/#ai-practice">系列</a></div>
             </div>
         </div>
     </div>
+
+    <!-- 代表项目 / 经历: 以下模板默认不显示, 站长填写真实内容后去掉注释 -->
+    <!-- TODO(站长): 代表项目 (建议 3-5 个), 每个按 背景 / 职责 / 难点 / 结果 填写, 并链接对应博文
+    <div class="projects-section">
+        <h3 class="section-title"><i class="fa fa-folder-open"></i> 代表项目</h3>
+        <div class="project-card">
+            <h4>项目名称</h4>
+            <ul>
+                <li><b>背景:</b> </li>
+                <li><b>职责:</b> </li>
+                <li><b>难点:</b> </li>
+                <li><b>结果:</b> </li>
+            </ul>
+            <a href="/文章链接/">相关文章</a>
+        </div>
+    </div>
+    -->
+    <!-- TODO(站长): 经历时间线 (公司 / 岗位 / 时间 / 关键成果), 注意不要透露雇主保密信息
+    <div class="timeline-section">
+        <h3 class="section-title"><i class="fa fa-history"></i> 经历</h3>
+        <ul class="timeline">
+            <li><b>20XX - 20XX</b> 公司 · 岗位 —— 关键成果</li>
+        </ul>
+    </div>
+    -->
+
+    {% assign resume_file = site.static_files | where: "path", "/pdf/resume.pdf" %}
+    {% if resume_file.size > 0 %}
+    <div class="resume-section">
+        <a class="resume-btn" href="{{ site.baseurl }}/pdf/resume.pdf" target="_blank"><i class="fa fa-download"></i> 下载简历 (PDF)</a>
+    </div>
+    {% endif %}
 
     <!-- 服务说明 -->
     <div class="services-section">

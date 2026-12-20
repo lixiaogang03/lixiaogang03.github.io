@@ -108,13 +108,13 @@
 </footer>
 
 <!-- jQuery -->
-<script src="{{ '/js/jquery.min.js' | prepend: site.baseurl }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/js/jquery.min.js' | prepend: site.baseurl }}?v={{ site.asset_version }}"></script>
 
 <!-- Bootstrap Core JavaScript -->
-<script src="{{ '/js/bootstrap.min.js' | prepend: site.baseurl }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/js/bootstrap.min.js' | prepend: site.baseurl }}?v={{ site.asset_version }}"></script>
 
 <!-- Custom Theme JavaScript -->
-<script src="{{ '/js/hux-blog.min.js' | prepend: site.baseurl }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/js/hux-blog.min.js' | prepend: site.baseurl }}?v={{ site.asset_version }}"></script>
 
 <!-- Service Worker -->
 {% if site.service-worker %}
@@ -185,39 +185,14 @@
 </script>
 
 
-<!-- Google Analytics -->
-{% if site.ga_track_id %}
+<!-- Google Analytics (GA4) -->
+{% if site.ga_measurement_id %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga_measurement_id }}"></script>
 <script>
-    // dynamic User by Hux
-    var _gaId = '{{ site.ga_track_id }}';
-    var _gaDomain = '{{ site.ga_domain }}';
-
-    // Originial
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-    ga('create', _gaId, _gaDomain);
-    ga('send', 'pageview');
-</script>
-{% endif %}
-
-
-<!-- Baidu Tongji -->
-{% if site.ba_track_id %}
-<script>
-    // dynamic User by Hux
-    var _baId = '{{ site.ba_track_id }}';
-
-    // Originial
-    var _hmt = _hmt || [];
-    (function() {
-      var hm = document.createElement("script");
-      hm.src = "//hm.baidu.com/hm.js?" + _baId;
-      var s = document.getElementsByTagName("script")[0];
-      s.parentNode.insertBefore(hm, s);
-    })();
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '{{ site.ga_measurement_id }}');
 </script>
 {% endif %}
 
@@ -271,11 +246,11 @@
 {% endif %}
 
 <!-- Blog Features: 搜索库 + 自定义功能脚本（搜索/代码块/点赞/返回顶部，已从本文件抽取） -->
-<script src="{{ '/js/simple-jekyll-search.min.js' | prepend: site.baseurl }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/js/simple-jekyll-search.min.js' | prepend: site.baseurl }}?v={{ site.asset_version }}"></script>
 <script>
     window.__BLOG__ = {
         baseurl: '{{ site.baseurl }}',
-        version: '{{ site.time | date: "%s" }}'
+        version: '{{ site.asset_version }}'
     };
 </script>
-<script defer src="{{ '/js/blog-features.js' | prepend: site.baseurl }}?v={{ site.time | date: '%s' }}"></script>
+<script defer src="{{ '/js/blog-features.js' | prepend: site.baseurl }}?v={{ site.asset_version }}"></script>

@@ -572,3 +572,39 @@
         font-size: 18px;
     }
 }
+
+/* ===== 系列导航 / 系列页 / 精选页 ===== */
+.series-nav { margin: 30px 0; padding: 16px 20px; background: #f7f9fa; border-left: 4px solid #0085a1; border-radius: 4px; }
+.series-nav-title { font-weight: 600; margin-bottom: 8px; }
+.series-nav-pos { color: #777; font-weight: normal; margin-left: 6px; }
+.series-nav-list { margin: 0 0 10px 0; padding-left: 22px; }
+.series-nav-list li.current { font-weight: 600; color: #0085a1; }
+.series-nav-pager a { display: block; margin-top: 4px; }
+.series-section, .featured-section { margin-bottom: 36px; }
+.series-section h2, .featured-section h2 { border-bottom: 2px solid #0085a1; padding-bottom: 8px; }
+.series-date, .featured-date { color: #999; font-size: 13px; margin-left: 8px; }
+.series-empty, .featured-empty { color: #999; }
+.featured-list { list-style: none; padding: 0; }
+.featured-list li { padding: 12px 0; border-bottom: 1px solid #eee; }
+.featured-title { font-size: 18px; font-weight: 600; }
+.featured-reason { color: #0085a1; margin-top: 4px; }
+.featured-desc { color: #666; margin-top: 4px; }
+.featured-tags span { display: inline-block; margin: 6px 6px 0 0; padding: 1px 8px; font-size: 12px; color: #0085a1; border: 1px solid #0085a1; border-radius: 10px; }
+
+/* ===== About: 技术方向 / 简历 ===== */
+.direction-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.direction-card { padding: 16px; border: 1px solid #e5e5e5; border-radius: 6px; background: #fff; }
+.direction-card h4 { margin: 0 0 8px; color: #0085a1; }
+.direction-card p { color: #666; margin: 0 0 8px; }
+.direction-meta { font-size: 13px; color: #999; }
+.resume-section { margin: 24px 0; text-align: center; }
+.resume-btn { display: inline-block; padding: 10px 24px; background: #0085a1; color: #fff; border-radius: 4px; }
+.resume-btn:hover { color: #fff; opacity: .9; }
+
+/* ===== 文章内容增强: 表格滚动 / 图片放大 ===== */
+.post-container img { max-width: 100%; height: auto; }
+.post-container img { cursor: zoom-in; }
+.post-container a img { cursor: pointer; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 16px; }
+.lightbox-overlay { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.85); cursor: zoom-out; outline: none; }
+.lightbox-overlay img { max-width: 95vw; max-height: 95vh; cursor: zoom-out; }

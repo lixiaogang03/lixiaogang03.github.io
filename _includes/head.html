@@ -54,17 +54,33 @@
     <meta name="twitter:image" content="{{ site.url }}{{ site.baseurl }}/{{ og_image }}">
     <meta name="author" content="{{ page.author | default: site.title | escape }}">
 
+    {% if page.layout == 'post' %}
+    <!-- JSON-LD structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": {{ page.title | jsonify }},
+      "description": {{ meta_description | strip_html | jsonify }},
+      "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+      "author": { "@type": "Person", "name": {{ page.author | default: "李晓刚" | jsonify }} },
+      "image": {{ og_image | prepend: "/" | prepend: site.baseurl | prepend: site.url | jsonify }},
+      "mainEntityOfPage": {{ page.url | prepend: site.baseurl | prepend: site.url | jsonify }}
+    }
+    </script>
+    {% endif %}
+
     <!-- Bootstrap Core CSS -->
-    <link rel="stylesheet" href="{{ "/css/bootstrap.min.css" | prepend: site.baseurl }}?v={{ site.time | date: '%s' }}">
+    <link rel="stylesheet" href="{{ "/css/bootstrap.min.css" | prepend: site.baseurl }}?v={{ site.asset_version }}">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="{{ "/css/hux-blog.min.css" | prepend: site.baseurl }}?v={{ site.time | date: '%s' }}">
+    <link rel="stylesheet" href="{{ "/css/hux-blog.min.css" | prepend: site.baseurl }}?v={{ site.asset_version }}">
 
     <!-- Blog Features CSS (search / code block / like / back-to-top) -->
-    <link rel="stylesheet" href="{{ "/css/blog-features.css" | prepend: site.baseurl }}?v={{ site.time | date: '%s' }}">
+    <link rel="stylesheet" href="{{ "/css/blog-features.css" | prepend: site.baseurl }}?v={{ site.asset_version }}">
 
     <!-- Pygments Github CSS -->
-    <link rel="stylesheet" href="{{ "/css/syntax.css" | prepend: site.baseurl }}?v={{ site.time | date: '%s' }}">
+    <link rel="stylesheet" href="{{ "/css/syntax.css" | prepend: site.baseurl }}?v={{ site.asset_version }}">
 
     <!-- Custom Fonts -->
     <!-- <link href="http://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
@@ -79,12 +95,6 @@
     -->
 
 
-    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-    <![endif]-->
 
     <!-- ga & ba script hoook -->
     <script></script>

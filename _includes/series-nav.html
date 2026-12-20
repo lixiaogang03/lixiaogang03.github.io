@@ -1,0 +1,28 @@
+{% comment %} 系列导航: 仅当文章 front matter 设置了 series 时输出 {% endcomment %}
+{% if page.series and page.series != "" %}
+{% assign series_posts = site.posts | where: "series", page.series | reverse %}
+{% assign series_total = series_posts | size %}
+{% assign series_info = site.data.series[page.series] %}
+{% if series_total > 1 %}
+<div class="series-nav">
+    <div class="series-nav-title">
+        <i class="fa fa-list-ol"></i>
+        系列:<a href="{{ site.baseurl }}/series/#{{ page.series }}">{% if series_info %}{{ series_info.title }}{% else %}{{ page.series }}{% endif %}</a>
+        {% for p in series_posts %}{% if p.url == page.url %}<span class="series-nav-pos">(第 {{ forloop.index }} / {{ series_total }} 篇)</span>{% assign series_idx = forloop.index0 %}{% endif %}{% endfor %}
+    </div>
+    <ol class="series-nav-list">
+        {% for p in series_posts %}
+        <li{% if p.url == page.url %} class="current"{% endif %}>
+            {% if p.url == page.url %}{{ p.title }}{% else %}<a href="{{ p.url | prepend: site.baseurl }}">{{ p.title }}</a>{% endif %}
+        </li>
+        {% endfor %}
+    </ol>
+    <div class="series-nav-pager">
+        {% assign prev_idx = series_idx | minus: 1 %}
+        {% assign next_idx = series_idx | plus: 1 %}
+        {% if series_idx > 0 %}{% assign sp = series_posts[prev_idx] %}<a class="series-prev" href="{{ sp.url | prepend: site.baseurl }}">&larr; 系列上一篇:{{ sp.title }}</a>{% endif %}
+        {% if next_idx < series_total %}{% assign sn = series_posts[next_idx] %}<a class="series-next" href="{{ sn.url | prepend: site.baseurl }}">系列下一篇:{{ sn.title }} &rarr;</a>{% endif %}
+    </div>
+</div>
+{% endif %}
+{% endif %}

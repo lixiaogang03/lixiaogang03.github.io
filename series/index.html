@@ -1,0 +1,28 @@
+---
+layout: page
+title: "系列"
+description: "按主题整理的系列文章"
+permalink: /series/
+header-img: "img/post-bg-rwd.jpg"
+---
+
+<div class="series-index">
+{% for entry in site.data.series %}
+    {% assign key = entry[0] %}
+    {% assign info = entry[1] %}
+    {% assign list = site.posts | where: "series", key | reverse %}
+    <section class="series-section" id="{{ key }}">
+        <h2>{{ info.title }} <small>({{ list | size }} 篇)</small></h2>
+        {% if info.intro %}<p class="series-intro">{{ info.intro }}</p>{% endif %}
+        {% if list.size > 0 %}
+        <ol class="series-list">
+            {% for p in list %}
+            <li><a href="{{ p.url | prepend: site.baseurl }}">{{ p.title }}</a> <span class="series-date">{{ p.date | date: "%Y-%m-%d" }}</span></li>
+            {% endfor %}
+        </ol>
+        {% else %}
+        <p class="series-empty">该系列暂无文章。在文章 front matter 中添加 <code>series: {{ key }}</code> 即可加入。</p>
+        {% endif %}
+    </section>
+{% endfor %}
+</div>
