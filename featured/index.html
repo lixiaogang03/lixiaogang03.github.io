@@ -16,7 +16,12 @@ header-img: "img/post-bg-rwd.jpg"
     {% for t in types %}
         {% assign idx = forloop.index0 %}
         {% if t == "other" %}
-            {% assign group = featured_posts | where_exp: "p", "p.type != 'source-analysis' and p.type != 'troubleshooting' and p.type != 'project' and p.type != 'ai-practice' and p.type != 'tutorial'" %}
+            {% assign group = "" | split: "" %}
+            {% for p in featured_posts %}
+                {% unless p.type == "source-analysis" or p.type == "troubleshooting" or p.type == "project" or p.type == "ai-practice" or p.type == "tutorial" %}
+                    {% assign group = group | push: p %}
+                {% endunless %}
+            {% endfor %}
         {% else %}
             {% assign group = featured_posts | where: "type", t %}
         {% endif %}
