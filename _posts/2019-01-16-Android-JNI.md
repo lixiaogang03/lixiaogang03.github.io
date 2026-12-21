@@ -2,6 +2,7 @@
 layout:     post
 title:      Android JNI
 subtitle:   NDK
+description: "注：解压路径 不要出现空格和中文 建议：将解压路径设置为：Android Studio的SDK目录里，并命名为ndk-bundle 好处：启动Android Studio时，Android Studio会自动检查它并直接添加到ndk.dir中，那么在使用时，就不用配置Android Studio与…"
 date:       2019-01-16
 author:     LXG
 header-img: img/post-bg-os-metro.jpg

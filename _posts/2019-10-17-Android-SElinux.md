@@ -2,6 +2,7 @@
 layout:     post
 title:      SElinux
 subtitle:   MAC 强制访问控制
+description: "SElinux宏观上包含四个基本组件：对象管理器(OM), 访问向量缓存(AVC), 安全服务器, 安全策略"
 date:       2019-10-17
 author:     LXG
 header-img: img/post-bg-ios9-web.jpg
@@ -372,7 +373,7 @@ type logdw_socket, file_type, mlstrustedobject;
 
 **property.te**
 
-```
+```txt
 
 type default_prop, property_type, core_property_type;
 type shell_prop, property_type, core_property_type;

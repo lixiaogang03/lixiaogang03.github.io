@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Telephony Debug
 subtitle:   eSIM debug
+description: "由3位数字组成，唯一地识别移动用户所属的国家。MCC由国际电联(ITU)统一分配和管理，一旦分配就不可更改。所以一个MCC只能对应一个国家，但是一个国家可以被分配多个MCC。比如美国的MCC有310，311和316，中国的MCC只有460"
 date:       2019-08-22
 author:     LXG
 header-img: img/post-bg-rwd.jpg

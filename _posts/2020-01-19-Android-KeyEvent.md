@@ -2,6 +2,7 @@
 layout:     post
 title:      Android KeyEvent
 subtitle:   软件模拟按键事件
+description: "Android KeyEvent：软件模拟按键事件。相关原理、实践经验与调试记录。"
 date:       2020-01-19
 author:     LXG
 header-img: img/post-bg-keybord.jpg

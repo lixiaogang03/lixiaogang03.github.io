@@ -2,6 +2,7 @@
 layout:     post
 title:      RK3588 NetworkStack
 subtitle:   以太网口软重启后无法上网
+description: "网络堆栈是一个可更新的 Mainline 模块，可以确保 Android 能够适应不断完善的网络标准，并支持与新实现进行互操作。例如，通过对强制门户检测和登录代码的更新，Android 能够及时了解不断变化的强制门户模型；通过对 APF 的更新，Android 能够在新型数据包变得常见的同时节省…"
 date:       2024-06-27
 author:     LXG
 header-img: img/google_android.jpg

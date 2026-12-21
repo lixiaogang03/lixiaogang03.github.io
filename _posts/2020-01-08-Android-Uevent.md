@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Uevent
 subtitle:   事件上报
+description: "Netlink套接字是用以实现用户进程与内核进程通信的一种特殊的进程间通信(IPC) ,也是网络应用程序与内核通信的最常用的接口。"
 date:       2020-01-08
 author:     LXG
 header-img: img/post-bg-rwd.jpg
@@ -76,7 +77,7 @@ L2K:/ # ls sbin/ -l
 lrwxrwxrwx 1 root root      7 1970-01-01 08:00 ueventd -> ../init
 lrwxrwxrwx 1 root root      7 1970-01-01 08:00 watchdogd -> ../init
 
-``
+```
 
 **system/core/init/Android.mk**
 

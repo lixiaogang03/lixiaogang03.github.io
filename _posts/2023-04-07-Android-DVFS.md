@@ -2,6 +2,7 @@
 layout:     post
 title:      Android DVFS
 subtitle:   动态调频调压
+description: "当今的复杂SoC由多个子模块协同工作组成。在执行各种用例的操作系统中，并非SoC中的所有模块都需要始终保持最高性能。为方便起见，将SoC中的子模块分组为域，从而允许某些域以较低的电压和频率运行，而其他域以较高的电压/频率对运行。"
 date:       2023-04-07
 author:     LXG
 header-img: img/post-bg-unix-linux.jpg

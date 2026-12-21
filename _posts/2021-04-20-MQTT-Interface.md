@@ -2,6 +2,7 @@
 layout:     post
 title:      MQTT Interface
 subtitle:   MWTT 接口描述
+description: "An application can connect to an MQTT server using:"
 date:       2021-04-20
 author:     LXG
 header-img: img/post-bg-os-metro.jpg

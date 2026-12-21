@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Freeform Mode
 subtitle:   类似于 Windows 的窗口模式
+description: "Android Freeform Mode：类似于 Windows 的窗口模式。相关原理、实践经验与调试记录。"
 date:       2020-07-29
 author:     LXG
 header-img: img/post-bg-e2e-ux.jpg

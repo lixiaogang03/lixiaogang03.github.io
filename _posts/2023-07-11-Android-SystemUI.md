@@ -2,6 +2,7 @@
 layout:     post
 title:      Android SystemUI
 subtitle:   Android 7.1(N)
+description: "Android SystemUI：Android 7.1(N)。主要包含 下拉栏 等内容。"
 date:       2023-07-11
 author:     LXG
 header-img: img/post-bg-android.jpg

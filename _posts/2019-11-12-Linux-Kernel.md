@@ -2,6 +2,7 @@
 layout:     post
 title:      Linux Kernel
 subtitle:   Getting started learning
+description: "GNU C Library (glibc) 提供了连接内核的系统调用接口，还提供了在用户空间应用程序和内核之间进行转换的机制。这点非常重要，因为内核和用户空间的应用程序使用的是不同的保护地址空间。 每个用户空间的进程都使用自己的虚拟地址空间，而内核则占用单独的地址空间"
 date:       2019-11-12
 author:     LXG
 header-img: img/post-bg-unix-linux.jpg

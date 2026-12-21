@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Systrace
 subtitle:   Performance tools
+description: "Select mode: 双击已选定区能将所有相同的块高亮选中；（对应数字1） 2. Pan mode: 拖动平移视图（对应数字2） 3. Zoom mode:通过上/下拖动鼠标来实现放大/缩小功能；（对应数字3） 4. Timing mode:拖动来创建或移除时间窗口线。（对应数字4）"
 date:       2019-07-16
 author:     LXG
 header-img: img/post-bg-rwd.jpg

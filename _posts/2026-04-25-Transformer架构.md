@@ -2,6 +2,7 @@
 layout:     post
 title:      Transformer 架构
 subtitle:   深度学习
+description: "Transformer = “用矩阵并行计算的全局信息交互系统”"
 date:       2026-04-25
 author:     LXG
 header-img: img/post-bg-digital_circuits.jpg
@@ -1019,6 +1020,7 @@ tensor([[[ 1.3459,  0.0299, -1.4830,  ...,  0.5057,  0.6380, -0.4027],
     输出 out
 
 ```
+
 1️⃣ Attention vs FFN 分工
 
 | 模块        | 作用        |
@@ -1341,7 +1343,7 @@ block0 → block1
 
 **block0**
 
-```
+```txt
 
 [LOG] block0 输出: shape=(2, 100, 24), dtype=torch.float32
 [LOG] block0 输出 完整内容:
@@ -1368,7 +1370,7 @@ tensor([[[ 1.3703,  0.3976,  0.2605,  ...,  1.5080, -0.5639, -0.1134],
 
 **block1**
 
-```
+```txt
 
 [LOG] block1 输出: shape=(2, 100, 24), dtype=torch.float32
 [LOG] block1 输出 完整内容:
@@ -1449,7 +1451,7 @@ shape ≈ (batch, heads, seq, seq)
 
 **block0**
 
-```
+```txt
 
 [LOG] block0 注意力权重: shape=(16, 100, 100), dtype=torch.float32
 tensor([[[0.3146, 0.3766, 0.3088,  ..., 0.0000, 0.0000, 0.0000],
@@ -1506,7 +1508,7 @@ tensor([[[0.3146, 0.3766, 0.3088,  ..., 0.0000, 0.0000, 0.0000],
 
 **block1**
 
-```
+```txt
 
 [LOG] block1 注意力权重: shape=(16, 100, 100), dtype=torch.float32
 [LOG] block1 注意力权重 完整内容:

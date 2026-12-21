@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Root su
 subtitle:   App run su command rk3288 android 7
+description: "指的是 adbd 守护进程的权限是 root 组，非 root 时是 shell 组"
 date:       2022-06-23
 author:     LXG
 header-img: img/post-bg-android.jpg

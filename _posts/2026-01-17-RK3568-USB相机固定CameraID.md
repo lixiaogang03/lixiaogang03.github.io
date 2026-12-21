@@ -2,6 +2,7 @@
 layout:     post
 title:      RK3568 USB 相机固定CameraID
 subtitle:   使用 Cursor 实现修改
+description: "其中一个相机直接接在RK3568 USB控制器上 2. 另外相机接在RK3568 引出的USB hub上"
 date:       2026-01-17
 author:     LXG
 header-img: img/post-bg-camera.jpg

@@ -2,6 +2,7 @@
 layout:     post
 title:      Android View 绘制和渲染
 subtitle:   Drawing and Rendering
+description: "UI对象----CPU处理为多维图形,纹理-----通过OpeGL ES接口调用GPU----GPU对图进行光栅化(Frame Rate)----硬件时钟(Refresh Rate)----垂直同步----投射到屏幕"
 date:       2020-04-01
 author:     LXG
 header-img: img/post-bg-android.jpg

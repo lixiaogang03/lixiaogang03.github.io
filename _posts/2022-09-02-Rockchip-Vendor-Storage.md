@@ -2,6 +2,7 @@
 layout:     post
 title:      Rockchip Vendor Storage
 subtitle:   Vendor storage is designed for stored SN, MAC and other vendor data.
+description: "Vendor storage is designed for stored SN, MAC and other vendor data."
 date:       2022-09-02
 author:     LXG
 header-img: img/post-bg-hacker.jpg

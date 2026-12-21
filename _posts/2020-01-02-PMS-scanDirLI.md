@@ -2,6 +2,7 @@
 layout:     post
 title:      PMS scanDirLI
 subtitle:   Android启动时的包扫描过程
+description: "PMS scanDirLI：Android启动时的包扫描过程。主要包含 卸载系统应用、系统应用扫描 等内容。"
 date:       2020-01-02
 author:     LXG
 header-img: img/post-bg-rwd.jpg

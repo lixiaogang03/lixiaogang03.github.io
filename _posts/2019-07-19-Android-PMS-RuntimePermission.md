@@ -2,6 +2,7 @@
 layout:     post
 title:      Android PMS RuntimePermission
 subtitle:   App Permissions
+description: "gids是由框架在Application安装过程中生成，与Application申请的具体权限相关。如果Application申请的相应的permission被granted，而且有对应的gids，那么这个Application的gids中将包含这个gids"
 date:       2019-07-19
 author:     LXG
 header-img: img/post-bg-alibaba.jpg

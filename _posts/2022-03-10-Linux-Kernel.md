@@ -2,6 +2,7 @@
 layout:     post
 title:      Linux Kernel 1
 subtitle:   https://www.kernel.org/
+description: "驱动程序是专用于控制和管理特定硬件设备的软件，提供硬件功能给用户程序"
 date:       2022-03-10
 author:     LXG
 header-img: img/post-bg-unix-linux.jpg

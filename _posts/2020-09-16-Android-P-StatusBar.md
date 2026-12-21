@@ -2,6 +2,7 @@
 layout:     post
 title:      Android P StatusBar
 subtitle:   StatusBarManagerService
+description: "Android P StatusBar：StatusBarManagerService。主要包含 触摸事件模型、触摸时间派发 等内容。"
 date:       2020-09-16
 author:     LXG
 header-img: img/post-bg-rwd.jpg

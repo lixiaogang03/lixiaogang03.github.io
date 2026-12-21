@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Fastboot
 subtitle:   Android sdk tools
+description: "Fastboot 是一种引导加载程序模式，您可以在该模式下刷写设备。"
 date:       2019-05-29
 author:     LXG
 header-img: img/post-bg-rwd.jpg

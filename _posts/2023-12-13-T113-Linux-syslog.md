@@ -1,7 +1,8 @@
 ---
 layout:     post
 title:      T113 Linux syslog
-subtitle:   Linux
+subtitle:   日志系统
+description: "syslog-ng 是一个开源的 syslog 替代方案，它提供了更强大的日志处理和转发功能。"
 date:       2023-12-13
 author:     LXG
 header-img: img/post-bg-coffee.jpeg
@@ -196,6 +197,7 @@ int main(int argc, char *argv[])
 }
 
 ```
+
 ## 485 串口
 
 这里指明了ttyS4 串口哪个程序在占用
@@ -217,7 +219,7 @@ ttyUSB1 18295 smart_cabinet 程序正在占用
 
 ttyUSB2 22005 pppd 程序在占用
 
-```
+```bash
 
 lxg@lixiaogang:~/code/android_log/T113/log$ cat LCK..ttyUSB1
 18295

@@ -2,6 +2,7 @@
 layout:     post
 title:      Android R UsbDebug
 subtitle:   Usb调试变更
+description: "Android R UsbDebug：Usb调试变更。主要包含 调试菜单、调试命令、开机初始化流程、开发者选项 等内容。"
 date:       2020-11-17
 author:     LXG
 header-img: img/post-bg-android.jpg

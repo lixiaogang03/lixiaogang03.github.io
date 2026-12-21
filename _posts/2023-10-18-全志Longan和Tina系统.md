@@ -2,6 +2,7 @@
 layout:     post
 title:      全志Longan和Tina系统
 subtitle:   T113-S3
+description: "Tina Linux是全志科技基于Linux内核开发的针对智能硬件类产品的嵌入式软件系统。Tina Linux基于openwrt-14.07 版本的软件开发包，包含了 Linux 系统开发用到的内核源码、驱动、工具、系统中间件与应用程序包。"
 date:       2023-10-18
 author:     LXG
 header-img: img/post-bg-re-vs-ng2.jpg
@@ -94,8 +95,7 @@ t113_linux$ tree -L 1
 
 ### Qt
 
-``` txt
-
+```txt
 t113_linux/platform/framework/qt/qt-everywhere-src-5.12.5$ tree -L 1
 .
 ├── bin

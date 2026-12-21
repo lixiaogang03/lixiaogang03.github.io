@@ -2,6 +2,7 @@
 layout:     post
 title:      VSIM Debug
 subtitle:   VSIM 常见问题调试
+description: "VSIM Debug：VSIM 常见问题调试。主要包含 Modem 日志抓取、高通 QXDM、注册网络失败、v2-pro 驻网失败 等内容。"
 date:       2019-10-10
 author:     LXG
 header-img: img/post-bg-rwd.jpg

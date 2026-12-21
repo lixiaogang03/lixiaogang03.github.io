@@ -2,6 +2,7 @@
 layout:     post
 title:      注意力机制 Transformer
 subtitle:   动手深度学习
+description: "输入一句话 → 编码器 → 一个固定向量 → 解码器 → 输出一句话"
 date:       2026-04-23
 author:     LXG
 header-img: img/post-bg-digital_circuits.jpg

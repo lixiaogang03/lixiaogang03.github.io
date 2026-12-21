@@ -2,6 +2,7 @@
 layout:     post
 title:      OkDownload
 subtitle:   https://github.com/lingochamp/okdownload
+description: "OkDownload：https://github.com/lingochamp/okdownload。主要包含 下载进度监听、文档、总体流程 等内容。"
 date:       2021-06-07
 author:     LXG
 header-img: img/post-bg-universe.jpg

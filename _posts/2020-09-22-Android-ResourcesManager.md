@@ -2,6 +2,7 @@
 layout:     post
 title:      Android ResourcesManager
 subtitle:   资源管理框架
+description: "Android ResourcesManager：资源管理框架。主要包含 Context作用域、Resources类图、应用冷启动ResourcesManager日志 等内容。"
 date:       2020-09-22
 author:     LXG
 header-img: img/post-bg-miui-ux.jpg

@@ -2,6 +2,7 @@
 layout:     post
 title:      Ubuntu QtCreator配置交叉编译环境
 subtitle:   QT
+description: "Qt Creator是跨平台的 Qt IDE， Qt Creator 是 Qt 被 Nokia 收购后推出的一款新的轻量级集成开发环境（IDE）。此 IDE 能够跨平台运行，支持的系统包括 Linux（32 位及 64 位）、Mac OS X 以及 Windows。 使用Qt Creator进行嵌…"
 date:       2023-10-27
 author:     LXG
 header-img: img/post-bg-miui6.jpg

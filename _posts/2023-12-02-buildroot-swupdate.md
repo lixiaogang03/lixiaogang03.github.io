@@ -2,6 +2,7 @@
 layout:     post
 title:      Buildroot swupdate
 subtitle:   OTA 升级
+description: "recovery 系统方案，是在主系统之外，增加一个recovery 系统。升级时，主系统负责升级recovery系统，recovery 系统负责升级主系统。 这样如果升级中途发生掉电，也不会影响当前正在使用的这个系统。重启后仍可正常进入系统，继续完成升级。 一般recovery 系统会使用int…"
 date:       2023-12-02
 author:     LXG
 header-img: img/post-bg-alibaba.jpg

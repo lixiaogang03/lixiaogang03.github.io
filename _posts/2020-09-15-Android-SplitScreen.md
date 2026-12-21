@@ -2,6 +2,7 @@
 layout:     post
 title:      Android SplitScreen
 subtitle:   Android P
+description: "Android SplitScreen：Android P。相关原理、实践经验与调试记录。"
 date:       2020-09-15
 author:     LXG
 header-img: img/post-bg-android.jpg

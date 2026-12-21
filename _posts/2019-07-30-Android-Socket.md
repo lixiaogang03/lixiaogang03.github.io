@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Socket
 subtitle:   IPC
+description: "Socket通常翻译为套接字，它是为了方便让两台机器能互相通信的一套技术，该套技术封装好了繁琐的TCP/IP协议，向外提供出简单的API简化了通信实现的过程，其可以实现不同层面，不同应用，跨进程跨网络的通信"
 date:       2019-07-30
 author:     LXG
 header-img: img/post-bg-digital-native.jpg

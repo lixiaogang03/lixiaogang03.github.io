@@ -2,6 +2,7 @@
 layout:     post
 title:      Qt DeviceTest
 subtitle:   T113
+description: "命令查看坐标 hexdump dev/input/event6"
 date:       2023-10-31
 author:     LXG
 header-img: img/post-bg-kuaidi.jpg

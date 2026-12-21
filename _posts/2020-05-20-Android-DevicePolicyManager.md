@@ -2,6 +2,7 @@
 layout:     post
 title:      Android DevicePolicyManager
 subtitle:   DevicePolicyManagerService
+description: "DeviceOwner, 设备所有者，Android5.0引入。同样的，DeviceOwner涵盖了所有DeviceAdmin用户的管理能力，是一类特殊的设备管理员，具有在设备上创建和移除辅助用户以及配置全局设置的额外能力。 DeviceOwner完善了行业用户的MDM(Mobile Device…"
 date:       2020-05-20
 author:     LXG
 header-img: img/post-bg-miui-ux.jpg

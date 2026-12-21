@@ -2,6 +2,7 @@
 layout:     post
 title:      Ubuntu FAQ
 subtitle:   服务器运维
+description: "ubuntu 服务器运行过程中突然无法访问其中一块儿硬盘，重启后无法开机，有如下提示"
 date:       2024-12-06
 author:     LXG
 header-img: img/post-bg-unix-linux.jpg
@@ -21,6 +22,7 @@ ubuntu 服务器运行过程中突然无法访问其中一块儿硬盘，重启�
 You are in emergency mode
 
 ```
+
 **排查过程**
 
 将无法访问的硬盘从服务器抽出，重启后仍然无法开机，提示上述错误

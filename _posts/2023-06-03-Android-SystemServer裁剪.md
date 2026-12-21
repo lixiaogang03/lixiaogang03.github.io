@@ -2,6 +2,7 @@
 layout:     post
 title:      Android SystemServer 裁剪
 subtitle:   Binder
+description: "Android SystemServer 裁剪：Binder。相关原理、实践经验与调试记录。"
 date:       2023-06-03
 author:     LXG
 header-img: img/post-bg-miui-ux.jpg

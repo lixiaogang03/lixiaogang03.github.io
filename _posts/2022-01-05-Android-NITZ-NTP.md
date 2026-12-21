@@ -2,6 +2,7 @@
 layout:     post
 title:      Android NITZ NTP
 subtitle:   自动更新时间
+description: "Network Identity and Time Zone（网络标识和时区），是一种用于自动配置本地的时间和日期的机制，需要运营商支持，可从运营商获取时间和时区具体信息"
 date:       2022-01-05
 author:     LXG
 header-img: img/post-bg-iWatch.jpg

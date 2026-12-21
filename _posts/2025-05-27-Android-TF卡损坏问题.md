@@ -2,6 +2,7 @@
 layout:     post
 title:      Android TF卡损坏问题
 subtitle:   A133
+description: "这类问题 在 嵌入式 Android/Linux 设备中非常典型，一般是由于软重启时 TF 卡电源或复位未正确拉低，导致卡仍处于 busy 状态，无法重新初始化。"
 date:       2025-05-27
 author:     LXG
 header-img: img/post-bg-phone.jpg

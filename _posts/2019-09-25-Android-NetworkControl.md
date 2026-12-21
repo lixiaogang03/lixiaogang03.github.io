@@ -2,6 +2,7 @@
 layout:     post
 title:      Android NetworkControl
 subtitle:   网速和防火墙管理
+description: "Netd 是 Android 系统中专门负责网络管理和控制的后台守护程序，其功能主要分为三个部分"
 date:       2019-09-26
 author:     LXG
 header-img: img/post-bg-digital-native.jpg

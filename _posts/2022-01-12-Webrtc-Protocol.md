@@ -2,6 +2,7 @@
 layout:     post
 title:      WebRTC Protocol
 subtitle:   WebRTC 协议
+description: "WebRTC (WebRTC Real-Time Communications) 是一项实时通信技术，它允许网络应用或者站点，在不借助中间媒介的情况下，建立浏览器之间点对点(Peer-to-Peer)的连接， 实现视频流和音频流或者其他任意数据的传输。"
 date:       2022-01-12
 author:     LXG
 header-img: img/post-bg-universe.jpg

@@ -2,6 +2,7 @@
 layout:     post
 title:      Visual Studio Code
 subtitle:   微软的跨平台代码编辑器
+description: "Microsoft 在2015年4月30日 Build 开发者大会上正式宣布了 Visual Studio Code 项目：一个运行于 Mac OS X、Windows 和 Linux 之上的，针对于编写现代 Web 和云应用的跨平台源代码编辑器"
 date:       2019-10-20
 author:     LXG
 header-img: img/post-bg-e2e-ux.jpg

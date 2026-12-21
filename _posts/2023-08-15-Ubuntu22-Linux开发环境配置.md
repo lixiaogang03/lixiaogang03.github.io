@@ -2,6 +2,7 @@
 layout:     post
 title:      Ubuntu22 Linux 开发环境配置
 subtitle:   T113-S3
+description: "接复制里面的patch的内容放入tools/m4/patch/目录"
 date:       2023-08-15
 author:     LXG
 header-img: img/post-bg-unix-linux.jpg

@@ -2,6 +2,7 @@
 layout:     post
 title:      Android InputManagerService
 subtitle:   IMS的工作原理
+description: "用户轻点屏幕，linux 内核产生中断，向 /dev/input/ 目录下的设备文件 eventxx 下入数据 2. native 层，EventHub 通过 epoll 监测到文件被写入，使用 inotify 读取文件中的数据 3. InputReader 将事件数据解析成装满 RawEvent…"
 date:       2019-02-20
 author:     LXG
 header-img: img/home-bg-o.jpg

@@ -2,6 +2,7 @@
 layout:     post
 title:      Android AMS
 subtitle:   ActivityManagerService
+description: "ActivityStackSupervisor是管理ActivityStack的重要类，操作ActivityStack"
 date:       2019-07-22
 author:     LXG
 header-img: img/post-bg-digital-native.jpg

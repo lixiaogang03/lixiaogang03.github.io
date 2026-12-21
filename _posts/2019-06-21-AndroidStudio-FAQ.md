@@ -2,6 +2,7 @@
 layout:     post
 title:      AndroidStudio FAQ
 subtitle:   FAQ
+description: "AndroidStudio FAQ：FAQ。主要包含 常见问题解决方法、gradle下载慢问题、应用开发常用库、编译顺序 等内容。"
 date:       2019-06-21
 author:     LXG
 header-img: img/post-bg-rwd.jpg

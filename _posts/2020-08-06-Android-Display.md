@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Display
 subtitle:   屏幕显示相关
+description: "Android Display：屏幕显示相关。相关原理、实践经验与调试记录。"
 date:       2020-08-06
 author:     LXG
 header-img: img/post-bg-ioses.jpg

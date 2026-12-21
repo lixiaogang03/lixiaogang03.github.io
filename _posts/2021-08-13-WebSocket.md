@@ -2,6 +2,7 @@
 layout:     post
 title:      WebSocket
 subtitle:   Web sockets are defined as a two-way communication between the servers and the clients, which mean both the parties, communicate and exchange data at the same time.
+description: "W3C 在 HTML5 中提供了一种 client 与 server 间进行全双工通讯的网络技术 WebSocket。WebSocket 是一个全新的、独立的协议，基于 TCP 协议，与 HTTP 协议兼容却不会融入 HTTP 协议，仅仅作为 HTML5 的一部分。"
 date:       2021-08-13
 author:     LXG
 header-img: img/post-bg-android.jpg

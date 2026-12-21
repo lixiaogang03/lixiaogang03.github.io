@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Config
 subtitle:   frameworks/base/core/res/res/values/config.xml
+description: "Android Config：frameworks/base/core/res/res/values/config.xml。相关原理、实践经验与调试记录。"
 date:       2020-05-28
 author:     LXG
 header-img: img/post-bg-android.jpg
@@ -36,7 +37,7 @@ tags:
 
 out/target/common/R/com/android/internal/R.java
 
-```
+```java
 package com.android.internal;
 
 public final class R {

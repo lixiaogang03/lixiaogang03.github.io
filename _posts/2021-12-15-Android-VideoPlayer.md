@@ -2,6 +2,7 @@
 layout:     post
 title:      Android VideoPlayer
 subtitle:   音频和视频
+description: "ExoPlayer 是一个不在 Android 框架内的开放源代码项目，它与 Android SDK 分开提供。ExoPlayer 的标准音频和视频组件基于 Android 的 MediaCodec API 构建，该 API 是在 Android 4.1（API 级别 16）中发布的。由于 Exo…"
 date:       2021-12-15
 author:     LXG
 header-img: img/post-bg-digital-native.jpg

@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Kernel Config
 subtitle:   Android 内核配置
+description: "Android Kernel Config：Android 内核配置。主要包含 内核配置、图形界面配置、内核编译、查看设备加载的驱动 等内容。"
 date:       2021-11-23
 author:     LXG
 header-img: img/post-bg-unix-linux.jpg

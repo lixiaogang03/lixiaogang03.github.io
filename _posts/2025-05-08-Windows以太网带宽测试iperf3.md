@@ -2,6 +2,7 @@
 layout:     post
 title:      Windows以太网带宽测试步骤
 subtitle:   iperf3
+description: "可以看到当前windows电脑的IP地址为 192.168.1.54"
 date:       2025-05-08
 author:     LXG
 header-img: img/post-bg-os-metro.jpg

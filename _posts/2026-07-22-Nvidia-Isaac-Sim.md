@@ -2,6 +2,7 @@
 layout:     post
 title:      Nvidia Isaac Sim
 subtitle:   物理仿真
+description: "NVIDIA Isaac Sim 是 NVIDIA 基于 Omniverse 物理仿真平台开发的机器人仿真环境。"
 date:       2026-07-22
 author:     LXG
 header-img: img/post-bg-nvida.jpg

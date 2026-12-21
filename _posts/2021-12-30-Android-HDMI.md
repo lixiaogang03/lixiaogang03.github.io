@@ -2,6 +2,7 @@
 layout:     post
 title:      Android HDMI
 subtitle:   High Definition Multimedia Interface
+description: "VGA: Video Graphics Array 视频图形阵列, 模拟信号, 液晶显示器需要 A/D转换器，模拟信号抗干扰能力差，不适合超高清显示，一般用在1080p以内"
 date:       2021-12-30
 author:     LXG
 header-img: img/post-bg-rwd.jpg

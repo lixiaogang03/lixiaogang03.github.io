@@ -2,6 +2,7 @@
 layout:     post
 title:      Android TaskBar
 subtitle:   PC-style productivity for Android
+description: "Android TaskBar：PC-style productivity for Android。主要包含 启动参数、主界面-AboutFragment 等内容。"
 date:       2020-09-27
 author:     LXG
 header-img: img/post-bg-android.jpg

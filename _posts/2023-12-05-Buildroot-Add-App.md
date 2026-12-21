@@ -2,6 +2,7 @@
 layout:     post
 title:      Buildroot Add App
 subtitle:   T113
+description: "Buildroot Add App：T113。主要包含 新增app源码、buildroot 配置、配置程序为默认启动 等内容。"
 date:       2023-12-05
 author:     LXG
 header-img: img/post-bg-android.jpg

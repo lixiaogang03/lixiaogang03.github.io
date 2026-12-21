@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Restrictions non-SDK interfaces
 subtitle:   android 11 针对非SDK接口的限制
+description: "Android Restrictions non-SDK interfaces：android 11 针对非SDK接口的限制。主要包含 反射限制、日志、android 9 时序图、android 9 黑白名单 等内容。"
 date:       2021-02-19
 author:     LXG
 header-img: img/post-bg-hacker.jpg
@@ -443,7 +444,7 @@ frameworks/base/data/etc/hiddenapi-package-whitelist.xml
 
 ### android 9 out
 
-```
+```txt
 
 ./out/target/common/obj/PACKAGING/hiddenapi-light-greylist.txt
 ./out/target/common/obj/PACKAGING/hiddenapi-dark-greylist.txt

@@ -2,6 +2,7 @@
 layout:     post
 title:      Android SystemServer
 subtitle:   Android system_server process
+description: "系统共享的后台线程，用于执行一些比较耗时的操作，例如磁盘读写"
 date:       2020-11-27
 author:     LXG
 header-img: img/post-bg-android.jpg

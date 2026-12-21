@@ -2,6 +2,7 @@
 layout:     post
 title:      Buildroot Curl 网络请求
 subtitle:   T113 C
+description: "Buildroot Curl 网络请求：T113 C。主要包含 libcurl库引用、实现post请求、JSON 解析开源库、CJSON 用法 等内容。"
 date:       2024-01-09
 author:     LXG
 header-img: img/post-bg-os-metro.jpg

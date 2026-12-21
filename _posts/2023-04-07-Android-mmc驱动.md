@@ -2,6 +2,7 @@
 layout:     post
 title:      Android mmc 驱动
 subtitle:   allwinner, rockchip
+description: "Linux 提供了 MMC 子系统来实现对各种 SD/MMC/EMMC/SDIO 设备访问，MMC 子系统由上到下可以分为三层，MMC/SD card 层，MMC/SD core 层以及 MMC/SD host 层，它们之间的层次关系如下所示。"
 date:       2023-04-07
 author:     LXG
 header-img: img/post-bg-miui-ux.jpg

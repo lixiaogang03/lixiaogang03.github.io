@@ -2,6 +2,7 @@
 layout:     post
 title:      Android 面试
 subtitle:   Android Knowledge System
+description: "Android 面试：Android Knowledge System。主要包含 总体架构、系统启动、图形显示系统、输入输出系统 等内容。"
 date:       2021-02-25
 author:     LXG
 header-img: img/post-bg-android.jpg

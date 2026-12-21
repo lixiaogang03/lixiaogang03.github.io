@@ -2,6 +2,7 @@
 layout:     post
 title:      Android MediaRecorder
 subtitle:   Android 4.4 Media
+description: "Android MediaRecorder：Android 4.4 Media。主要包含 架构 等内容。"
 date:       2021-12-07
 author:     LXG
 header-img: img/post-bg-ioses.jpg

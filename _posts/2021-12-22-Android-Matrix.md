@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Matrix
 subtitle:   矩阵变换
+description: "Android android.graphics.Matrix 类是一个3 x 3的矩阵"
 date:       2021-12-22
 author:     LXG
 header-img: img/post-bg-kuaidi.jpg

@@ -2,6 +2,7 @@
 layout:     post
 title:      Android P resizeTask
 subtitle:   Android Freeform 模式窗口大小调整
+description: "Android P resizeTask：Android Freeform 模式窗口大小调整。相关原理、实践经验与调试记录。"
 date:       2020-09-01
 author:     LXG
 header-img: img/post-bg-android.jpg

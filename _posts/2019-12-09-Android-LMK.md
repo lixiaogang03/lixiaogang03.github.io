@@ -2,6 +2,7 @@
 layout:     post
 title:      Android LMK
 subtitle:   LowMemoryKiller
+description: "位于ProcessList.java中定义了3种命令类型，这些文件的定义必须跟lmkd.c定义完全一致，格式分别如下："
 date:       2019-12-09
 author:     LXG
 header-img: img/post-bg-rwd.jpg

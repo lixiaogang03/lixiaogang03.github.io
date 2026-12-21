@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Jetpack Compose
 subtitle:   应用开发实践
+description: "Jetpack Compose 是一个用于构建原生 Android UI 的 声明式 UI 工具包（Toolkit），使用 Kotlin 编写，灵感来源于 React 和 Flutter。"
 date:       2025-08-01
 author:     LXG
 header-img: img/google_android.jpg

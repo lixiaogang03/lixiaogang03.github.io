@@ -2,6 +2,7 @@
 layout:     post
 title:      Android OTA 升级型号校验
 subtitle:   Recovery
+description: "updater-script：此脚本文件具体描述了更新过程，可根据需要进行客制化 update-binary：此文件是脚本解释器，负责解析updater-script中的操作"
 date:       2022-03-07
 author:     LXG
 header-img: img/post-bg-android.jpg

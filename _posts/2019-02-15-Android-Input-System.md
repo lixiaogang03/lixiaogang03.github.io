@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Input System
 subtitle:   IMS
+description: "设备节点，作为内核与IMS的桥梁，它将原始事件的数据暴露给用户空间，以便IMS可以从中读取事件"
 date:       2019-02-15
 author:     LXG
 header-img: img/post-bg-keybord.jpg

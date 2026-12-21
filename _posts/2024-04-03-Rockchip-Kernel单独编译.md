@@ -2,6 +2,7 @@
 layout:     post
 title:      Rockchip Kernel 单独编译
 subtitle:   android 11 以上
+description: "Rockchip Kernel 单独编译：android 11 以上。相关原理、实践经验与调试记录。"
 date:       2024-04-03
 author:     LXG
 header-img: img/post-bg-android.jpg

@@ -75,7 +75,7 @@ The site automatically deploys to GitHub Pages when pushing to the `master` bran
 - **Side Catalog**: Auto-generated table of contents for posts with `catalog: true`
 - **Tag System**: Featured tags on homepage and dedicated tags page
 - **Search**: Title/tag/subtitle/摘要 search via SimpleJekyllSearch and `search.json` (index is fetched lazily on first search open)
-- **Code Blocks**: Language label + copy button enhancement
+- **Code Blocks**: Language label + copy button enhancement; blocks over 60 lines (long logs/configs) are collapsed by default with an expand toggle in `js/blog-features.js` / `css/blog-features.css`
 - **Back to Top**: Floating button with scroll progress ring
 - **SEO**: Open Graph/Twitter Card meta in `_includes/head.html`, single JSON-LD `BlogPosting` block in `_layouts/post.html`, `sitemap.xml` + `robots.txt`
 - **PWA Support**: Progressive web app with service worker (`sw.js`)

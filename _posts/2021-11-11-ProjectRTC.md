@@ -2,6 +2,7 @@
 layout:     post
 title:      ProjectRTC
 subtitle:   android webrtc remote control
+description: "前端入口， 处理前端页面交互， Camera 打开， 开启远程控制"
 date:       2021-11-11
 author:     LXG
 header-img: img/post-bg-android.jpg

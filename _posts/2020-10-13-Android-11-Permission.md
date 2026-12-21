@@ -2,6 +2,7 @@
 layout:     post
 title:      Android 11 Permission
 subtitle:   PermissionPolicyService
+description: "Android 11 Permission：PermissionPolicyService。主要包含 android 11 权限校验变更、PMS 数据结构、调试 dumpsys package 等内容。"
 date:       2020-10-13
 author:     LXG
 header-img: img/post-bg-android.jpg

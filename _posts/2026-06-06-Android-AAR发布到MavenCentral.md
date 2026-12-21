@@ -2,12 +2,13 @@
 layout:     post
 title:      Android AAR 发布到Maven Central仓库
 subtitle:   aar
+description: "生态控制力的差异：中国平台像“强权物业”，美国平台像“冷酷宪法”"
 date:       2026-06-06
 author:     LXG
 header-img: img/post-bg-android.jpg
 catalog: true
 tags:
-    - android
+    - Android
 ---
 
 ## 常见发布方式

@@ -2,6 +2,7 @@
 layout:     post
 title:      Android NativeDaemonConnector
 subtitle:   netd
+description: "NetworkManagerService 和 netd 之间的桥梁"
 date:       2020-01-03
 author:     LXG
 header-img: img/post-bg-miui-ux.jpg

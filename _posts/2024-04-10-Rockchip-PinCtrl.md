@@ -2,6 +2,7 @@
 layout:     post
 title:      Rockchip PinCtrl
 subtitle:   Rockchip-Developer-Guide-Linux-Pin-Ctrl-CN.pdf
+description: "这个目录包含了系统中所有已注册的pinctrl设备信息。pinctrl设备通常对应着硬件上的pin控制器，用于管理各个GPIO引脚的复用功能（muxing）以及配置上拉/下拉电阻、驱动强度等属性。"
 date:       2024-04-10
 author:     LXG
 header-img: img/post-bg-electronics.jpg

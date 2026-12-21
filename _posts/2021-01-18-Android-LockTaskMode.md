@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Lock Task Mode
 subtitle:   锁定任务模式
+description: "开机初始化---updateLockTaskPackages---updateLockTaskFeaturesLocked"
 date:       2021-01-18
 author:     LXG
 header-img: img/post-bg-hacker.jpg

@@ -2,6 +2,7 @@
 layout:     post
 title:      Android WMS
 subtitle:   WindowManagerService
+description: "Android WMS：WindowManagerService。主要包含 Window 加载视图过程、数据结构、事件处理 等内容。"
 date:       2020-07-31
 author:     LXG
 header-img: img/post-bg-android.jpg

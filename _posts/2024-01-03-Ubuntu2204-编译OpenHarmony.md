@@ -2,6 +2,7 @@
 layout:     post
 title:      Ubuntu2204 编译OpenHarmony
 subtitle:   触觉智能 rk3566 OpenHarmony3.2
+description: "Ubuntu2204 编译OpenHarmony：触觉智能 rk3566 OpenHarmony3.2。主要包含 触觉智能、编译报错-1、编译报错-2、编译报错-3 等内容。"
 date:       2024-01-03
 author:     LXG
 header-img: img/post-bg-android.jpg

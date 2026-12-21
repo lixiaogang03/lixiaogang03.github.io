@@ -2,6 +2,7 @@
 layout:     post
 title:      Android SubscriptionManager
 subtitle:   SubscriptionManager is the application interface to SubscriptionController and provides information about the current Telephony Subscriptions.
+description: "slotid或者phoneid是指卡槽，双卡机器的卡槽1值为0，卡槽2值为1，依次类推"
 date:       2019-08-19
 author:     LXG
 header-img: img/post-bg-android.jpg

@@ -2,6 +2,7 @@
 layout:     post
 title:      Android StackId
 subtitle:   ActivityStack
+description: "Android StackId：ActivityStack。相关原理、实践经验与调试记录。"
 date:       2020-08-14
 author:     LXG
 header-img: img/post-bg-android.jpg

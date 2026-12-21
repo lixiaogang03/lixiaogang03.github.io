@@ -2,6 +2,7 @@
 layout:     post
 title:      Docker Android
 subtitle:   Docker中配置Android编译环境
+description: "Docker Android：Docker中配置Android编译环境。主要包含 安装Docker、编译Image、导入镜像、挂载容器 等内容。"
 date:       2020-11-08
 author:     LXG
 header-img: img/post-bg-rwd.jpg

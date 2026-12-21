@@ -2,6 +2,7 @@
 layout:     post
 title:      Android P WindowConfiguration
 subtitle:   窗口配置
+description: "Android P WindowConfiguration：窗口配置。相关原理、实践经验与调试记录。"
 date:       2020-08-12
 author:     LXG
 header-img: img/post-bg-android.jpg

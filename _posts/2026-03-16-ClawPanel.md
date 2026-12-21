@@ -2,6 +2,7 @@
 layout:     post
 title:      ClawPanel
 subtitle:   OpenClaw 可视化面板
+description: "BSP Bootloader + BSP Kernel + Armbian rootfs"
 date:       2026-03-16
 author:     LXG
 header-img: img/post-bg-hacker.jpg

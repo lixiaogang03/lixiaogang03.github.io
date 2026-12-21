@@ -2,6 +2,7 @@
 layout:     post
 title:      Buildroot dhcpcd编译报错问题
 subtitle:   T113
+description: "最终生成patch文件文件放入buildroot/buildroot-201902/package/dhcpcd/0001-iconfig-build-error.patch"
 date:       2023-12-26
 author:     LXG
 header-img: img/post-bg-os-metro.jpg

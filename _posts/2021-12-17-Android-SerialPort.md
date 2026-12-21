@@ -2,6 +2,7 @@
 layout:     post
 title:      Android SerialPort
 subtitle:   modbus
+description: "RS-485（目前称为EIA/TIA-485）是通信物理层的标准接口，一种信号传输方式， OSI（开放系统互连）模型的第一级。创建 RS-485 是为了扩展 RS-232 接口的物理功能。"
 date:       2021-12-17
 author:     LXG
 header-img: img/post-bg-unix-linux.jpg

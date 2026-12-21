@@ -2,6 +2,7 @@
 layout:     post
 title:      Android AppOpsService
 subtitle:   Application Operations Service
+description: "在 Android 系统中存在一个叫做 \"appops\" 的系统服务，该服务定义了一系列的“应用操作”(application operation, op)。其中部分“应用操作”与“权限”对应（如 OPCAMERA 与“相机权限”），其余则对应单独的功能（如 OPREADCLIPBOARD 与读取…"
 date:       2021-01-11
 author:     LXG
 header-img: img/post-bg-android.jpg

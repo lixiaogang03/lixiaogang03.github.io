@@ -2,6 +2,7 @@
 layout:     post
 title:      Android 11 DropBoxManager
 subtitle:   DropBoxManagerService
+description: "DropBoxManager entries are not sent anywhere directly, but other system services and debugging tools may scan and upload entries for processing."
 date:       2020-12-24
 author:     LXG
 header-img: img/post-bg-keybord.jpg

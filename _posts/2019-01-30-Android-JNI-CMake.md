@@ -2,6 +2,7 @@
 layout:     post
 title:      Android JNI CMake
 subtitle:   CMake is an open-source, cross-platform family of tools designed to build, test and package software.
+description: "CMake 是一个跨平台的自动化建构系统, 它使用一个名为 CMakeLists.txt 的文件来描述构建过程,可以产生标准的构建文件, 如 Unix 的 Makefile 或Windows Visual C++ 的 projects/workspaces 文件 CMakeLists.txt 需要…"
 date:       2019-01-30
 author:     LXG
 header-img: img/post-bg-unix-linux.jpg
@@ -57,7 +58,7 @@ ADD_EXECUTABLE(main ${DIR_SRCS})
 ```
 
 ### 构建-cmake .
-```
+```txt
 -- The C compiler identification is GNU 5.4.0
 -- The CXX compiler identification is GNU 5.4.0
 -- Check for working C compiler: /usr/bin/cc
@@ -79,7 +80,7 @@ ADD_EXECUTABLE(main ${DIR_SRCS})
 
 ### 构建结果
 
-```
+```txt
 ├── CMakeCache.txt
 ├── CMakeFiles
 │   ├── 3.5.1
@@ -120,7 +121,7 @@ ADD_EXECUTABLE(main ${DIR_SRCS})
 ```
 
 ### 执行编译-make
-```
+```txt
 [ 50%] Building CXX object CMakeFiles/main.dir/main.cpp.o
 [100%] Linking CXX executable main
 [100%] Built target main

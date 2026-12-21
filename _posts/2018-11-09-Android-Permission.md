@@ -1,7 +1,8 @@
 ---
 layout:     post
 title:      Android Permission
-subtitle:   ROM
+subtitle:   权限机制
+description: "Android Permission：权限机制。相关原理、实践经验与调试记录。"
 date:       2018-11-09
 author:     LXG
 header-img: img/post-bg-hacker.jpg

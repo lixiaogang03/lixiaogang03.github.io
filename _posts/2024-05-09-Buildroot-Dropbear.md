@@ -2,6 +2,7 @@
 layout:     post
 title:      Buildroot Dropbear
 subtitle:   A smallish SSH server and client
+description: "安全性：Telnet 是一种非常老的远程访问协议，它以明文形式传输数据，包括用户名和密码，因此极其不安全。任何在网络中监听流量的人都能轻易获取这些敏感信息。 功能：Telnet 主要用于远程登录和命令行交互，允许用户在本地计算机上操作远程主机上的命令行界面。 端口：默认使用TCP端口23。 现代使…"
 date:       2024-05-09
 author:     LXG
 header-img: img/post-bg-unix-linux.jpg

@@ -2,6 +2,7 @@
 layout:     post
 title:      Android TelephonyManager
 subtitle:   eSIM
+description: "TelephonyTesgistry 实现手机无线电信息集中管理和通知，通过回调或广播的形式通知应用等如下信息："
 date:       2019-08-06
 author:     LXG
 header-img: img/post-bg-ios9-web.jpg

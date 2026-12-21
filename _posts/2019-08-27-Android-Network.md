@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Network
 subtitle:   Android 网络管理架构
+description: "ConnectivityService（简称CS）是Android系统中的网络连接大管家，所有类型（如WiFi、Telephony、Ethernet等）的网络都需要注册关联到CS并提供链路请求接口。CS主要提供了以下几个方面的功能："
 date:       2019-08-27
 author:     LXG
 header-img: img/post-bg-os-metro.jpg

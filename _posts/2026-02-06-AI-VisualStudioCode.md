@@ -2,6 +2,7 @@
 layout:     post
 title:      AI Visual Studio Code
 subtitle:   AI 编程
+description: "AI 大模型在 VS Code 上普遍适配，是因为 VS Code 开放、轻量、插件丰富，而且拥有 全球开发者用户群，技术实现简单、用户体验好、覆盖面广"
 date:       2026-02-06
 author:     LXG
 header-img: img/post-bg-e2e-ux.jpg

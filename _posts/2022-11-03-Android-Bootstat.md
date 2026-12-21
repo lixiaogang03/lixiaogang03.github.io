@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Bootstat
 subtitle:   Android 启动原因
+description: "引导加载程序使用专用的硬件和内存资源来确定设备重新启动的原因，然后将 androidboot.bootreason= 添加到用于启动设备的 Android 内核命令行中，以传达这一判定。然后，init 会转换此命令行，使其传播到 Android 属性 bootloaderbootreasonpro…"
 date:       2022-11-03
 author:     LXG
 header-img: img/post-bg-android.jpg

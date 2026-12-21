@@ -2,6 +2,7 @@
 layout:     post
 title:      Rockchip NPU
 subtitle:   AI 人工智能
+description: "NPU 英语全称为 Neural Process Unit，译为神经网络处理器。NPU 是在电路层来模拟人类的神经元和突触，所以特别擅长处理人工智能任务。"
 date:       2024-02-18
 author:     LXG
 header-img: img/post-bg-nvida.jpg

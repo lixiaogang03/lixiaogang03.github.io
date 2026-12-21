@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Debug
 subtitle:   android debug
+description: "Android Debug：android debug。相关原理、实践经验与调试记录。"
 date:       2018-12-26
 author:     LXG
 header-img: img/post-bg-android.jpg

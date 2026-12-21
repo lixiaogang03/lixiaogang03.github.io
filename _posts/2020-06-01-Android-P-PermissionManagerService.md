@@ -2,6 +2,7 @@
 layout:     post
 title:      Android P PermissionManagerService
 subtitle:   权限管理服务
+description: "Android 安装一个APK的时候首先会解析APK，而解析APK则需要用到一个工具类，这个工具类就是PackageParser"
 date:       2020-06-01
 author:     LXG
 header-img: img/post-bg-rwd.jpg

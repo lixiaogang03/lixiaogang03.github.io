@@ -2,6 +2,7 @@
 layout:     post
 title:      Android WorkManager
 subtitle:   Android Jetpack
+description: "WorkManager 是一个 API，可供您轻松调度那些即使在退出应用或重启设备后仍应运行的可延期异步任务。WorkManager API 是一个适合用来替换先前的 Android 后台调度 API（包括 FirebaseJobDispatcher、GcmNetworkManager 和 Job…"
 date:       2021-06-30
 author:     LXG
 header-img: img/post-bg-android.jpg

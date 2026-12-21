@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Webrtc 优化
 subtitle:   从源码角度分析
+description: "Google 已经停止webrtc android sdk 的更新了, 最新的版本是Aug 27, 2020更新的"
 date:       2024-10-17
 author:     LXG
 header-img: img/post-bg-xiaomi.jpg

@@ -2,6 +2,7 @@
 layout:     post
 title:      Android P WindowMode
 subtitle:   WINDOWING_MODE_FREEFORM
+description: "Android P WindowMode：WINDOWINGMODEFREEFORM。主要包含 调用栈 等内容。"
 date:       2020-08-19
 author:     LXG
 header-img: img/post-bg-miui-ux.jpg

@@ -2,6 +2,7 @@
 layout:     post
 title:      World Model
 subtitle:   世界模型
+description: "世界模型是一个预测模型。它允许智能体在不进行实际物理操作的情况下，在“脑海”中模拟出：“如果我采取某个动作，世界将会发生什么变化？”"
 date:       2026-05-22
 author:     LXG
 header-img: img/post-bg-world.jpg
@@ -177,7 +178,7 @@ GR00T / Robot Policy
 
 **NVIDIA 理想做法：**
 
-```
+```txt
 
 校园数字孪生
 

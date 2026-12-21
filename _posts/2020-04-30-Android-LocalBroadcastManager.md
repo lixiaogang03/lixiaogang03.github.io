@@ -2,6 +2,7 @@
 layout:     post
 title:      Android LocalBroadcastManager
 subtitle:   Activity 与 Service 通信
+description: "Acitivity 将实例传入 Service, 同时利用回调更新UI 2. Service 持有 Activity的Handler 对象 3. 利用系统的 LocalBroadcastManager, Service send message, Activity receive message…"
 date:       2020-04-30
 author:     LXG
 header-img: img/post-bg-rwd.jpg

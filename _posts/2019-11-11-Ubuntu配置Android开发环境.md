@@ -2,6 +2,7 @@
 layout:     post
 title:      Ubuntu配置Android开发环境
 subtitle:   Ubuntu 16.04
+description: "U盘制作启动盘 F12 (Dell) 进入启动选择U盘启动 安装"
 date:       2019-11-11
 author:     LXG
 header-img: img/post-bg-android.jpg

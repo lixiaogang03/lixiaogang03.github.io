@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Architecture Components
 subtitle:   Android Architecture Components samples
+description: "Android 架构组件是一组库，可帮助您设计稳健、可测试且易维护的应用。您可以从管理界面组件生命周期和处理数据持久性的类着手。"
 date:       2020-07-21
 author:     LXG
 header-img: img/post-bg-ioses.jpg

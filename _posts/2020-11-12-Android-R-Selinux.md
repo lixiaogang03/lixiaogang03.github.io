@@ -2,6 +2,7 @@
 layout:     post
 title:      Android R Selinux
 subtitle:   增强型Linux
+description: "操作 - 试图进行的操作会使用括号突出显示：read write 或 setenforce 操作方 - scontext（来源环境）条目表示操作方；在此例中为 rmtstorage 守护程序 对象 - tcontext（目标环境）条目表示对哪个对象执行操作；在此例中为 kmem 结果 - tcla…"
 date:       2020-11-12
 author:     LXG
 header-img: img/post-bg-hacker.jpg

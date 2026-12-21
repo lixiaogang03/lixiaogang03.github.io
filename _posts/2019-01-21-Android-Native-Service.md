@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Native Service
 subtitle:   A native binder service demo
+description: "需要提供IBinder接口，以便应用程序可以进行跨进程的绑定和调用"
 date:       2019-01-21
 author:     LXG
 header-img: img/post-bg-rwd.jpg
@@ -387,7 +388,7 @@ squareserver
 ```
 
 ### system/core/rootdir/init.rc
-```
+```rc
 service squareserver /system/bin/squareserver
     class core
     user root

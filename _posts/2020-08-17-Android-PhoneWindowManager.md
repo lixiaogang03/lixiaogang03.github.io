@@ -2,6 +2,7 @@
 layout:     post
 title:      Android PhoneWindowManager
 subtitle:   WindowManagerPolicy implementation for the Android phone UI
+description: "Android PhoneWindowManager：WindowManagerPolicy implementation for the Android phone UI。相关原理、实践经验与调试记录。"
 date:       2020-08-17
 author:     LXG
 header-img: img/post-bg-rwd.jpg

@@ -2,6 +2,7 @@
 layout:     post
 title:      Android 11 Property System
 subtitle:   属性系统
+description: "Android系统一启动就会从若干属性脚本文件中加载属性内容 2. Android系统中的所有属性(key/value)会存入同一块共享内存中 3. 系统中的各个进程会将这块共享内存映射到自己的内存空间，这样就可以直接读取属性内容了 4. 系统中只有一个实体可以设置、修改属性值，它就是属性系统(i…"
 date:       2020-12-21
 author:     LXG
 header-img: img/post-bg-android.jpg

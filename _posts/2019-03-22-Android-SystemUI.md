@@ -1,7 +1,8 @@
 ---
 layout:     post
-title:      Android SystemUI
+title:      Android SystemUI 概览
 subtitle:   SystemUI is a persistent process that provides UI for the system but outside of the system_server process.
+description: "Android SystemUI 概览：SystemUI is a persistent process that provides UI for the system but outside of the systemserver process.。主要包含 架构 等内容。"
 date:       2019-03-22
 author:     LXG
 header-img: img/post-bg-rwd.jpg

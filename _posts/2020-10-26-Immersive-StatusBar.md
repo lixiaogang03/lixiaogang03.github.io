@@ -2,6 +2,7 @@
 layout:     post
 title:      Immersive StatusBar
 subtitle:   沉浸式状态栏
+description: "在Android源码的注释中解释为 window content 的一系列插入集合，final 型，不可修改，但后期可能继续扩展。其主要成员包括 mSystemWindowInsets， mWindowDecorInsets， mStableInsets。"
 date:       2020-10-26
 author:     LXG
 header-img: img/post-bg-miui-ux.jpg

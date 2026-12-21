@@ -2,6 +2,7 @@
 layout:     post
 title:      MQTT Debug
 subtitle:   Message Queuing Telemetry Transport
+description: "MQTT X 是 EMQ 开源的一款优雅的跨平台 MQTT 5.0 桌面客户端，它支持 macOS, Linux, Windows。"
 date:       2021-09-06
 author:     LXG
 header-img: img/post-bg-android.jpg

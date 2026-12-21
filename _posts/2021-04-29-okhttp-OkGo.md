@@ -2,6 +2,7 @@
 layout:     post
 title:      okhttp-OkGo
 subtitle:   https://github.com/jeasonlzy/okhttp-OkGo
+description: "okhttp-OkGo：https://github.com/jeasonlzy/okhttp-OkGo。主要包含 初始化 等内容。"
 date:       2021-04-29
 author:     LXG
 header-img: img/post-bg-android.jpg

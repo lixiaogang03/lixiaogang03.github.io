@@ -2,6 +2,7 @@
 layout:     post
 title:      lingbot-map大模型测试
 subtitle:   蚂蚁灵波科技
+description: "LingBot-Map 是蚂蚁灵波科技开源的流式三维重建模型，普通 RGB 摄像头可在视频采集过程中实时完成相机位姿估计与场景三维结构重建。模型以纯自回归式建模为核心，基于几何上下文 Transformer 架构，在 Oxford Spires 等权威基准上实现轨迹精度较此前最优流式方法提升约 2…"
 date:       2026-04-20
 author:     LXG
 header-img: img/post-bg-tesla.jpg

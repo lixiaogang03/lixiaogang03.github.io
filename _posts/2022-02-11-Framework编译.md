@@ -2,6 +2,7 @@
 layout:     post
 title:      Framework 编译
 subtitle:   定制framework
+description: "JAR文件的全称是Java Archive File，意思就是Java档案文件。通常JAR文件是一种压缩文件，与常见的ZIP压缩文件兼容，同城也被称为JAR包。 JAR文件与zip文件的去区别就是在JAR文件中默认包含了一个名为META-INF/MANIFEST.MF的清单文件，这个清单文件是在生…"
 date:       2022-02-11
 author:     LXG
 header-img: img/post-bg-miui-ux.jpg

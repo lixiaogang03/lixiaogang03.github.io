@@ -217,6 +217,22 @@
             pre.parentNode.insertBefore(wrapper, pre);
             wrapper.appendChild(header);
             wrapper.appendChild(pre);
+
+            // 长代码/日志默认折叠，避免整页被大段日志刷屏
+            var lineCount = (codeElement.textContent || '').split('\n').length;
+            if (lineCount > 60) {
+                wrapper.classList.add('code-collapsible', 'collapsed');
+                var toggle = document.createElement('button');
+                toggle.type = 'button';
+                toggle.className = 'code-collapse-toggle';
+                var collapsedText = '展开全部（共 ' + lineCount + ' 行）';
+                toggle.textContent = collapsedText;
+                toggle.addEventListener('click', function () {
+                    var collapsed = wrapper.classList.toggle('collapsed');
+                    toggle.textContent = collapsed ? collapsedText : '收起代码';
+                });
+                wrapper.appendChild(toggle);
+            }
         });
 
         // 显示复制成功状态

@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Recovery
 subtitle:   Recovery Mode
+description: "Normal 正常启动 Safe mode 安全模式 Bootloader 模式 Recovery mode 恢复模式 Diagnostic mode 诊断模式 Fastboot mode"
 date:       2021-09-29
 author:     LXG
 header-img: img/post-bg-android.jpg

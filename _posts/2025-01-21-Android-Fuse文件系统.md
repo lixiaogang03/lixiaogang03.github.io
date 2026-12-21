@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Fuse 文件系统
 subtitle:   android 11
+description: "Fuse包含一个内核模块和一个用户空间守护进程 2. 内核模块加载时被注册成 Linux 虚拟文件系统的一个 fuse 文件系统驱动 3. 还注册了一个/dev/fuse的块设备。该块设备作为fuse daemon与内核通信的桥梁，fuse daemon通过/dev/fuse读取fuse requ…"
 date:       2025-01-21
 author:     LXG
 header-img: img/post-bg-xiaomi.jpg
@@ -48,7 +49,7 @@ rk3568_android_11/kernel/fs/fuse$ tree
 
 fuse 分区
 
-```
+```bash
 
 rk3568_r:/ $ mount | grep fuse
 none on /sys/fs/fuse/connections type fusectl (rw,relatime)

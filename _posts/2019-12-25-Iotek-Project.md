@@ -2,6 +2,7 @@
 layout:     post
 title:      Iotek Project
 subtitle:   2014 Iotek Personal Project
+description: "系统初始化 2. 管理员登录 3. 彩民登录 4. 新用户注册 5. 系统退出"
 date:       2019-12-25
 author:     LXG
 header-img: img/post-bg-unix-linux.jpg

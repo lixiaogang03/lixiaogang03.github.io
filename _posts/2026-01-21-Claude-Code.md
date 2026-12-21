@@ -1,7 +1,8 @@
 ---
 layout:     post
-title:      Claude Code
+title:      Claude Code 入门与配置
 subtitle:   AI Code
+description: "Claude Code 是由 Anthropic 推出的一个 AI 编程助手 / 编程代理（agent‑based AI coding tool），专注于帮助开发者在 终端（Terminal / CLI） 和 IDE 中快速、智能地编写、理解、修改和管理代码。它不仅是一个聊天式助手，而是一个能直接…"
 date:       2026-01-21
 author:     LXG
 header-img: img/post-bg-digital_circuits.jpg

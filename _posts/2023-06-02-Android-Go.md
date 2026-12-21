@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Go
 subtitle:   低内存设备配置
+description: "Android Go：低内存设备配置。主要包含 规格要求 等内容。"
 date:       2023-06-02
 author:     LXG
 header-img: img/post-bg-android.jpg

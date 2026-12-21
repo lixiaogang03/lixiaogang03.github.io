@@ -2,6 +2,7 @@
 layout:     post
 title:      android VINTF 机制
 subtitle:   Vendor Interface Versioning and Testing Framework
+description: "VINTF（Vendor Interface Versioning and Testing Framework）是用于验证 Android 系统框架（Framework） 和 供应商实现（Vendor Implementation） 之间兼容性的机制。 AOSP 在编译时，会生成和校验 VINTF…"
 date:       2025-03-08
 author:     LXG
 header-img: img/post-bg-android.jpg

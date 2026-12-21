@@ -2,6 +2,7 @@
 layout:     post
 title:      Android WindowManagerService
 subtitle:   WMS
+description: "Android系统中的窗口是屏幕上的一块用于绘制各种UI元素的一个矩形区域。窗口的概念是独占有一个Surfaces实例的显示区域：Dialog、Toast、StatusBar、NavigationBar、WallPaper、Activity"
 date:       2019-10-23
 author:     LXG
 header-img: img/post-bg-rwd.jpg
@@ -332,6 +333,7 @@ WindowToken主要有两个作用：
     final H mH = new H();
 
 ```
+
 用于将任务加入到主线程的消息队列中，这样代码逻辑就会在主线程(system_server)中执行
 
 ### InputManagerService

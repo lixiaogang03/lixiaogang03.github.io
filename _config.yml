@@ -10,7 +10,7 @@ baseurl: ""      # for example, '/blog' if your blog hosted on 'host/blog'
 github_repo: "https://github.com/lixiaogang03/lixiaogang03.github.io.git" # you code repository
 
 # 静态资源版本号: 修改 css/js 后手动递增, 避免每次构建都使缓存失效
-asset_version: "2026.12.21.1"
+asset_version: "2026.12.21.2"
 
 # Sidebar settings
 sidebar: true                           # whether or not using Sidebar.

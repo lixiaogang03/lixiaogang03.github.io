@@ -2,6 +2,7 @@
 layout:     post
 title:      Android RTC 时钟
 subtitle:   allwinner rockchip
+description: "Linux时间有两个， 系统时间(Wall Time)， RTC时间, 上电--RTC驱动加载--从RTC同步时间到WT时间"
 date:       2023-04-04
 author:     LXG
 header-img: img/post-bg-android.jpg

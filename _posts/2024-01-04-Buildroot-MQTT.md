@@ -2,6 +2,7 @@
 layout:     post
 title:      Buildroot MQTT
 subtitle:   T113 linux
+description: "paho-mqtt3a ： 一般实际开发中就是使用这个，a表示的是异步消息推送（asynchronous） paho-mqtt3as ： as表示的是 异步+加密（asynchronous+OpenSSL） paho-mqtt3c ： c 表示的是同步（Synchronize），一般性能较差，是发…"
 date:       2024-01-04
 author:     LXG
 header-img: img/post-bg-unix-linux.jpg

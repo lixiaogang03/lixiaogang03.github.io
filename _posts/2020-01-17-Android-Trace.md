@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Trace
 subtitle:   代码调试方法
+description: "以下分别列举输出Java, Native, Kernel的调用栈方式："
 date:       2020-01-17
 author:     LXG
 header-img: img/post-bg-android.jpg

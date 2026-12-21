@@ -2,6 +2,7 @@
 layout:     post
 title:      Android WatchDog
 subtitle:   看门狗
+description: "用于检查是Monitor对象可能发生的死锁, AMS, PKMS, WMS等核心的系统服务都是Monitor对象。"
 date:       2019-12-01
 author:     LXG
 header-img: img/post-bg-kuaidi.jpg

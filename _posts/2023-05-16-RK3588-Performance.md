@@ -2,6 +2,7 @@
 layout:     post
 title:      RK3588 Performance
 subtitle:   性能模式
+description: "CPUFreq 是内核开发者定义的⼀套⽀持根据指定的 governor 动态调整 CPU 频率和电压的框架模型，它能有效地降低 CPU 的功耗，同时兼顾 CPU 的性能。CPUFreq framework 由 governor、core、driver、stats 组成，软架构如下："
 date:       2023-05-16
 author:     LXG
 header-img: img/post-bg-kuaidi.jpg
@@ -152,7 +153,7 @@ CPUFreq stats：提供 cpufreq 有关的统计信息。
 
 RK3588的cpu是4个A55+4个A76
 
-```
+```bash
 
 rk3588_s:/ $ ls -al /sys/devices/system/cpu/cpufreq/
 total 0

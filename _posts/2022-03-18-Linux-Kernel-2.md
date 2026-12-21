@@ -2,6 +2,7 @@
 layout:     post
 title:      Linux Kernel 2
 subtitle:   https://www.kernel.org/
+description: "内核是独立的软件，它没有使用任何C语言库，它实现了现代库中可能的所有机制。"
 date:       2022-03-18
 author:     LXG
 header-img: img/post-bg-unix-linux.jpg

@@ -2,6 +2,7 @@
 layout:     post
 title:      Battery Optimization
 subtitle:   Optimize for battery life
+description: "如果用户设备未插接电源、处于静止状态一段时间且屏幕关闭，设备会进入低电耗模式。 在低电耗模式下，系统会尝试通过限制应用对网络和 CPU 密集型服务的访问来节省电量。 这还可以阻止应用访问网络并推迟其作业、同步和标准闹铃。"
 date:       2019-03-12
 author:     LXG
 header-img: img/post-bg-android.jpg

@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Camera
 subtitle:   安卓相机入门
+description: "应用代码位于应用框架级别，它使用 android.hardware.Camera API 与相机硬件进行互动。在内部，此代码会调用相应的 JNI 粘合类，以访问与相机互动的原生代码。"
 date:       2021-10-27
 author:     LXG
 header-img: img/post-bg-miui-ux.jpg

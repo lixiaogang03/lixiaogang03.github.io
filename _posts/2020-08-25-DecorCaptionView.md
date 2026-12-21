@@ -2,6 +2,7 @@
 layout:     post
 title:      DecorCaptionView
 subtitle:   Freeform winfow maximize_window
+description: "DecorCaptionView：Freeform winfow maximizewindow。主要包含 布局文件-Android 9、事件处理trace、窗口大小变更、服务端 等内容。"
 date:       2020-08-25
 author:     LXG
 header-img: img/post-bg-digital-native.jpg

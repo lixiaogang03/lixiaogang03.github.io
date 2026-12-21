@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Performance之流畅性
 subtitle:   流畅性主要指的是卡顿、掉帧，Smooth vs Jank
+description: "大多数手机的屏幕刷新频率是60hz，如果在1000/60=16.67ms内没有办法把这一帧的任务执行完毕，就会发生丢帧的现象。丢帧越多，用户感受到的卡顿情况就越严重"
 date:       2021-01-15
 author:     LXG
 header-img: img/post-bg-android.jpg

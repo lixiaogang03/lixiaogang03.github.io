@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Selinux
 subtitle:   Security-Enhanced Linux
+description: "seappcontexts 用于为应用进程和 /data/data 目录分配标签。在每次应用启动时，zygote 进程都会读取此配置；在启动期间，installd 会读取此配置。"
 date:       2019-03-28
 author:     LXG
 header-img: img/post-bg-hacker.jpg

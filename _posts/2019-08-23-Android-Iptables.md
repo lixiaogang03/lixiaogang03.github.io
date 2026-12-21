@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Iptables
 subtitle:   Android network firewall
+description: "应用层的各种网络应用程序基本上都是通过 Linux Socket 编程接口来和内核空间的网络协议栈通信的。 Linux Socket 是从 BSD Socket 发展而来的，它是 Linux 操作系统的重要组成部分之一，它是网络应用程序的基础。 从层次上来说，它位于应用层，是操作系统为应用程序员提…"
 date:       2019-08-23
 author:     LXG
 header-img: img/post-bg-hacker.jpg

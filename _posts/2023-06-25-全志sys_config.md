@@ -2,6 +2,7 @@
 layout:     post
 title:      全志sys_config
 subtitle:   CPU DDR EMMC
+description: "【FAQ575】 如何使用DragonHD进行DDR全盘扫描"
 date:       2023-06-25
 author:     LXG
 header-img: img/post-bg-ioses.jpg

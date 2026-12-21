@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Property
 subtitle:   属性服务
+description: "通过 propertyset(\"ctl.start\", servicexx) 来启动 init.rc 中的 service 是一个很方便方法来调用某个可执行程序或某个脚本程序"
 date:       2019-10-15
 author:     LXG
 header-img: img/post-bg-unix-linux.jpg

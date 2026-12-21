@@ -2,6 +2,7 @@
 layout:     post
 title:      C Primer Plus
 subtitle:   复习C语言知识要点
+description: "1972年，贝尔实验室 2. 编译器 3. C标准 4. C库 5. UNIX、LINUX"
 date:       2019-12-06
 author:     LXG
 header-img: img/post-bg-unix-linux.jpg

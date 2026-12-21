@@ -2,6 +2,7 @@
 layout:     post
 title:      Android HAL
 subtitle:   硬件抽象层
+description: "HAL 可定义一个标准接口以供硬件供应商实现，这可让 Android 忽略较低版本的驱动程序实现。"
 date:       2021-02-26
 author:     LXG
 header-img: img/post-bg-unix-linux.jpg

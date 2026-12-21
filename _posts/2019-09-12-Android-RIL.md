@@ -2,6 +2,7 @@
 layout:     post
 title:      Android RIL
 subtitle:   RILJ, RILC, RILD
+description: "由于 Android 开发者使用的 Modem 是不一样的，各种指令格式，初始化序列都可能不一样，GSM 和 CDMA 就差别更大了，所以为了消除这些差别，Android 设计者将ril做了一个抽象，使用一个虚拟电话的概念。"
 date:       2019-09-12
 author:     LXG
 header-img: img/post-bg-iWatch.jpg
@@ -76,6 +77,7 @@ public interface RILConstants {
 }
 
 ```
+
 ### Unsolicited消息
 
 **Modem 硬件主动上报的消息: 来电、接通电话、接收短信、基站信息等消息**

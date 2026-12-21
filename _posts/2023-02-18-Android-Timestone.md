@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Timestone
 subtitle:   稳定性问题分析
+description: "Android Timestone：稳定性问题分析。主要包含 问题描述、抓取bugreport、timestone 日志、addr2line 解析 等内容。"
 date:       2023-02-18
 author:     LXG
 header-img: img/post-bg-digital-native.jpg

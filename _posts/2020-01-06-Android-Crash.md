@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Crash
 subtitle:   Android App 崩溃处理流程
+description: "Android Crash：Android App 崩溃处理流程。主要包含 Crash处理流程 等内容。"
 date:       2020-01-06
 author:     LXG
 header-img: img/post-bg-rwd.jpg

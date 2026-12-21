@@ -2,6 +2,7 @@
 layout:     post
 title:      AndroidStudio导入AOSP源码
 subtitle:   android studio
+description: "切换编译时的java版本 sudo update-alternatives --config java sudo update-alternatives --config javac"
 date:       2019-01-05
 author:     LXG
 header-img: img/post-bg-android.jpg

@@ -2,6 +2,7 @@
 layout:     post
 title:      Jenkins构建Android系统
 subtitle:   Build great things at any scale
+description: "Jenkins是开源CI&CD软件领导者， 提供超过1000个插件来支持构建、部署、自动化， 满足任何项目的需要。"
 date:       2022-10-11
 author:     LXG
 header-img: img/post-bg-alibaba.jpg

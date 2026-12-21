@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Location
 subtitle:   位置信息服务
+description: "GNSS的全称是全球导航卫星系统（Global Navigation Satellite System），它是泛指所有的卫星导航系统，包括全球的、区域的和增强的， 如美国的GPS、俄罗斯的Glonass、欧洲的Galileo、中国的北斗卫星导航系统，以及相关的增强系统，如美国的WAAS（广域增强系…"
 date:       2021-01-07
 author:     LXG
 header-img: img/post-bg-os-metro.jpg

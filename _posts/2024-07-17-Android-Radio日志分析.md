@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Radio 日志分析
 subtitle:   4G无法上网原因统计
+description: "这条命令是请求设备报告当前服务小区的信息。+QENG 是Quectel（或其他兼容厂商）的扩展AT命令，用于启用或报告各种工程信息，这里 \"servingcell\" 表示请求服务小区的状态"
 date:       2024-07-17
 author:     LXG
 header-img: img/post-bg-phone.jpg

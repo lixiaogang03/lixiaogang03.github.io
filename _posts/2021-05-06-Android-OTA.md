@@ -2,6 +2,7 @@
 layout:     post
 title:      Android OTA
 subtitle:   Android 系统升级
+description: "包含 Linux 内核和最小的根文件系统（加载到 RAM 磁盘）。它装载了系统和其他分区，并启动位于 system 分区上的运行时。"
 date:       2021-05-06
 author:     LXG
 header-img: img/post-bg-miui-ux.jpg

@@ -2,6 +2,7 @@
 layout:     post
 title:      Transformer 训练和推理
 subtitle:   动手深度学习
+description: "实现了一个 带完整可观测日志的 Transformer Seq2Seq（机器翻译模型）"
 date:       2026-04-27
 author:     LXG
 header-img: img/post-bg-board.jpg

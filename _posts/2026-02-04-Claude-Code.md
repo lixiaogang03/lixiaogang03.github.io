@@ -1,7 +1,8 @@
 ---
 layout:     post
-title:      Claude Code
+title:      Claude Code 使用技巧
 subtitle:   AI 编程
+description: "当Claude Code输入请求内容较长时有两种方式可以编辑"
 date:       2026-02-04
 author:     LXG
 header-img: img/post-bg-sky.jpg
@@ -32,6 +33,7 @@ tags:
 ├── todos/               # 用户或模型生成的待办事项列表
 
 ```
+
 ## Claude Code 擅长的方向
 
 | 编程领域          | 擅长程度  | 说明                                                                         |

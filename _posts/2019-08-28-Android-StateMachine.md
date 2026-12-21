@@ -2,6 +2,7 @@
 layout:     post
 title:      Android StateMachine
 subtitle:   状态机
+description: "如果流程围绕某个事物的状态变化进行，显而易见，该轮到状态机图上场了。一个状态机图中只描述一个事物，该事物有多个状态，不同的动作作用到状态上导致状态的转换"
 date:       2019-08-28
 author:     LXG
 header-img: img/post-bg-universe.jpg
@@ -746,6 +747,7 @@ public class HSM extends StateMachine {
 }
 
 ```
+
 ## Demo logcat
 
 ### StateMachine start()

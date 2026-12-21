@@ -2,6 +2,7 @@
 layout:     post
 title:      Android JobScheduler
 subtitle:   Android 定时任务
+description: "Android JobScheduler：Android 定时任务。主要包含 应用、策略实现、持久化 等内容。"
 date:       2020-05-26
 author:     LXG
 header-img: img/post-bg-iWatch.jpg

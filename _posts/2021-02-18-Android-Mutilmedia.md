@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Multimedia
 subtitle:   Android 多媒体
+description: "Android Multimedia：Android 多媒体。主要包含 音频架构、相机架构、图形架构、媒体架构 等内容。"
 date:       2021-02-18
 author:     LXG
 header-img: img/post-bg-android.jpg

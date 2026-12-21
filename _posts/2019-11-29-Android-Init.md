@@ -2,6 +2,7 @@
 layout:     post
 title:      Android init
 subtitle:   init 进程
+description: "init进程是Linux系统中用户空间的第一个进程，进程号固定为1。Kernel启动后，在用户空间启动init进程，并调用init中的main()方法执行init进程的职责。对于init进程的功能分为4部分："
 date:       2019-11-29
 author:     LXG
 header-img: img/post-bg-rwd.jpg

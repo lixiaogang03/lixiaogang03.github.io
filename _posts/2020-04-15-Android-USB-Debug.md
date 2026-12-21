@@ -2,6 +2,7 @@
 layout:     post
 title:      Android USB Debug
 subtitle:   USB调试
+description: "Adb(Android-Debug-Bridge)是为了方便Host与目标Android设备通讯而出现的一种套件，支持USB与TCP/IP的通讯的方式。 Adb分为三个端：Client & Server & Mobile。Adb的部分源代码是混在一起的，很多部分的功能可以重用，各端独立的逻辑使用预…"
 date:       2020-04-15
 author:     LXG
 header-img: img/post-bg-android.jpg

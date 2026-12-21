@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Camera2 App
 subtitle:   android 4.4 camera
+description: "Android Camera2 App：android 4.4 camera。相关原理、实践经验与调试记录。"
 date:       2021-12-04
 author:     LXG
 header-img: img/post-bg-android.jpg

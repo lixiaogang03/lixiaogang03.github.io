@@ -2,6 +2,7 @@
 layout:     post
 title:      RustDesk Docker 编译
 subtitle:   Docker
+description: "为了不每次都使用 sudo 运行 Docker 命令，可以将当前用户添加到 docker 组："
 date:       2024-10-15
 author:     LXG
 header-img: img/post-bg-sky.jpg

@@ -1,7 +1,8 @@
 ---
 layout:     post
 title:      Android Performance Optimization
-subtitle:   ROM
+subtitle:   性能优化
+description: "Android Performance Optimization：性能优化。主要包含 电量分析、CPU 控制策略 等内容。"
 date:       2019-08-22
 author:     LXG
 header-img: img/post-bg-perfomance.jpg

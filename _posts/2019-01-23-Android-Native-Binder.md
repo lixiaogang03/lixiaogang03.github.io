@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Native Binder
 subtitle:   IPC
+description: "Proxy-Stub机制将通用性API包装起来，提供专用性API。在Java层Android提供了AIDL.exe工具来协助建立Proxy-Stub机制"
 date:       2019-01-23
 author:     LXG
 header-img: img/post-bg-re-vs-ng2.jpg

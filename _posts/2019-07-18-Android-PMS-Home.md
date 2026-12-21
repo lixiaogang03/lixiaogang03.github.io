@@ -2,6 +2,7 @@
 layout:     post
 title:      Android PMS Home
 subtitle:   Default Home App
+description: "pref[erred]: print preferred package settings"
 date:       2019-07-18
 author:     LXG
 header-img: img/post-bg-rwd.jpg

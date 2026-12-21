@@ -2,6 +2,7 @@
 layout:     post
 title:      Android Window Draw
 subtitle:   窗口结构、布局、绘制
+description: "Android Window Draw：窗口结构、布局、绘制。主要包含 窗口结构、APP 数据结构 等内容。"
 date:       2020-08-24
 author:     LXG
 header-img: img/post-bg-rwd.jpg

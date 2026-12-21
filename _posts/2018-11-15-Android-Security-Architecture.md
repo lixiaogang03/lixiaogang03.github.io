@@ -1,7 +1,8 @@
 ---
 layout:     post
 title:      Android Security Architecture
-subtitle:   ROM
+subtitle:   安全架构
+description: "编译生成文件: out/target/product/msm893732/obj/ETC/sepolicyintermediates/policy.conf"
 date:       2018-11-15
 author:     LXG
 header-img: img/post-bg-hacker.jpg

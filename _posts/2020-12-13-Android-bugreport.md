@@ -2,6 +2,7 @@
 layout:     post
 title:      Android bugreport
 subtitle:   adb bugreport
+description: "真正执行命令的进程 frameworks/native/cmds/dumpstate/"
 date:       2020-12-13
 author:     LXG
 header-img: img/post-bg-miui-ux.jpg

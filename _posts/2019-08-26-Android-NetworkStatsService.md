@@ -2,6 +2,7 @@
 layout:     post
 title:      Android NetworkStatsService
 subtitle:   流量统计服务
+description: "Android NetworkStatsService：流量统计服务。相关原理、实践经验与调试记录。"
 date:       2019-08-26
 author:     LXG
 header-img: img/post-bg-e2e-ux.jpg

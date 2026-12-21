@@ -2,6 +2,7 @@
 layout:     post
 title:      Android WindowState
 subtitle:   WindowState
+description: "android屏幕边界划分，屏幕有overscan区域、状态栏、导航栏、输入法，PhoneWindowManager定义了这些区域代表了屏幕上不同的组合"
 date:       2020-08-05
 author:     LXG
 header-img: img/post-bg-miui-ux.jpg

@@ -2,6 +2,7 @@
 layout:     post
 title:      Android GPIO
 subtitle:   General-Purpose Input/Output
+description: "Device Tree 是一种描述硬件的数据结构，它起源于 OpenFirmware（OF）。在 Linux2.6 中，ARM 架构的板机硬件细节过多地被硬编码在 arch/arm/plat-xxx 和 arch/arm/mach-xxx，采用 Device Tree 后，许多硬件的细节可以直接透…"
 date:       2021-12-24
 author:     LXG
 header-img: img/post-bg-android.jpg
@@ -272,7 +273,7 @@ drwxr-xr-x 3 root root    0 2021-12-24 13:56 ..
 
 cat sys/kernel/debug/gpio
 
-```
+```bash
 
 adb root
 adb remount

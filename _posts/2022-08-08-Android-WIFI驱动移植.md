@@ -2,6 +2,7 @@
 layout:     post
 title:      Android WIFI 驱动移植
 subtitle:   Realtek 8723ds
+description: "AP模式: Access Point，提供无线接入服务，允许其它无线设备接入，提供数据访问，一般的无线路由/网桥工作在该模式下。AP和AP之间允许相互连接。 Sta模式: Station, 类似于无线终端，sta本身并不接受无线的接入，它可以连接到AP，一般无线网卡即工作在该模式。"
 date:       2022-08-08
 author:     LXG
 header-img: img/post-bg-android.jpg

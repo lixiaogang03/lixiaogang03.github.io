@@ -2,6 +2,7 @@
 layout:     post
 title:      Android PMS Verification
 subtitle:   PackageManagerService
+description: "Android PMS Verification：PackageManagerService。主要包含 应用安装检查 Package Verifiers、核心代码、dumpsys 调试 等内容。"
 date:       2019-07-17
 author:     LXG
 header-img: img/post-bg-ioses.jpg

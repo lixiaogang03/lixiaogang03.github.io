@@ -2,6 +2,7 @@
 layout:     post
 title:      Android APN
 subtitle:   Access Point Name
+description: "从定义可看出，APN是GGSN的引用，被internal GPRS DNS转换为GGSN的IP地址。"
 date:       2021-05-19
 author:     LXG
 header-img: img/post-bg-digital-native.jpg

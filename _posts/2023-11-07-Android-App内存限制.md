@@ -2,6 +2,7 @@
 layout:     post
 title:      Android App 内存限制
 subtitle:   Java Native
+description: "为了允许多个进程同时运行，Android 针对为每个应用分配的堆大小设置了硬性限制。设备的确切堆大小限制因设备总体可用的 RAM 容量而异。如果您的应用达到堆容量上限并尝试分配更多内存，系统就会抛出 OutOfMemoryError。"
 date:       2023-11-07
 author:     LXG
 header-img: img/post-bg-android.jpg

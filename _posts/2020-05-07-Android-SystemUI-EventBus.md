@@ -2,6 +2,7 @@
 layout:     post
 title:      Android SystemUI EventBus
 subtitle:   事件总线
+description: "EventBus的处理流程是订阅者在EventBus中register(订阅)事件，当发布者发送出事件时，EventBus根据事件查找到订阅了该事件的订阅者列表，并逐一调用订阅者的onBusEvent()事件响应函数，把事件传给订阅者处理。"
 date:       2020-05-07
 author:     LXG
 header-img: img/post-bg-android.jpg
@@ -148,7 +149,7 @@ public class EventBus extends BroadcastReceiver {
 
 ### 事件发送和处理（屏幕固定）
 
-```
+```txt
 
 1970-11-15 08:10:17.218 1762-1762/com.android.systemui D/EventBus: [1762, u0] send(UserInteractionEvent)
 1970-11-15 08:10:17.218 1762-1762/com.android.systemui D/EventBus: [1762, u0]  -> TaskStackView [0x5a42352, P3] onBusEvent(UserInteractionEvent)

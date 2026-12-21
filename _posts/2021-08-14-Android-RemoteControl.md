@@ -2,6 +2,7 @@
 layout:     post
 title:      Android RemoteControl
 subtitle:   Android 远程控制实现
+description: "webrtc 技术 2. Android 屏幕录制 3. 模拟坐标点击"
 date:       2021-08-14
 author:     LXG
 header-img: img/post-bg-os-metro.jpg

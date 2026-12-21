@@ -2,6 +2,7 @@
 layout:     post
 title:      Rockchip DRM Display
 subtitle:   屏幕调试
+description: "从上面的 DSS 框图可以看到,在整个显示通路的最后端,是由 RGA,GPU、VPU 组成的显示图形加速模块,他们是专门针对图像处理优化设计的硬件 IP,能够高效的进行图像的生成和进一步处理(比如 GPU 通过 opengl 功能提供图像渲染功能,RGA 可以对图像数据进行缩放,旋转,合成等 2D…"
 date:       2022-12-02
 author:     LXG
 header-img: img/post-bg-miui-ux.jpg
