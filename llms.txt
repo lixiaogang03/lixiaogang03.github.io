@@ -1,0 +1,28 @@
+---
+layout: null
+permalink: /llms.txt
+---
+# {{ site.SEOTitle }}
+
+> 嵌入式系统（Android / Linux / BSP）工程师的长期技术博客（{{ site.posts | size }} 篇原创工程记录），聚焦 Android Framework 源码分析、Rockchip / Allwinner BSP 与 Linux 驱动硬件排错、ROS2 无人车 / SLAM 与端侧 AI 落地实践。
+
+## 核心入口
+
+- [首页]({{ site.url }}{{ site.baseurl }}/)：最新 20 篇文章与年份导航
+- [精选代表作]({{ site.url }}{{ site.baseurl }}/featured/)：经过真机验证的源码分析、排错与工程实践文章
+- [技术系列]({{ site.url }}{{ site.baseurl }}/series/)：按专题整理的体系化阅读路径
+- [全部归档]({{ site.url }}{{ site.baseurl }}/archive/)：按年月归档的全部 {{ site.posts | size }} 篇文章
+- [关于作者]({{ site.url }}{{ site.baseurl }}/about/)：技术方向、服务说明与联系方式
+- [RSS 订阅]({{ site.url }}{{ site.baseurl }}/feed.xml)
+
+## 技术系列
+{% for pair in site.data.series %}{% assign key = pair[0] %}{% assign info = pair[1] %}
+- [{{ info.title }}]({{ site.url }}{{ site.baseurl }}/series/#{{ key }})：{{ info.intro }}{% endfor %}
+
+## 精选代表作
+{% assign featured_posts = site.posts | where: "featured", true %}{% for post in featured_posts %}{% assign summary = post.featured_reason | default: post.description | default: post.subtitle %}
+- [{{ post.title }}]({{ site.url }}{{ site.baseurl }}{{ post.url }}) ({{ post.date | date: "%Y-%m-%d" }}){% if summary and summary != "" %}：{{ summary | strip_newlines }}{% endif %}{% endfor %}
+
+## 近期更新（最新 20 篇）
+{% for post in site.posts limit: 20 %}
+- [{{ post.title }}]({{ site.url }}{{ site.baseurl }}{{ post.url }}) ({{ post.date | date: "%Y-%m-%d" }}){% if post.tags.size > 0 %} [{{ post.tags | join: ", " }}]{% endif %}{% endfor %}

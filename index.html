@@ -1,7 +1,7 @@
 ---
 layout: default
-description: "李晓刚的技术博客：Android 系统源码分析、Linux 驱动与 Rockchip/全志 BSP 移植、ROS2 无人车与 AI 大模型实践笔记。"
-subtitle: "Rome was not built in a day."
+description: "李晓刚的技术博客：Android 系统源码分析、Linux 驱动与 Rockchip/全志 BSP 移植、ROS2 无人车与端侧 AI 工程实践笔记。"
+subtitle: "嵌入式系统（Android / Linux / BSP）· 机器人与端侧 AI 工程实践"
 ---
 
 <!-- Page Header -->
@@ -21,12 +21,51 @@ subtitle: "Rome was not built in a day."
 <!-- Main Content -->
 <div class="container">
     <div class="row">
-        <!-- 左侧: 最新文章 -->
+        <!-- 左侧: 精选置顶 + 最新技术文章 -->
         <div class="col-lg-8 col-md-8">
+            {% assign featured_posts = site.posts | where: "featured", true %}
+            {% if featured_posts.size > 0 %}
+            <section class="home-featured-section">
+                <div class="home-section-header">
+                    <h2 class="home-section-title">
+                        <i class="fa fa-star"></i> 精选代表作
+                    </h2>
+                    <a class="home-section-more" href="{{ site.baseurl }}/featured/">全部 {{ featured_posts.size }} 篇精选 <i class="fa fa-angle-right"></i></a>
+                </div>
+                <div class="home-featured-grid">
+                    {% for post in featured_posts limit: 4 %}
+                    <a class="home-featured-card" href="{{ post.url | prepend: site.baseurl }}">
+                        <div class="home-featured-title">{{ post.title }}</div>
+                        {% assign f_summary = post.featured_reason | default: post.description | default: post.subtitle %}
+                        {% if f_summary %}
+                        <p class="home-featured-desc">{{ f_summary | truncate: 68 }}</p>
+                        {% endif %}
+                        <div class="home-featured-meta">
+                            <span>{{ post.date | date: "%Y-%m-%d" }}</span>
+                            {% if post.tags.size > 0 %}
+                            <span>{{ post.tags | first }}</span>
+                            {% endif %}
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+            </section>
+            {% endif %}
+
             <h2 class="home-section-title">
-                <i class="fa fa-clock-o"></i> 最新文章
+                <i class="fa fa-clock-o"></i> 最新技术文章
             </h2>
-            {% for post in site.posts limit: 20 %}
+            {% assign shown_count = 0 %}
+            {% for post in site.posts %}
+                {% if shown_count < 12 %}
+                    {% assign skip_home = false %}
+                    {% if post.hidden_from_home == true or post.type == "note" %}
+                        {% assign skip_home = true %}
+                    {% elsif post.tags contains "随笔" or post.tags contains "游记" %}
+                        {% assign skip_home = true %}
+                    {% endif %}
+                    {% unless skip_home %}
+                        {% assign shown_count = shown_count | plus: 1 %}
             <div class="post-card">
                 <a href="{{ post.url | prepend: site.baseurl }}" class="post-card-link">
                     <div class="post-card-content">
@@ -54,6 +93,8 @@ subtitle: "Rome was not built in a day."
                     </div>
                 </a>
             </div>
+                    {% endunless %}
+                {% endif %}
             {% endfor %}
 
             <div class="home-more">
@@ -70,10 +111,11 @@ subtitle: "Rome was not built in a day."
                     <i class="fa fa-compass"></i> 快速入口
                 </h4>
                 <ul class="home-quick-links">
-                    <li><a href="{{ site.baseurl }}/featured/"><i class="fa fa-star"></i> 精选文章</a></li>
-                    <li><a href="{{ site.baseurl }}/series/"><i class="fa fa-list-ol"></i> 系列文章</a></li>
+                    <li><a href="{{ site.baseurl }}/featured/"><i class="fa fa-star"></i> 精选文章 ({{ featured_posts.size }})</a></li>
+                    <li><a href="{{ site.baseurl }}/series/"><i class="fa fa-list-ol"></i> 技术系列</a></li>
                     <li><a href="{{ site.baseurl }}/archive/"><i class="fa fa-archive"></i> 全部归档 ({{ site.posts | size }})</a></li>
-                    <li><a href="{{ site.baseurl }}/tags/"><i class="fa fa-tags"></i> 标签</a></li>
+                    <li><a href="{{ site.baseurl }}/tags/"><i class="fa fa-tags"></i> 标签索引</a></li>
+                    <li><a href="{{ site.baseurl }}/statistics/"><i class="fa fa-bar-chart"></i> 博客统计</a></li>
                 </ul>
 
                 <h4 class="month-nav-title home-years-title">

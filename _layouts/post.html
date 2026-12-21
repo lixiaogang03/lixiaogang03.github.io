@@ -61,7 +61,7 @@ layout: default
     "headline": {{ page.title | jsonify }},
     "description": {{ jsonld_description | jsonify }},
     "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
-    "dateModified": {{ page.date | date_to_xmlschema | jsonify }},
+    "dateModified": {{ page.last_verified | default: page.date | date_to_xmlschema | jsonify }},
     "author": {
         "@type": "Person",
         "name": {{ page.author | default: site.title | jsonify }}
@@ -90,6 +90,14 @@ layout: default
                 col-lg-9 col-lg-offset-1
                 col-md-10 col-md-offset-1
                 post-container">
+
+                {% if page.applies_to or page.last_verified or page.type == "note" %}
+                <div class="post-meta-notice{% if page.type == 'note' %} is-note{% endif %}">
+                    {% if page.applies_to %}<span><strong>适用环境：</strong>{{ page.applies_to }}</span>{% endif %}
+                    {% if page.last_verified %}<span><strong>最后验证：</strong>{{ page.last_verified | date: "%Y-%m-%d" }}</span>{% endif %}
+                    {% if page.type == "note" %}<span><strong>文章类型：</strong>个人学习笔记（非真机实战总结，仅供参考）</span>{% endif %}
+                </div>
+                {% endif %}
 
 				{% assign post_content = content | replace: '<img ', '<img loading="lazy" decoding="async" ' %}
 				{{ post_content | replace_first: '<img loading="lazy" decoding="async" ', '<img decoding="async" fetchpriority="high" ' }}

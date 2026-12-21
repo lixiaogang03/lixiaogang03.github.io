@@ -11,7 +11,7 @@ layout: null
     <priority>0.8</priority>
   </url>
   {% endfor %}
-  {% assign sitemap_exclude = "/feed.xml,/sitemap.xml,/search.json,/404.html,/offline.html" | split: "," %}
+  {% assign sitemap_exclude = "/feed.xml,/sitemap.xml,/search.json,/llms.txt,/404.html,/offline.html" | split: "," %}
   {% for page in site.pages %}
   {% unless sitemap_exclude contains page.url %}
   <url>

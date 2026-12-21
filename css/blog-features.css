@@ -697,3 +697,58 @@
     .post-card { padding: 20px; }
     .post-card-arrow { display: none; }
 }
+
+/* ===== 文章版本/时效/笔记提示条 ===== */
+.post-meta-notice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin: 0 0 24px 0;
+    padding: 12px 16px;
+    background: #f4f9fb;
+    border-left: 4px solid #0085a1;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #445;
+    line-height: 1.6;
+}
+.post-meta-notice.is-note {
+    background: #fffaf0;
+    border-left-color: #d9822b;
+    color: #6b4c1e;
+}
+.post-meta-notice strong { color: #222; }
+
+/* ===== 首页精选置顶区 ===== */
+.home-featured-section { margin-bottom: 32px; }
+.home-section-header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #0085a1; margin-bottom: 18px; }
+.home-section-header .home-section-title { border-bottom: none; padding-bottom: 8px; margin-bottom: 0; }
+.home-section-more { font-size: 14px; color: #0085a1; text-decoration: none; white-space: nowrap; }
+.home-section-more:hover { text-decoration: underline; }
+.home-featured-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.home-featured-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px 18px;
+    background: #f8fbfc;
+    border: 1px solid #e1edf0;
+    border-top: 3px solid #0085a1;
+    border-radius: 8px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.home-featured-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 133, 161, 0.12);
+    text-decoration: none;
+    color: inherit;
+}
+.home-featured-title { font-size: 16px; font-weight: 600; color: #222; margin-bottom: 6px; line-height: 1.4; }
+.home-featured-card:hover .home-featured-title { color: #0085a1; }
+.home-featured-desc { font-size: 13px; color: #666; margin: 0 0 10px; line-height: 1.5; }
+.home-featured-meta { display: flex; justify-content: space-between; font-size: 12px; color: #888; }
+@media (max-width: 768px) {
+    .home-featured-grid { grid-template-columns: 1fr; }
+}

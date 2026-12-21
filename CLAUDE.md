@@ -67,7 +67,7 @@ The site automatically deploys to GitHub Pages when pushing to the `master` bran
   - `blog-features.js`: Hand-maintained feature bundle (search overlay, code-block copy button, like button, back-to-top); reads `window.__BLOG__` (baseurl/version) injected by `footer.html`
 
 ### Key Features
-- **Home / Archive**: Homepage renders only the latest 20 posts; the full year/month directory lives at `archive/index.html` (`/archive/`). Keep heavy archive markup out of `index.html`
+- **Home / Archive**: Homepage shows a 4-card pinned featured section (`featured: true`) followed by the latest 12 technical posts (automatically filtering out `hidden_from_home: true`, `type: note`, and `随笔`/`游记` tags); the full year/month directory lives at `archive/index.html` (`/archive/`). Keep heavy archive markup out of `index.html`
 - **Series**: `_data/series.yml` defines series (`title` + `intro`); posts join a series with `series: <key>` in front matter. `/series/` lists all series, and posts show a series nav with prev/next (`_includes/series-nav.html`)
 - **Featured**: `/featured/` groups posts with `featured: true` by `type` (`source-analysis|troubleshooting|project|ai-practice|tutorial|other`); optional `featured_reason` is shown under the title
 - **Giscus Comments**: GitHub Discussions-based comments (configured under `giscus:` in `_config.yml`)
@@ -77,7 +77,7 @@ The site automatically deploys to GitHub Pages when pushing to the `master` bran
 - **Search**: Title/tag/subtitle/摘要 search via SimpleJekyllSearch and `search.json` (index is fetched lazily on first search open)
 - **Code Blocks**: Language label + copy button enhancement; blocks over 60 lines (long logs/configs) are collapsed by default with an expand toggle in `js/blog-features.js` / `css/blog-features.css`
 - **Back to Top**: Floating button with scroll progress ring
-- **SEO**: Open Graph/Twitter Card meta in `_includes/head.html`, single JSON-LD `BlogPosting` block in `_layouts/post.html`, `sitemap.xml` + `robots.txt`
+- **SEO / GEO**: Open Graph/Twitter Card meta in `_includes/head.html`, single JSON-LD `BlogPosting` block in `_layouts/post.html`, `sitemap.xml`, `robots.txt`, and dynamic `llms.txt` (`/llms.txt`) for AI search/agents
 - **PWA Support**: Progressive web app with service worker (`sw.js`)
 
 ## Working with Content
@@ -96,8 +96,10 @@ header-img: img/post-bg-image.jpg
 catalog: true
 series: android-framework   # optional: key defined in _data/series.yml
 featured: true              # optional: show on /featured/
-type: tutorial              # optional (with featured): source-analysis|troubleshooting|project|ai-practice|tutorial|other
+type: tutorial              # optional: source-analysis|troubleshooting|project|ai-practice|tutorial|note|other
 featured_reason: "一句话推荐理由"   # optional (with featured)
+applies_to: "RK3588 / Kernel 5.10" # optional: shown as top version/hardware banner in post.html
+last_verified: YYYY-MM-DD          # optional: shown in banner & JSON-LD dateModified
 mathjax: true   # optional: add ONLY if the post contains LaTeX math ($...$ / $$...$$)
 tags:
     - Tag1
