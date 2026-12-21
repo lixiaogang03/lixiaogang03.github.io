@@ -48,12 +48,18 @@ layout: default
 </header>
 
 <!-- JSON-LD Structured Data for SEO -->
+{% assign jsonld_description = page.description | default: "" %}
+{% if jsonld_description == "" %}
+{% assign excerpt_text = page.excerpt | strip_html | strip_newlines | normalize_whitespace %}
+{% if excerpt_text.size >= 30 %}{% assign jsonld_description = excerpt_text %}{% endif %}
+{% endif %}
+{% assign jsonld_description = jsonld_description | default: page.subtitle | default: site.description | strip_html | strip_newlines | normalize_whitespace | truncate: 150 %}
 <script type="application/ld+json">
 {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": {{ page.title | jsonify }},
-    "description": {{ page.description | default: page.subtitle | default: site.description | jsonify }},
+    "description": {{ jsonld_description | jsonify }},
     "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
     "dateModified": {{ page.date | date_to_xmlschema | jsonify }},
     "author": {
@@ -85,8 +91,8 @@ layout: default
                 col-md-10 col-md-offset-1
                 post-container">
 
-				{% capture post_content %}{{ content }}{% endcapture %}
-				{{ post_content | replace: '<img ', '<img loading="lazy" decoding="async" ' }}
+				{% assign post_content = content | replace: '<img ', '<img loading="lazy" decoding="async" ' %}
+				{{ post_content | replace_first: '<img loading="lazy" decoding="async" ', '<img decoding="async" fetchpriority="high" ' }}
 
                 <hr style="visibility: hidden;">
 

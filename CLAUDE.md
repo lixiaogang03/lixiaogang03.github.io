@@ -74,7 +74,7 @@ The site automatically deploys to GitHub Pages when pushing to the `master` bran
 - **Like System**: One-way like button (like once per browser, cannot un-like) with a real global count via the free CountAPI service (`https://countapi.mileshilliard.com`, key format `lxgblog_like_<djb2 hash of post URL>`); per-browser liked flag and a cached last-seen count live in `localStorage` (in `js/blog-features.js`). The upstream service is slow/flaky, so the code request-times-out at 8s, retries once only on explicit failures (a timed-out `hit` may already have counted), gives optimistic feedback and rolls it back on failure
 - **Side Catalog**: Auto-generated table of contents for posts with `catalog: true`
 - **Tag System**: Featured tags on homepage and dedicated tags page
-- **Search**: Title/tag/subtitle search via SimpleJekyllSearch and `search.json`
+- **Search**: Title/tag/subtitle/摘要 search via SimpleJekyllSearch and `search.json` (index is fetched lazily on first search open)
 - **Code Blocks**: Language label + copy button enhancement
 - **Back to Top**: Floating button with scroll progress ring
 - **SEO**: Open Graph/Twitter Card meta in `_includes/head.html`, single JSON-LD `BlogPosting` block in `_layouts/post.html`, `sitemap.xml` + `robots.txt`
@@ -122,13 +122,13 @@ Edit the navigation bar in `_includes/nav.html`. The footer links are in `_inclu
 - **Comments**: Giscus comments are tied to GitHub Discussions in this repository
 - **MathJax**: Disabled site-wide (`mathjax: false`); enable per post with `mathjax: true`
 - **Analytics**: GA4 only; set `ga_measurement_id` in `_config.yml` (empty by default, script not loaded)
-- **Pagination**: `paginate: 10` is configured but the homepage is a custom latest-20 list, not jekyll-paginate
+- **No Pagination**: jekyll-paginate is not enabled (it would generate duplicate `/page2..N/`); the homepage shows the latest 20 posts and links to `/archive/`
 - **Markdown Engine**: Uses kramdown with GFM (GitHub Flavored Markdown)
 - **Syntax Highlighting**: Uses rouge highlighter
 
 ## Checks
 
-- `scripts/check_posts.py` validates front matter and image refs (new posts must have a 30-160 char `description`; modified old posts only warn). CI runs it plus `bundle exec jekyll build` on every push to `master` and on PRs (`.github/workflows/check.yml`)
+- `scripts/check_posts.py` validates front matter and image refs; strict checks (required front matter, date match, 30-160 char `description`, image size) apply only to posts added relative to `--base`; modified old posts only warn. CI runs it plus `bundle exec jekyll build` on every push to `master` and on PRs (`.github/workflows/check.yml`)
 - `scripts/new_post.py` scaffolds a new post; `scripts/scan_secrets.py` scans for accidental secrets
 
 ## Dependencies

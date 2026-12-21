@@ -18,9 +18,10 @@ header-img: "img/post-bg-rwd.jpg"
         {% if t == "other" %}
             {% assign group = "" | split: "" %}
             {% for p in featured_posts %}
-                {% unless p.type == "source-analysis" or p.type == "troubleshooting" or p.type == "project" or p.type == "ai-practice" or p.type == "tutorial" %}
-                    {% assign group = group | push: p %}
-                {% endunless %}
+                {% if p.type != "source-analysis" and p.type != "troubleshooting" and p.type != "project" and p.type != "ai-practice" and p.type != "tutorial" %}
+                    {% assign single = featured_posts | where: "url", p.url %}
+                    {% assign group = group | concat: single %}
+                {% endif %}
             {% endfor %}
         {% else %}
             {% assign group = featured_posts | where: "type", t %}

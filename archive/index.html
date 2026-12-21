@@ -2,11 +2,12 @@
 layout: default
 title: "归档"
 description: "全部文章按年月归档"
+header-img: "img/post-bg-rwd.jpg"
 permalink: /archive/
 ---
 
 <!-- Page Header -->
-<header class="intro-header" style="background-image: url('{{ site.baseurl }}/img/post-bg-rwd.jpg')">
+<header class="intro-header" style="background-image: url('{{ site.baseurl }}/{{ page.header-img }}')">
     <div class="container">
         <div class="row">
             <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
@@ -21,12 +22,12 @@ permalink: /archive/
 
 <!-- Main Content -->
 <div class="container">
+    {% assign postsByYear = site.posts | group_by_exp:"post", "post.date | date: '%Y'" %}
     <div class="row">
         <!-- 左侧文章列表 -->
         <div class="col-lg-8 col-md-8">
 
             <!-- 按年份分组 -->
-            {% assign postsByYear = site.posts | group_by_exp:"post", "post.date | date: '%Y'" %}
             {% for year in postsByYear %}
             <div class="archive-year" id="year-{{ year.name }}">
                 <h2 class="archive-year-header">
@@ -84,7 +85,6 @@ permalink: /archive/
                     <i class="fa fa-list"></i> 快速导航
                 </h4>
                 <div class="month-navigation">
-                    {% assign postsByYear = site.posts | group_by_exp:"post", "post.date | date: '%Y'" %}
                     {% for year in postsByYear %}
                     <div class="year-nav">
                         <h5 class="year-nav-title">

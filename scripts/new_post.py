@@ -18,14 +18,13 @@ TEMPLATE = """---
 layout:     post
 title:      "{title}"
 subtitle:   ""
-description: ""
+description: ""  # 30-160 字, 用于 SEO 与搜索摘要; 不填 check_posts 会报错
 date:       {date}
 author:     LXG
 header-img: img/post-bg-android.jpg
 catalog: true
-type: {type}   # tutorial | troubleshooting | project | source-analysis | ai-practice | note
-series: "{series}"
-tags:
+type: {type}   # tutorial | troubleshooting | project | source-analysis | ai-practice | other
+{series_line}tags:
 {tags}
 ---
 
@@ -57,9 +56,10 @@ def main():
 
     slug = re.sub(r"[\\/:*?\"<>|\s]+", "-", args.title).strip("-")
     path = os.path.join(ROOT, "_posts", "%s-%s.md" % (args.date, slug))
+    series_line = 'series: "%s"\n' % args.series if args.series else ""
     content = TEMPLATE.format(
         title=args.title.replace('"', '\\"'), date=args.date, type=args.type,
-        series=args.series, tags="\n".join("    - " + t for t in args.tags))
+        series_line=series_line, tags="\n".join("    - " + t for t in args.tags))
 
     if args.dry_run:
         print("# " + path)

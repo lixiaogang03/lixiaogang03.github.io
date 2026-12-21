@@ -27,22 +27,33 @@
 
         if (!searchIcon || !searchOverlay || !searchClose || !searchInput || !resultsContainer) return;
 
-        // 初始化搜索
-        SimpleJekyllSearch({
-            searchInput: searchInput,
-            resultsContainer: resultsContainer,
-            json: CONFIG.baseurl + '/search.json?v=' + CONFIG.version,
-            searchResultTemplate: '<div class="search-result"><a href="{url}"><div class="search-result-title">{title}</div><div class="search-result-date"><i class="fa fa-calendar"></i> {date}</div><div class="search-result-tags"><i class="fa fa-tags"></i> {tags}</div></a></div>',
-            noResultsText: '<div class="search-no-results"><i class="fa fa-search"></i><p>没有找到相关文章</p><p>试试其他关键词吧</p></div>',
-            limit: 100,
-            fuzzy: false,
-            exclude: ['url', 'date'],
-            sortMiddleware: function () {
-                return 0;
-            }
-        });
+        // 首次打开搜索时才加载 search.json，避免每个页面都拉取索引
+        var searchInitialized = false;
+
+        function initSearch() {
+            if (searchInitialized || typeof SimpleJekyllSearch !== 'function') return;
+            searchInitialized = true;
+            SimpleJekyllSearch({
+                searchInput: searchInput,
+                resultsContainer: resultsContainer,
+                json: CONFIG.baseurl + '/search.json?v=' + CONFIG.version,
+                searchResultTemplate: '<div class="search-result"><a href="{url}"><div class="search-result-title">{title}</div><div class="search-result-date"><i class="fa fa-calendar"></i> {date}</div><div class="search-result-tags"><i class="fa fa-tags"></i> {tags}</div></a></div>',
+                noResultsText: '<div class="search-no-results"><i class="fa fa-search"></i><p>没有找到相关文章</p><p>试试其他关键词吧</p></div>',
+                limit: 100,
+                fuzzy: false,
+                exclude: ['url', 'date'],
+                sortMiddleware: function () {
+                    return 0;
+                },
+                success: function () {
+                    // 索引加载期间用户输入的词, 加载完成后补一次查询
+                    if (searchInput.value) searchInput.dispatchEvent(new Event('input'));
+                }
+            });
+        }
 
         function openSearch() {
+            initSearch();
             searchOverlay.style.display = 'flex';
             searchInput.focus();
             document.body.style.overflow = 'hidden';

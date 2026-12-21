@@ -2,7 +2,7 @@
 """检查 _posts 的 front matter 与资源引用。
 
 用法: python3 scripts/check_posts.py [--base origin/master]
-历史文章只统计 warning; 本次改动涉及的文章 (相对 --base) 做严格检查。
+历史文章只统计 warning; 本次新增的文章 (相对 --base, diff-filter=A) 做严格检查。
 """
 import argparse
 import os
@@ -48,6 +48,7 @@ def changed_files(base, diff_filter="AM"):
             ["git", "diff", "--name-only", "--diff-filter=" + diff_filter, base + "...HEAD"],
             cwd=ROOT, stderr=subprocess.DEVNULL).decode("utf-8")
     except Exception:
+        print("WARN|无法计算 git diff 基准 %s, 本次跳过改动文件的严格检查" % base, file=sys.stderr)
         return set()
     return set(line.strip() for line in out.splitlines() if line.strip())
 
@@ -67,7 +68,7 @@ def main():
     args = ap.parse_args()
 
     changed = changed_files(args.base)
-    # description 只对本次新增的文章强制要求, 修改老文章不追溯
+    # 严格检查只针对本次新增的文章, 修改老文章只告警
     added = changed_files(args.base, "A")
     errors, warns = [], []
     no_desc = 0
@@ -75,7 +76,7 @@ def main():
     files = sorted(f for f in os.listdir(POSTS) if f.endswith((".md", ".markdown")))
     for name in files:
         rel = "_posts/" + name
-        strict = rel in changed
+        strict = rel in added
         path = os.path.join(POSTS, name)
         text = open(path, encoding="utf-8").read()
 

@@ -177,12 +177,12 @@ header-img: "img/tag-bg.jpg"
                     </div>
                     <div class="info-card">
                         <div class="info-label">总字数</div>
-                        {% assign total_words = 0 %}
+                        {% assign total_chars = 0 %}
                         {% for post in site.posts %}
-                            {% assign words = post.content | strip_html | number_of_words %}
-                            {% assign total_words = total_words | plus: words %}
+                            {% assign chars = post.content | strip_html | size %}
+                            {% assign total_chars = total_chars | plus: chars %}
                         {% endfor %}
-                        <div class="info-value">{{ total_words | divided_by: 10000 }}万+ 字</div>
+                        <div class="info-value">{{ total_chars | divided_by: 10000 }}万+ 字</div>
                     </div>
                 </div>
             </div>
