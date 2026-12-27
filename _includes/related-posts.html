@@ -1,0 +1,67 @@
+{% comment %} 同标签相关文章推荐（兼容 Liquid 4.0，最多 4 篇，避免 504x504 全量嵌套循环） {% endcomment %}
+{% if page.tags and page.tags.size > 0 %}
+{% assign rel_primary = page.tags | first %}
+{% assign rel_reversed_tags = page.tags | reverse %}
+{% assign rel_seen = "|" | append: page.url | append: "|" %}
+{% assign rel_count = 0 %}
+{% capture rel_cards_html %}
+{% if page.tags.size > 1 %}
+    {% for tag in rel_reversed_tags %}
+        {% if rel_count >= 4 %}{% break %}{% endif %}
+        {% if tag == rel_primary %}{% continue %}{% endif %}
+        {% assign tag_posts = site.tags[tag] %}
+        {% for p in tag_posts %}
+            {% if rel_count >= 4 %}{% break %}{% endif %}
+            {% if p.tags contains rel_primary %}
+                {% assign url_token = "|" | append: p.url | append: "|" %}
+                {% unless rel_seen contains url_token %}
+                    {% assign rel_seen = rel_seen | append: p.url | append: "|" %}
+                    {% assign rel_count = rel_count | plus: 1 %}
+                    <a class="related-post-card" href="{{ p.url | prepend: site.baseurl }}">
+                        <div class="related-post-title">{{ p.title }}</div>
+                        <div class="related-post-meta">
+                            <span>{{ p.date | date: "%Y-%m-%d" }}</span>
+                            {% if p.tags.size > 0 %}
+                            <span class="related-post-tags">{% for t in p.tags limit:2 %}<span class="related-post-tag">{{ t }}</span>{% endfor %}</span>
+                            {% endif %}
+                        </div>
+                    </a>
+                {% endunless %}
+            {% endif %}
+        {% endfor %}
+    {% endfor %}
+{% endif %}
+{% if rel_count < 4 %}
+    {% for tag in rel_reversed_tags %}
+        {% if rel_count >= 4 %}{% break %}{% endif %}
+        {% assign tag_posts = site.tags[tag] %}
+        {% for p in tag_posts %}
+            {% if rel_count >= 4 %}{% break %}{% endif %}
+            {% assign url_token = "|" | append: p.url | append: "|" %}
+            {% unless rel_seen contains url_token %}
+                {% assign rel_seen = rel_seen | append: p.url | append: "|" %}
+                {% assign rel_count = rel_count | plus: 1 %}
+                <a class="related-post-card" href="{{ p.url | prepend: site.baseurl }}">
+                    <div class="related-post-title">{{ p.title }}</div>
+                    <div class="related-post-meta">
+                        <span>{{ p.date | date: "%Y-%m-%d" }}</span>
+                        {% if p.tags.size > 0 %}
+                        <span class="related-post-tags">{% for t in p.tags limit:2 %}<span class="related-post-tag">{{ t }}</span>{% endfor %}</span>
+                        {% endif %}
+                    </div>
+                </a>
+            {% endunless %}
+        {% endfor %}
+    {% endfor %}
+{% endif %}
+{% endcapture %}
+{% assign rel_cards_trimmed = rel_cards_html | strip %}
+{% if rel_cards_trimmed != "" %}
+<section class="related-posts" aria-label="相关推荐">
+    <h3 class="related-posts-title"><i class="fa fa-compass" aria-hidden="true"></i> 相关推荐</h3>
+    <div class="related-posts-grid">
+        {{ rel_cards_html }}
+    </div>
+</section>
+{% endif %}
+{% endif %}

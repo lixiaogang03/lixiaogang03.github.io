@@ -1,8 +1,7 @@
 /*!
  * blog-features.js
- * Custom blog features: search overlay / code block enhancement / post like / back-to-top
+ * Custom blog features: theme toggle / native search / code block enhancement / reading progress / mobile TOC / post like / back-to-top
  * Extracted from _includes/footer.html inline scripts for browser caching.
- * Depends on: simple-jekyll-search.min.js (SimpleJekyllSearch)
  */
 (function () {
     'use strict';
@@ -85,81 +84,292 @@
         }
     });
 
-    /* ===== Search 搜索功能 ===== */
+    /* ===== Native Search 搜索功能（多关键词 AND / 相关性排序 / 高亮 / 键盘导航） ===== */
     ready(function () {
         var searchIcon = document.getElementById('search-icon');
         var searchOverlay = document.getElementById('search-overlay');
         var searchClose = document.getElementById('search-close');
         var searchInput = document.getElementById('search-input');
         var resultsContainer = document.getElementById('results-container');
+        var searchStatus = document.getElementById('search-status');
 
         if (!searchIcon || !searchOverlay || !searchClose || !searchInput || !resultsContainer) return;
 
-        // 首次打开搜索时才加载 search.json，避免每个页面都拉取索引
-        var searchInitialized = false;
+        var MAX_RESULTS = 50;
+        var indexData = null;
+        var indexPromise = null;
+        var activeIndex = -1;
+        var resultNodes = [];
 
-        function initSearch() {
-            if (searchInitialized || typeof SimpleJekyllSearch !== 'function') return;
-            searchInitialized = true;
-            SimpleJekyllSearch({
-                searchInput: searchInput,
-                resultsContainer: resultsContainer,
-                json: CONFIG.baseurl + '/search.json?v=' + CONFIG.version,
-                searchResultTemplate: '<div class="search-result"><a href="{url}"><div class="search-result-title">{title}</div><div class="search-result-content">{description}</div><div class="search-result-date"><i class="fa fa-calendar"></i> {date}</div><div class="search-result-tags"><i class="fa fa-tags"></i> {tags}</div></a></div>',
-                noResultsText: '<div class="search-no-results"><i class="fa fa-search"></i><p>没有找到相关文章</p><p>试试其他关键词吧</p></div>',
-                limit: 100,
-                fuzzy: false,
-                exclude: ['url', 'date'],
-                sortMiddleware: function () {
-                    return 0;
-                },
-                success: function () {
-                    // 索引加载期间用户输入的词, 加载完成后补一次查询
-                    if (searchInput.value) searchInput.dispatchEvent(new Event('input'));
-                }
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, function (ch) {
+                if (ch === '&') return '&amp;';
+                if (ch === '<') return '&lt;';
+                if (ch === '>') return '&gt;';
+                if (ch === '"') return '&quot;';
+                return '&#39;';
             });
         }
 
+        function escapeRegExp(str) {
+            return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        function highlightText(text, terms) {
+            var safe = escapeHtml(text);
+            if (!terms.length) return safe;
+            var pattern = terms
+                .slice()
+                .sort(function (a, b) { return b.length - a.length; })
+                .map(function (t) { return escapeRegExp(escapeHtml(t)); })
+                .join('|');
+            if (!pattern) return safe;
+            try {
+                return safe.replace(new RegExp('(' + pattern + ')', 'gi'), '<mark>$1</mark>');
+            } catch (e) {
+                return safe;
+            }
+        }
+
+        function setStatus(text) {
+            if (searchStatus) searchStatus.textContent = text;
+        }
+
+        function renderEmptyHint() {
+            activeIndex = -1;
+            resultNodes = [];
+            setStatus('快捷键：↑↓ 选择 · Enter 打开 · Esc 关闭');
+            resultsContainer.innerHTML =
+                '<div class="search-empty-hint">' +
+                '<p>输入关键词搜索全部文章（支持空格分隔多个词，如 <code>rk3588 ubuntu</code>、<code>ros2 slam</code>）</p>' +
+                '</div>';
+        }
+
+        function loadIndex() {
+            if (indexData) return Promise.resolve(indexData);
+            if (indexPromise) return indexPromise;
+            setStatus('正在加载文章索引...');
+            indexPromise = fetch(CONFIG.baseurl + '/search.json?v=' + CONFIG.version)
+                .then(function (r) {
+                    if (!r.ok) throw new Error('HTTP ' + r.status);
+                    return r.json();
+                })
+                .then(function (data) {
+                    indexData = Array.isArray(data) ? data : [];
+                    return indexData;
+                })
+                .catch(function (err) {
+                    indexPromise = null;
+                    setStatus('搜索索引加载失败，请稍后重试');
+                    console.error('Search index load failed:', err);
+                    return null;
+                });
+            return indexPromise;
+        }
+
+        function updateSelection(nextIdx) {
+            if (!resultNodes.length) {
+                activeIndex = -1;
+                return;
+            }
+            if (nextIdx < 0) nextIdx = resultNodes.length - 1;
+            if (nextIdx >= resultNodes.length) nextIdx = 0;
+            resultNodes.forEach(function (el, i) {
+                el.classList.toggle('is-selected', i === nextIdx);
+            });
+            activeIndex = nextIdx;
+            var target = resultNodes[activeIndex];
+            if (target && typeof target.scrollIntoView === 'function') {
+                target.scrollIntoView({ block: 'nearest' });
+            }
+        }
+
+        function runSearch(query) {
+            var trimmed = (query || '').trim();
+            if (!trimmed) {
+                renderEmptyHint();
+                return;
+            }
+            if (!indexData) {
+                loadIndex().then(function (data) {
+                    if (data && searchOverlay.style.display === 'flex') {
+                        runSearch(searchInput.value);
+                    }
+                });
+                return;
+            }
+
+            var terms = trimmed.toLowerCase().split(/\s+/).filter(Boolean);
+            var matches = [];
+
+            for (var i = 0; i < indexData.length; i++) {
+                var item = indexData[i];
+                var title = String(item.title || '');
+                var tags = String(item.tags || '');
+                var desc = String(item.description || '');
+                var series = String(item.series || '');
+                var titleL = title.toLowerCase();
+                var tagsL = tags.toLowerCase();
+                var descL = desc.toLowerCase();
+                var seriesL = series.toLowerCase();
+
+                var score = 0;
+                var allHit = true;
+                for (var t = 0; t < terms.length; t++) {
+                    var term = terms[t];
+                    var hit = false;
+                    if (titleL.indexOf(term) !== -1) {
+                        score += (titleL.indexOf(term) === 0 ? 12 : 8);
+                        hit = true;
+                    }
+                    if (tagsL.indexOf(term) !== -1) {
+                        score += 5;
+                        hit = true;
+                    }
+                    if (seriesL.indexOf(term) !== -1) {
+                        score += 3;
+                        hit = true;
+                    }
+                    if (descL.indexOf(term) !== -1) {
+                        score += 2;
+                        hit = true;
+                    }
+                    if (!hit) {
+                        allHit = false;
+                        break;
+                    }
+                }
+                if (allHit) {
+                    matches.push({ item: item, score: score });
+                }
+            }
+
+            matches.sort(function (a, b) {
+                if (b.score !== a.score) return b.score - a.score;
+                return String(b.item.date || '').localeCompare(String(a.item.date || ''));
+            });
+
+            var total = matches.length;
+            if (total === 0) {
+                activeIndex = -1;
+                resultNodes = [];
+                setStatus('未找到匹配结果');
+                resultsContainer.innerHTML =
+                    '<div class="search-no-results">' +
+                    '<i class="fa fa-search"></i>' +
+                    '<p>没有找到包含 “' + escapeHtml(trimmed) + '” 的文章</p>' +
+                    '<p>试试缩短或更换关键词</p>' +
+                    '</div>';
+                return;
+            }
+
+            var shown = matches.slice(0, MAX_RESULTS);
+            setStatus('找到 ' + total + ' 篇文章' + (total > MAX_RESULTS ? '（显示前 ' + MAX_RESULTS + ' 篇）' : '') + ' · ↑↓ 选择 · Enter 打开');
+
+            var html = shown.map(function (m) {
+                var p = m.item;
+                var tagHtml = '';
+                if (p.tags) {
+                    tagHtml = String(p.tags).split(',').map(function (tg) {
+                        var v = tg.trim();
+                        return v ? '<span class="tag">' + highlightText(v, terms) + '</span>' : '';
+                    }).join('');
+                }
+                return (
+                    '<div class="search-result">' +
+                    '<a href="' + escapeHtml(p.url) + '">' +
+                    '<div class="search-result-title">' + highlightText(p.title, terms) + '</div>' +
+                    (p.description ? '<div class="search-result-content">' + highlightText(p.description, terms) + '</div>' : '') +
+                    '<div class="search-result-date"><i class="fa fa-calendar"></i> ' + escapeHtml(p.date) + '</div>' +
+                    (tagHtml ? '<div class="search-result-tags">' + tagHtml + '</div>' : '') +
+                    '</a>' +
+                    '</div>'
+                );
+            }).join('');
+
+            resultsContainer.innerHTML = html;
+            resultNodes = Array.prototype.slice.call(resultsContainer.querySelectorAll('.search-result'));
+            activeIndex = -1;
+            if (resultNodes.length > 0) updateSelection(0);
+        }
+
         function openSearch() {
-            initSearch();
             searchOverlay.style.display = 'flex';
             searchInput.focus();
             document.body.style.overflow = 'hidden';
+            if (!searchInput.value.trim()) {
+                renderEmptyHint();
+            }
+            loadIndex().then(function (data) {
+                if (data && searchOverlay.style.display === 'flex' && searchInput.value.trim()) {
+                    runSearch(searchInput.value);
+                }
+            });
         }
 
         function closeSearch() {
             searchOverlay.style.display = 'none';
             searchInput.value = '';
             resultsContainer.innerHTML = '';
-            document.body.style.overflow = 'auto';
+            setStatus('');
+            activeIndex = -1;
+            resultNodes = [];
+            document.body.style.overflow = '';
         }
 
-        // 打开搜索
         searchIcon.addEventListener('click', function (e) {
             e.preventDefault();
             openSearch();
         });
 
-        // 关闭搜索
         searchClose.addEventListener('click', closeSearch);
 
-        // 点击背景关闭
         searchOverlay.addEventListener('click', function (e) {
-            if (e.target === searchOverlay) {
-                closeSearch();
+            if (e.target === searchOverlay) closeSearch();
+        });
+
+        searchInput.addEventListener('input', function () {
+            runSearch(searchInput.value);
+        });
+
+        searchInput.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowDown') {
+                if (resultNodes.length) {
+                    e.preventDefault();
+                    updateSelection(activeIndex + 1);
+                }
+            } else if (e.key === 'ArrowUp') {
+                if (resultNodes.length) {
+                    e.preventDefault();
+                    updateSelection(activeIndex - 1);
+                }
+            } else if (e.key === 'Enter') {
+                if (resultNodes.length && activeIndex >= 0 && resultNodes[activeIndex]) {
+                    var link = resultNodes[activeIndex].querySelector('a');
+                    if (link) {
+                        e.preventDefault();
+                        window.location.href = link.getAttribute('href');
+                    }
+                }
             }
         });
 
-        // ESC键关闭
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape' && searchOverlay.style.display === 'flex') {
                 closeSearch();
+                return;
             }
-        });
-
-        // 快捷键 Ctrl+K 或 Cmd+K 打开搜索
-        document.addEventListener('keydown', function (e) {
-            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+            if ((e.ctrlKey || e.metaKey) && e.key && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                openSearch();
+                return;
+            }
+            // 按 / 快速打开搜索（不在输入框、文本域或可编辑元素内）
+            if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                var target = e.target;
+                var tag = target && target.tagName ? target.tagName.toLowerCase() : '';
+                if (tag === 'input' || tag === 'textarea' || tag === 'select' || (target && target.isContentEditable)) return;
+                if (searchOverlay.style.display === 'flex') return;
                 e.preventDefault();
                 openSearch();
             }
@@ -576,35 +786,43 @@
         initLikeStatus();
     });
 
-    /* ===== 返回顶部按钮功能 ===== */
+    /* ===== 返回顶部按钮 & 阅读进度条 ===== */
     ready(function () {
         var backToTopBtn = document.getElementById('back-to-top');
+        var progressBar = document.getElementById('reading-progress-bar');
 
-        if (!backToTopBtn) return;
+        if (!backToTopBtn && !progressBar) return;
 
-        // 监听滚动事件（rAF 节流，让进度环随滚动平滑刷新）
+        // 监听滚动事件（rAF 节流，让进度环与阅读进度条平滑刷新）
         var scrollTicking = false;
-        function updateBackToTop() {
-            if (window.pageYOffset > 300) {
-                backToTopBtn.classList.add('show');
-            } else {
-                backToTopBtn.classList.remove('show');
-            }
-
-            // 更新进度环
+        function updateScrollIndicators() {
             var scrollable = document.documentElement.scrollHeight - window.innerHeight;
             var scrollPercentage = scrollable > 0 ? Math.min(100, Math.max(0, (window.pageYOffset / scrollable) * 100)) : 0;
-            backToTopBtn.style.setProperty('--scroll-percentage', scrollPercentage + '%');
+
+            if (backToTopBtn) {
+                if (window.pageYOffset > 300) {
+                    backToTopBtn.classList.add('show');
+                } else {
+                    backToTopBtn.classList.remove('show');
+                }
+                backToTopBtn.style.setProperty('--scroll-percentage', scrollPercentage + '%');
+            }
+
+            if (progressBar) {
+                progressBar.style.width = scrollPercentage + '%';
+            }
         }
         window.addEventListener('scroll', function () {
             if (scrollTicking) return;
             scrollTicking = true;
             window.requestAnimationFrame(function () {
                 scrollTicking = false;
-                updateBackToTop();
+                updateScrollIndicators();
             });
         }, { passive: true });
-        updateBackToTop();
+        updateScrollIndicators();
+
+        if (!backToTopBtn) return;
 
         // 点击返回顶部
         backToTopBtn.addEventListener('click', function () {
@@ -636,6 +854,75 @@
             }
 
             lastClickTime = currentTime;
+        });
+    });
+
+    /* ===== 移动/平板端目录抽屉 ===== */
+    ready(function () {
+        var btn = document.getElementById('mobile-toc-btn');
+        var drawer = document.getElementById('mobile-toc-drawer');
+        var closeBtn = document.getElementById('mobile-toc-close');
+        var list = drawer ? drawer.querySelector('.mobile-toc-list') : null;
+
+        if (!btn || !drawer || !list) return;
+
+        function highlightCurrent() {
+            var links = list.querySelectorAll('a');
+            var activeId = null;
+            var scrollY = window.pageYOffset + 120;
+            Array.prototype.forEach.call(links, function (a) {
+                var href = a.getAttribute('href');
+                if (!href || href.charAt(0) !== '#') return;
+                var heading = document.getElementById(href.slice(1));
+                if (heading && heading.offsetTop <= scrollY) {
+                    activeId = href;
+                }
+            });
+            Array.prototype.forEach.call(links, function (a) {
+                var li = a.parentNode;
+                if (li && li.classList) {
+                    li.classList.toggle('active', a.getAttribute('href') === activeId);
+                }
+            });
+        }
+
+        function openDrawer() {
+            highlightCurrent();
+            drawer.classList.add('open');
+            drawer.setAttribute('aria-hidden', 'false');
+            btn.setAttribute('aria-expanded', 'true');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDrawer() {
+            drawer.classList.remove('open');
+            drawer.setAttribute('aria-hidden', 'true');
+            btn.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+        }
+
+        btn.addEventListener('click', openDrawer);
+        if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+        drawer.addEventListener('click', function (e) {
+            if (e.target === drawer) closeDrawer();
+        });
+        list.addEventListener('click', function (e) {
+            var a = e.target.closest ? e.target.closest('a') : null;
+            if (!a) return;
+            var href = a.getAttribute('href');
+            if (!href || href.charAt(0) !== '#') return;
+            var target = document.getElementById(href.slice(1));
+            closeDrawer();
+            if (target) {
+                e.preventDefault();
+                var top = target.getBoundingClientRect().top + window.pageYOffset - 80;
+                window.scrollTo({ top: top, behavior: 'smooth' });
+            }
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && drawer.classList.contains('open')) {
+                closeDrawer();
+            }
         });
     });
 })();

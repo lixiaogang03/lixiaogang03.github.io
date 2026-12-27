@@ -6,7 +6,7 @@
 {% if series_total > 1 %}
 {% assign series_idx = -1 %}
 {% for p in series_posts %}{% if p.url == page.url %}{% assign series_idx = forloop.index0 %}{% endif %}{% endfor %}
-<div class="series-nav">
+<div class="series-nav" id="series-nav">
     <div class="series-nav-title">
         <i class="fa fa-list-ol"></i>
         系列：<a href="{{ site.baseurl }}/series/#{{ page.series }}">{% if series_info %}{{ series_info.title }}{% else %}{{ page.series }}{% endif %}</a>

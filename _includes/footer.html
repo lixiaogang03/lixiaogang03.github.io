@@ -184,51 +184,62 @@
 {% if page.catalog %}
 <script type="text/javascript">
     function generateCatalog (selector) {
-        var P = $('div.post-container'),a,n,t,l,i,c;
-        a = P.find('h1,h2,h3,h4,h5,h6');
+        var P = $('div.post-body');
+        if (P.length === 0) P = $('div.post-container');
+        var a = P.find('h1,h2,h3,h4,h5,h6');
+        var count = 0;
+        var $desktop = $(selector);
+        var $mobile = $('.mobile-toc-list');
         a.each(function () {
-            n = $(this).prop('tagName').toLowerCase();
-            i = "#"+$(this).prop('id');
-            t = $(this).text();
-            c = $('<a href="'+i+'" rel="nofollow">'+t+'</a>');
-            l = $('<li class="'+n+'_nav"></li>').append(c);
-            $(selector).append(l);
+            var id = $(this).prop('id');
+            if (!id) return;
+            var n = $(this).prop('tagName').toLowerCase();
+            var t = $(this).text();
+            var c = $('<a rel="nofollow"></a>').attr('href', '#' + id).attr('title', t).text(t);
+            $desktop.append($('<li class="' + n + '_nav"></li>').append(c));
+            if ($mobile.length) {
+                $mobile.append($('<li class="' + n + '_nav"></li>').append(c.clone()));
+            }
+            count++;
         });
-        return true;
+        if (count === 0) {
+            $('.side-catalog').hide();
+            $('#mobile-toc-btn').hide();
+        }
+        return count > 0;
     }
 
-    generateCatalog(".catalog-body");
-
-    // toggle side catalog
-    $(".catalog-toggle").click((function(e){
-        e.preventDefault();
-        $('.side-catalog').toggleClass("fold")
-    }))
-
-    /*
-     * Doc: https://github.com/davist11/jQuery-One-Page-Nav
-     * Fork by Hux to support padding
-     */
-    async("{{ '/js/jquery.nav.js' | prepend: site.baseurl }}", function () {
-        $('.catalog-body').onePageNav({
-            currentClass: "active",
-            changeHash: !1,
-            easing: "swing",
-            filter: "",
-            scrollSpeed: 700,
-            scrollOffset: 0,
-            scrollThreshold: .2,
-            begin: null,
-            end: null,
-            scrollChange: null,
-            padding: 80
+    if (generateCatalog(".catalog-body")) {
+        // toggle side catalog
+        $(".catalog-toggle").click(function(e){
+            e.preventDefault();
+            $('.side-catalog').toggleClass("fold");
         });
-    });
+
+        /*
+         * Doc: https://github.com/davist11/jQuery-One-Page-Nav
+         * Fork by Hux to support padding
+         */
+        async("{{ '/js/jquery.nav.js' | prepend: site.baseurl }}", function () {
+            $('.catalog-body').onePageNav({
+                currentClass: "active",
+                changeHash: !1,
+                easing: "swing",
+                filter: "",
+                scrollSpeed: 700,
+                scrollOffset: 0,
+                scrollThreshold: .2,
+                begin: null,
+                end: null,
+                scrollChange: null,
+                padding: 80
+            });
+        });
+    }
 </script>
 {% endif %}
 
-<!-- Blog Features: 搜索库 + 自定义功能脚本（搜索/代码块/点赞/返回顶部，已从本文件抽取） -->
-<script src="{{ '/js/simple-jekyll-search.min.js' | prepend: site.baseurl }}?v={{ site.asset_version }}"></script>
+<!-- Blog Features: 自定义功能脚本（主题/搜索/代码块/阅读进度/移动目录/点赞/返回顶部） -->
 <script>
     window.__BLOG__ = {
         baseurl: '{{ site.baseurl }}',

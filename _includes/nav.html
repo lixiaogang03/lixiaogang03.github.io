@@ -25,8 +25,8 @@
                     </li>
                     {% endfor %}
                     <li>
-                        <a href="javascript:void(0)" id="search-icon" aria-label="搜索">
-                            <i class="fa fa-search"></i>
+                        <a href="javascript:void(0)" id="search-icon" aria-label="搜索（快捷键 / 或 Cmd+K）" title="搜索（/ 或 Cmd+K）">
+                            <i class="fa fa-search" aria-hidden="true"></i><kbd class="nav-search-kbd">/</kbd>
                         </a>
                     </li>
                     <li>
@@ -42,11 +42,12 @@
         <div id="search-overlay" style="display: none;">
             <div id="search-container">
                 <div id="search-header">
-                    <input type="text" id="search-input" placeholder="搜索文章标题、标签或摘要..." autocomplete="off">
-                    <button id="search-close">
+                    <input type="text" id="search-input" placeholder="搜索文章标题、标签或摘要（支持多关键词空格分隔）..." autocomplete="off">
+                    <button id="search-close" aria-label="关闭搜索">
                         <i class="fa fa-times"></i>
                     </button>
                 </div>
+                <div id="search-status" class="search-status"></div>
                 <div id="results-container"></div>
             </div>
         </div>

@@ -6,6 +6,9 @@ layout: default
 <!-- <img src="/img/icon_wechat.png" width="0" height="0"> -->
 <!-- <img src="{{ site.baseurl }}/{% if page.header-img %}{{ page.header-img }}{% else %}{{ site.header-img }}{% endif %}" width="0" height="0"> -->
 
+<!-- Reading Progress Bar -->
+<div class="reading-progress-bar" id="reading-progress-bar" aria-hidden="true"></div>
+
 <!-- Post Header -->
 <style type="text/css">
     header.intro-header{
@@ -40,7 +43,9 @@ layout: default
                     {% comment %} if page.subtitle {% endcomment %}
                     <h2 class="subheading">{{ page.subtitle }}</h2>
                     {% comment %} endif {% endcomment %}
-                    <span class="meta">作者：{% if page.author %}{{ page.author }}{% else %}{{ site.title }}{% endif %} · {{ page.date | date: "%Y-%m-%d" }}</span>
+                    {% assign post_chars = page.content | strip_html | strip_newlines | size %}
+                    {% assign read_mins = post_chars | divided_by: 400 | plus: 1 %}
+                    <span class="meta">作者：{% if page.author %}{{ page.author }}{% else %}{{ site.title }}{% endif %} · {{ page.date | date: "%Y-%m-%d" }} · 约 {{ post_chars }} 字 · 预计阅读 {{ read_mins }} 分钟</span>
                 </div>
             </div>
         </div>
@@ -87,7 +92,7 @@ layout: default
 
     <!-- Post Container -->
             <div class="
-                col-lg-9 col-lg-offset-1
+                col-lg-8 col-lg-offset-1
                 col-md-10 col-md-offset-1
                 post-container">
 
@@ -99,8 +104,12 @@ layout: default
                 </div>
                 {% endif %}
 
+                {% include series-top.html %}
+
+                <div class="post-body">
 				{% assign post_content = content | replace: '<img ', '<img loading="lazy" decoding="async" ' %}
 				{{ post_content | replace_first: '<img loading="lazy" decoding="async" ', '<img decoding="async" fetchpriority="high" ' }}
+                </div>
 
                 <hr style="visibility: hidden;">
 
@@ -119,6 +128,8 @@ layout: default
                 </div>
 
                 {% include series-nav.html %}
+
+                {% include related-posts.html %}
 
                 <hr style="visibility: hidden;">
 
@@ -184,14 +195,14 @@ layout: default
     <!-- Side Catalog Container -->
         {% if page.catalog %}
             <div class="
-                col-lg-2 col-lg-offset-0
+                col-lg-3 col-lg-offset-0
                 visible-lg-block
                 sidebar-container
                 catalog-container">
                 <div class="side-catalog">
                     <hr class="hidden-sm hidden-xs">
                     <h5>
-                        <a class="catalog-toggle" href="#">CATALOG</a>
+                        <a class="catalog-toggle" href="#">目录</a>
                     </h5>
                     <ul class="catalog-body"></ul>
                 </div>
@@ -200,6 +211,21 @@ layout: default
         </div>
     </div>
 </article>
+
+{% if page.catalog %}
+<button type="button" id="mobile-toc-btn" class="mobile-toc-btn" aria-label="打开文章目录" title="文章目录" aria-expanded="false">
+    <i class="fa fa-list-ul" aria-hidden="true"></i>
+</button>
+<div id="mobile-toc-drawer" class="mobile-toc-drawer" aria-hidden="true" role="dialog" aria-label="文章目录">
+    <div class="mobile-toc-panel">
+        <div class="mobile-toc-header">
+            <span><i class="fa fa-list-ul" aria-hidden="true"></i> 文章目录</span>
+            <button type="button" id="mobile-toc-close" aria-label="关闭目录"><i class="fa fa-times" aria-hidden="true"></i></button>
+        </div>
+        <ul class="mobile-toc-list"></ul>
+    </div>
+</div>
+{% endif %}
 
 
 {% if site.disqus_username %}

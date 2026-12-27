@@ -40,44 +40,44 @@ $(document).ready(function() {
     $('iframe[src*="vimeo.com"]').addClass('embed-responsive-item');
 });
 
-// Navigation Scripts to Show Header on Scroll-Up
+// Navigation Scripts to Show Header on Scroll-Up (all viewports)
 jQuery(document).ready(function($) {
-    var MQL = 1170;
+    var CATALOG_MQL = 1200;
+    var headerHeight = $('.navbar-custom').height() || 56;
+    var bannerHeight = $('.intro-header .container').height() || 220;
 
-    //primary navigation slide-in effect
-    if ($(window).width() > MQL) {
-        var headerHeight = $('.navbar-custom').height(),
-            bannerHeight  = $('.intro-header .container').height();     
-        $(window).on('scroll', {
-                previousTop: 0
-            },
-            function() {
-                var currentTop = $(window).scrollTop(),
-                    $catalog = $('.side-catalog');
+    $(window).on('scroll', {
+            previousTop: 0
+        },
+        function() {
+            var currentTop = $(window).scrollTop(),
+                $catalog = $('.side-catalog');
 
-                //check if user is scrolling up by mouse or keyborad
-                if (currentTop < this.previousTop) {
-                    //if scrolling up...
-                    if (currentTop > 0 && $('.navbar-custom').hasClass('is-fixed')) {
-                        $('.navbar-custom').addClass('is-visible');
-                    } else {
-                        $('.navbar-custom').removeClass('is-visible is-fixed');
-                    }
+            // check if user is scrolling up by mouse or keyboard
+            if (currentTop < this.previousTop) {
+                // if scrolling up...
+                if (currentTop > 0 && $('.navbar-custom').hasClass('is-fixed')) {
+                    $('.navbar-custom').addClass('is-visible');
                 } else {
-                    //if scrolling down...
-                    $('.navbar-custom').removeClass('is-visible');
-                    if (currentTop > headerHeight && !$('.navbar-custom').hasClass('is-fixed')) $('.navbar-custom').addClass('is-fixed');
+                    $('.navbar-custom').removeClass('is-visible is-fixed');
                 }
-                this.previousTop = currentTop;
+            } else if (currentTop > this.previousTop) {
+                // if scrolling down...
+                $('.navbar-custom').removeClass('is-visible');
+                if (currentTop > headerHeight && !$('.navbar-custom').hasClass('is-fixed')) {
+                    $('.navbar-custom').addClass('is-fixed');
+                }
+            }
+            this.previousTop = currentTop;
 
-
-                //adjust the appearance of side-catalog
-                $catalog.show()
+            // adjust the appearance of desktop side-catalog
+            if ($(window).width() >= CATALOG_MQL && $catalog.length) {
+                $catalog.show();
                 if (currentTop > (bannerHeight + 41)) {
-                    $catalog.addClass('fixed')
+                    $catalog.addClass('fixed');
                 } else {
-                    $catalog.removeClass('fixed')
+                    $catalog.removeClass('fixed');
                 }
-            });
-    }
+            }
+        });
 });

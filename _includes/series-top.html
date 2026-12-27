@@ -1,0 +1,18 @@
+{% comment %} 文章顶部紧凑系列提示条: 仅当文章属于某个多篇系列时输出 {% endcomment %}
+{% if page.series and page.series != "" %}
+{% assign top_series_posts = site.posts | where: "series", page.series | reverse %}
+{% assign top_series_total = top_series_posts | size %}
+{% assign top_series_info = site.data.series[page.series] %}
+{% if top_series_total > 1 %}
+{% assign top_series_idx = -1 %}
+{% for p in top_series_posts %}{% if p.url == page.url %}{% assign top_series_idx = forloop.index0 %}{% endif %}{% endfor %}
+<div class="post-top-series">
+    <div class="post-top-series-info">
+        <i class="fa fa-list-ol" aria-hidden="true"></i>
+        <span>所属系列：<a href="{{ site.baseurl }}/series/#{{ page.series }}">{% if top_series_info %}{{ top_series_info.title }}{% else %}{{ page.series }}{% endif %}</a></span>
+        {% if top_series_idx > -1 %}<span class="post-top-series-pos">第 {{ top_series_idx | plus: 1 }} / {{ top_series_total }} 篇</span>{% endif %}
+    </div>
+    <a class="post-top-series-link" href="#series-nav">查看系列目录 <span aria-hidden="true">&darr;</span></a>
+</div>
+{% endif %}
+{% endif %}

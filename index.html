@@ -36,12 +36,21 @@ subtitle: "嵌入式系统（Android / Linux / BSP）· 机器人与端侧 AI �
                 </div>
                 <div class="home-featured-grid">
                     {% for post in pinned_posts limit: 4 %}
+                    {% assign f_badge = "" %}
+                    {% if post.series and site.data.series[post.series] %}
+                        {% assign f_badge = site.data.series[post.series].title %}
+                    {% elsif post.tags.size > 0 %}
+                        {% assign f_badge = post.tags | first %}
+                    {% endif %}
                     <a class="home-featured-card" href="{{ post.url | prepend: site.baseurl }}">
-                        <div class="home-featured-title">{{ post.title }}</div>
-                        {% assign f_summary = post.featured_reason | default: post.description | default: post.subtitle %}
-                        {% if f_summary %}
-                        <p class="home-featured-desc">{{ f_summary | truncate: 68 }}</p>
-                        {% endif %}
+                        <div>
+                            {% if f_badge != "" %}<span class="home-featured-badge">{{ f_badge }}</span>{% endif %}
+                            <div class="home-featured-title">{{ post.title }}</div>
+                            {% assign f_summary = post.featured_reason | default: post.description | default: post.subtitle %}
+                            {% if f_summary %}
+                            <p class="home-featured-desc">{{ f_summary | truncate: 68 }}</p>
+                            {% endif %}
+                        </div>
                         <div class="home-featured-meta">
                             <span>{{ post.date | date: "%Y-%m-%d" }}</span>
                             {% if post.tags.size > 0 %}
@@ -118,6 +127,21 @@ subtitle: "嵌入式系统（Android / Linux / BSP）· 机器人与端侧 AI �
                     <li><a href="{{ site.baseurl }}/archive/"><i class="fa fa-archive"></i> 全部归档 ({{ site.posts | size }})</a></li>
                     <li><a href="{{ site.baseurl }}/tags/"><i class="fa fa-tags"></i> 标签索引</a></li>
                     <li><a href="{{ site.baseurl }}/statistics/"><i class="fa fa-bar-chart"></i> 博客统计</a></li>
+                </ul>
+
+                <h4 class="month-nav-title home-years-title">
+                    <i class="fa fa-list-ol"></i> 技术系列
+                </h4>
+                <ul class="home-series-list">
+                    {% for pair in site.data.series %}
+                    {% assign skey = pair[0] %}
+                    {% assign sinfo = pair[1] %}
+                    {% assign scount = site.posts | where: "series", skey | size %}
+                    <li>
+                        <a href="{{ site.baseurl }}/series/#{{ skey }}">{{ sinfo.title }}</a>
+                        <span class="month-nav-count">{{ scount }} 篇</span>
+                    </li>
+                    {% endfor %}
                 </ul>
 
                 <h4 class="month-nav-title home-years-title">
