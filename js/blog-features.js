@@ -990,5 +990,205 @@
             if (t.closest('a')) return;
             openLightbox(t.currentSrc || t.src, t.alt);
         });
+
+        // 4. responsive tables on non-post pages already covered; wrap YouTube/Vimeo embeds
+        Array.prototype.forEach.call(
+            container.querySelectorAll('iframe[src*="youtube.com"], iframe[src*="vimeo.com"]'),
+            function (iframe) {
+                if (iframe.parentNode && iframe.parentNode.classList && iframe.parentNode.classList.contains('embed-responsive')) return;
+                var wrap = document.createElement('div');
+                wrap.className = 'embed-responsive embed-responsive-16by9';
+                iframe.classList.add('embed-responsive-item');
+                iframe.parentNode.insertBefore(wrap, iframe);
+                wrap.appendChild(iframe);
+            }
+        );
+
+        // 5. native heading anchor links (replaces external anchor-js CDN)
+        var bodyEl = container.querySelector('.post-body') || container;
+        var headingNodes = bodyEl.querySelectorAll('h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]');
+        Array.prototype.forEach.call(headingNodes, function (h) {
+            if (h.querySelector('.anchorjs-link')) return;
+            var a = document.createElement('a');
+            a.className = 'anchorjs-link';
+            a.href = '#' + h.id;
+            a.setAttribute('aria-label', '本节锚点链接');
+            a.textContent = '#';
+            h.appendChild(a);
+        });
+    });
+})();
+
+/* ===== Native sticky navbar + desktop side catalog (replaces jQuery / hux-blog.js / jquery.nav.js) ===== */
+(function () {
+    'use strict';
+
+    function ready(fn) {
+        if (document.readyState !== 'loading') { fn(); }
+        else { document.addEventListener('DOMContentLoaded', fn); }
+    }
+
+    ready(function () {
+        var navbar = document.querySelector('.navbar-custom');
+        var headerContainer = document.querySelector('.intro-header .container');
+        var sideCatalog = document.querySelector('.side-catalog');
+        var desktopList = document.querySelector('.catalog-body');
+        var mobileList = document.querySelector('.mobile-toc-list');
+        var mobileBtn = document.getElementById('mobile-toc-btn');
+        var catalogToggle = document.querySelector('.catalog-toggle');
+
+        // 1. Build catalog from .post-body headings
+        var hasCatalog = false;
+        if (desktopList || mobileList) {
+            var postBody = document.querySelector('div.post-body') || document.querySelector('div.post-container');
+            if (postBody) {
+                var headings = postBody.querySelectorAll('h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]');
+                var count = 0;
+                Array.prototype.forEach.call(headings, function (h) {
+                    // Use direct heading text without injected anchor "#"
+                    var clone = h.cloneNode(true);
+                    var anchor = clone.querySelector('.anchorjs-link');
+                    if (anchor) anchor.parentNode.removeChild(anchor);
+                    var text = (clone.textContent || '').trim();
+                    if (!text) return;
+
+                    var tag = h.tagName.toLowerCase();
+                    if (desktopList) {
+                        var li = document.createElement('li');
+                        li.className = tag + '_nav';
+                        var a = document.createElement('a');
+                        a.setAttribute('rel', 'nofollow');
+                        a.setAttribute('href', '#' + h.id);
+                        a.setAttribute('title', text);
+                        a.textContent = text;
+                        li.appendChild(a);
+                        desktopList.appendChild(li);
+                    }
+                    if (mobileList) {
+                        var mli = document.createElement('li');
+                        mli.className = tag + '_nav';
+                        var ma = document.createElement('a');
+                        ma.setAttribute('rel', 'nofollow');
+                        ma.setAttribute('href', '#' + h.id);
+                        ma.setAttribute('title', text);
+                        ma.textContent = text;
+                        mli.appendChild(ma);
+                        mobileList.appendChild(mli);
+                    }
+                    count++;
+                });
+
+                if (count === 0) {
+                    if (sideCatalog) sideCatalog.style.display = 'none';
+                    if (mobileBtn) mobileBtn.style.display = 'none';
+                } else {
+                    hasCatalog = true;
+                }
+            }
+        }
+
+        // 2. Toggle desktop catalog fold
+        if (catalogToggle && sideCatalog) {
+            catalogToggle.addEventListener('click', function (e) {
+                e.preventDefault();
+                sideCatalog.classList.toggle('fold');
+            });
+        }
+
+        // 3. Smooth scroll for desktop catalog links
+        if (desktopList && hasCatalog) {
+            desktopList.addEventListener('click', function (e) {
+                var a = e.target.closest ? e.target.closest('a') : null;
+                if (!a) return;
+                var href = a.getAttribute('href');
+                if (!href || href.charAt(0) !== '#') return;
+                var target = document.getElementById(href.slice(1));
+                if (!target) return;
+                e.preventDefault();
+                var top = target.getBoundingClientRect().top + window.pageYOffset - 80;
+                window.scrollTo({ top: top, behavior: 'smooth' });
+            });
+        }
+
+        // 4. Unified scroll handler: sticky navbar (all viewports) + fixed catalog + active heading highlight
+        var headerHeight = navbar ? (navbar.offsetHeight || 56) : 56;
+        var bannerHeight = headerContainer ? (headerContainer.offsetHeight || 220) : 220;
+        var prevTop = window.pageYOffset || 0;
+        var ticking = false;
+
+        function keepCatalogActiveVisible(activeLi) {
+            if (!sideCatalog || !activeLi) return;
+            if (sideCatalog.scrollHeight <= sideCatalog.clientHeight) return;
+            var boxRect = sideCatalog.getBoundingClientRect();
+            var itemRect = activeLi.getBoundingClientRect();
+            if (itemRect.top < boxRect.top + 8) {
+                sideCatalog.scrollTop -= (boxRect.top + 8 - itemRect.top);
+            } else if (itemRect.bottom > boxRect.bottom - 8) {
+                sideCatalog.scrollTop += (itemRect.bottom - boxRect.bottom + 8);
+            }
+        }
+
+        function onScroll() {
+            var currentTop = window.pageYOffset || 0;
+
+            if (navbar) {
+                if (currentTop < prevTop) {
+                    if (currentTop > 0 && navbar.classList.contains('is-fixed')) {
+                        navbar.classList.add('is-visible');
+                    } else {
+                        navbar.classList.remove('is-visible', 'is-fixed');
+                    }
+                } else if (currentTop > prevTop) {
+                    navbar.classList.remove('is-visible');
+                    if (currentTop > headerHeight && !navbar.classList.contains('is-fixed')) {
+                        navbar.classList.add('is-fixed');
+                    }
+                }
+            }
+            prevTop = currentTop;
+
+            if (sideCatalog && hasCatalog && window.innerWidth >= 1200) {
+                if (currentTop > bannerHeight + 41) {
+                    sideCatalog.classList.add('fixed');
+                } else {
+                    sideCatalog.classList.remove('fixed');
+                }
+
+                if (desktopList) {
+                    var items = desktopList.querySelectorAll('li');
+                    var activeIdx = -1;
+                    var probe = currentTop + 120;
+                    for (var i = 0; i < items.length; i++) {
+                        var link = items[i].querySelector('a');
+                        if (!link) continue;
+                        var href = link.getAttribute('href');
+                        if (!href || href.charAt(0) !== '#') continue;
+                        var h = document.getElementById(href.slice(1));
+                        if (h && h.getBoundingClientRect().top + currentTop <= probe) {
+                            activeIdx = i;
+                        }
+                    }
+                    var activeLi = null;
+                    for (var j = 0; j < items.length; j++) {
+                        var isAct = j === activeIdx;
+                        if (items[j].classList.contains('active') !== isAct) {
+                            items[j].classList.toggle('active', isAct);
+                        }
+                        if (isAct) activeLi = items[j];
+                    }
+                    if (activeLi) keepCatalogActiveVisible(activeLi);
+                }
+            }
+        }
+
+        window.addEventListener('scroll', function () {
+            if (ticking) return;
+            ticking = true;
+            window.requestAnimationFrame(function () {
+                ticking = false;
+                onScroll();
+            });
+        }, { passive: true });
+        onScroll();
     });
 })();

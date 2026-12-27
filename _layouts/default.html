@@ -5,10 +5,13 @@
 
 <!-- hack iOS CSS :active style -->
 <body ontouchstart="">
+    <a class="skip-to-content" href="#main-content">跳到正文</a>
 
     {% include nav.html %}
 
+    <main id="main-content">
     {{ content }}
+    </main>
 
     {% include footer.html %}
 

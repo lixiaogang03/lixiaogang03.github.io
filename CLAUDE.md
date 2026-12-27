@@ -62,21 +62,21 @@ The site automatically deploys to GitHub Pages when pushing to the `master` bran
   - `variables.less`: Color/size variables
   - `sidebar.less`, `side-catalog.less`: Component styles
 - **css/**: Compiled CSS output (generated, don't edit directly) plus hand-maintained `blog-features.css` (search/code-block/like/back-to-top styles, NOT generated from LESS)
-- **js/**: JavaScript files (jQuery, Bootstrap, custom blog features)
-  - `hux-blog.js`: Main blog functionality (navigation, responsive tables, catalog)
-  - `blog-features.js`: Hand-maintained feature bundle (search overlay, code-block copy button, like button, back-to-top); reads `window.__BLOG__` (baseurl/version) injected by `footer.html`
+- **js/**: Single native runtime script `blog-features.js` (deferred, zero jQuery/Bootstrap JS dependency): theme toggle (synced with Giscus), sticky navbar, desktop & mobile TOC, heading anchor links, native multi-keyword search with highlighting & keyboard navigation, code-block copy/wrap/collapse, reading progress bar, like button, back-to-top, lightbox, scrollable tables, responsive video embeds. Reads `window.__BLOG__` (baseurl/version) injected by `footer.html`. Legacy jQuery/Bootstrap JS files are excluded from Jekyll builds in `_config.yml`.
 
 ### Key Features
-- **Home / Archive**: Homepage shows a 4-card pinned featured section (`home_pin: true`, falling back to `featured: true`) followed by the latest 12 technical posts (automatically filtering out `hidden_from_home: true`, `type: note`, and `随笔`/`游记` tags); the full year/month directory lives at `archive/index.html` (`/archive/`). Keep heavy archive markup out of `index.html`
-- **Series**: `_data/series.yml` defines series (`title` + `intro`); posts join a series with `series: <key>` in front matter. `/series/` lists all series, and posts show a series nav with prev/next (`_includes/series-nav.html`)
+- **Home / Archive**: Homepage shows a 4-card pinned featured section (`home_pin: true`, falling back to `featured: true`) with domain/series badges, followed by the latest 12 technical posts (automatically filtering out `hidden_from_home: true`, `type: note`, and `随笔`/`游记` tags), and a sidebar with the 5 technical series. The full compact timeline lives at `archive/index.html` (`/archive/`), collapsible by year (defaulting to the latest 2 years)
+- **Theme / Design Tokens**: Light & Dark mode powered by CSS variables in `css/blog-features.css` (zero flash inline script in `_includes/head.html`, toggle in `_includes/nav.html`, synced with `localStorage('blog-theme')`, `prefers-color-scheme`, and Giscus `postMessage`)
+- **Series & Related Posts**: `_data/series.yml` defines series (`title` + `intro`); posts join a series with `series: <key>`. `/series/` lists all series, posts show a compact top bar (`_includes/series-top.html`) plus bottom prev/next nav (`_includes/series-nav.html`), and tag-based related posts (`_includes/related-posts.html`)
 - **Featured**: `/featured/` groups posts with `featured: true` by `type` (`source-analysis|troubleshooting|project|ai-practice|tutorial|other`); optional `featured_reason` is shown under the title
-- **Giscus Comments**: GitHub Discussions-based comments (configured under `giscus:` in `_config.yml`)
+- **Giscus Comments**: GitHub Discussions-based comments (configured under `giscus:` in `_config.yml`), initialized to match current light/dark theme
 - **Like System**: One-way like button (like once per browser, cannot un-like) with a real global count via the free CountAPI service (`https://countapi.mileshilliard.com`, key format `lxgblog_like_<djb2 hash of post URL>`); per-browser liked flag and a cached last-seen count live in `localStorage` (in `js/blog-features.js`). The upstream service is slow/flaky, so the code request-times-out at 8s, retries once only on explicit failures (a timed-out `hit` may already have counted), gives optimistic feedback and rolls it back on failure
-- **Side Catalog**: Auto-generated table of contents for posts with `catalog: true`
-- **Tag System**: Featured tags on homepage and dedicated tags page
-- **Search**: Title/tag/subtitle/摘要 search via SimpleJekyllSearch and `search.json` (index is fetched lazily on first search open)
-- **Code Blocks**: Language label + copy button enhancement; blocks over 60 lines (long logs/configs) are collapsed by default with an expand toggle in `js/blog-features.js` / `css/blog-features.css`
-- **Back to Top**: Floating button with scroll progress ring
+- **Side & Mobile Catalog**: Auto-generated native table of contents from `.post-body` headings for posts with `catalog: true` (wide desktop sidebar + mobile/tablet floating drawer)
+- **Tag System**: Featured tags on homepage and dedicated tags page (`/tags/#tag-<name>`)
+- **Search**: Native client-side search in `js/blog-features.js` fetching `search.json` lazily on first open; supports space-separated multi-keyword AND matching, relevance ranking, `<mark>` highlighting, and `Cmd/Ctrl+K`, `/`, `↑`/`↓`, `Enter`, `Esc` shortcuts
+- **Code Blocks**: Unified light/dark card style, horizontal scrolling by default, language label, wrap toggle, copy button, and auto-collapse over 60 lines in `js/blog-features.js` / `css/blog-features.css`
+- **Reading Progress & Back to Top**: 3px top reading progress bar and floating back-to-top button with `conic-gradient` scroll progress ring
+- **Print & A11y**: Skip-to-content link, `<main>` landmark, `strict-origin-when-cross-origin` referrer meta, and `@media print` stylesheet for clean PDF export
 - **SEO / GEO**: Open Graph/Twitter Card meta in `_includes/head.html`, single JSON-LD `BlogPosting` block in `_layouts/post.html`, `sitemap.xml`, `robots.txt`, and dynamic `llms.txt` (`/llms.txt`) for AI search/agents
 - **PWA Support**: Progressive web app with service worker (`sw.js`); versioned static assets (`?v=`) are cache-first, and responses >1MB or `.gif`/`.mp4`/`.webm`/`.pdf` are skipped from runtime cache
 
@@ -132,7 +132,7 @@ Edit the navigation bar in `_includes/nav.html`. The footer links are in `_inclu
 ## Checks
 
 - `scripts/check_posts.py` validates front matter and image refs; strict checks (required front matter, date match, 30-160 char `description`, image size) apply only to posts added relative to `--base`; modified old posts only warn. CI runs it plus `bundle exec jekyll build` on every push to `master` and on PRs (`.github/workflows/check.yml`)
-- `scripts/new_post.py` scaffolds a new post; `scripts/scan_secrets.py` scans for accidental secrets
+- `scripts/new_post.py` scaffolds a new post; `scripts/scan_secrets.py` scans for accidental secrets; `scripts/optimize_media.py` safely downsizes/re-encodes oversized images via macOS `sips` without renaming files or breaking Markdown links
 
 ## Dependencies
 

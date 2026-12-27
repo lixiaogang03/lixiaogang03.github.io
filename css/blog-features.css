@@ -2007,3 +2007,149 @@ footer a:hover .fa-stack .fa-circle {
     padding: 0 3px;
     border-radius: 2px;
 }
+
+/* ===== Phase 4: 无障碍跳到正文 & 标题锚点 ===== */
+.skip-to-content {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 10050;
+    padding: 8px 16px;
+    background: var(--brand-primary);
+    color: var(--brand-contrast) !important;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-md);
+    text-decoration: none;
+    transition: top 0.15s ease;
+}
+
+.skip-to-content:focus {
+    top: 12px;
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+}
+
+.post-body h1 .anchorjs-link,
+.post-body h2 .anchorjs-link,
+.post-body h3 .anchorjs-link,
+.post-body h4 .anchorjs-link,
+.post-body h5 .anchorjs-link,
+.post-body h6 .anchorjs-link {
+    margin-left: 8px;
+    font-size: 0.85em;
+    font-weight: 400;
+    color: var(--brand-primary);
+    opacity: 0;
+    text-decoration: none;
+    transition: opacity 0.15s ease;
+}
+
+.post-body h1:hover .anchorjs-link,
+.post-body h2:hover .anchorjs-link,
+.post-body h3:hover .anchorjs-link,
+.post-body h4:hover .anchorjs-link,
+.post-body h5:hover .anchorjs-link,
+.post-body h6:hover .anchorjs-link,
+.post-body .anchorjs-link:focus {
+    opacity: 0.85;
+}
+
+/* ===== Phase 4: 打印 / 导出 PDF 样式 ===== */
+@media print {
+    html,
+    body {
+        background: #ffffff !important;
+        color: #111111 !important;
+        font-size: 11pt;
+    }
+
+    .navbar-custom,
+    .reading-progress-bar,
+    .side-catalog,
+    .catalog-container,
+    .mobile-toc-btn,
+    .mobile-toc-drawer,
+    .back-to-top-btn,
+    .post-like-container,
+    .giscus-wrapper,
+    .pager,
+    .code-block-actions,
+    .code-collapse-toggle,
+    .anchorjs-link,
+    #search-overlay,
+    .skip-to-content,
+    footer .list-inline {
+        display: none !important;
+    }
+
+    header.intro-header {
+        background: none !important;
+        color: #111111 !important;
+        padding: 0 0 12pt !important;
+        margin-bottom: 12pt !important;
+        border-bottom: 2px solid #333333;
+    }
+
+    header.intro-header::before {
+        display: none !important;
+    }
+
+    header.intro-header .post-heading,
+    header.intro-header .site-heading,
+    header.intro-header .page-heading {
+        padding: 0 !important;
+    }
+
+    header.intro-header h1,
+    header.intro-header .subheading,
+    header.intro-header .meta,
+    header.intro-header .tags .tag {
+        color: #111111 !important;
+        border-color: #999999 !important;
+    }
+
+    .post-container {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .post-body a[href^="http"]::after {
+        content: " (" attr(href) ")";
+        font-size: 9pt;
+        color: #555555;
+        word-break: break-all;
+    }
+
+    .code-block-wrapper {
+        border: 1px solid #cccccc !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+    }
+
+    .code-block-wrapper.code-collapsible.collapsed pre {
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    .code-block-wrapper.code-collapsible.collapsed::after {
+        display: none !important;
+    }
+
+    .code-block-wrapper pre,
+    .code-block-wrapper pre code,
+    .code-block-wrapper pre code * {
+        background: #f8f8f8 !important;
+        color: #111111 !important;
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+    }
+
+    .post-body img,
+    .table-scroll,
+    blockquote {
+        break-inside: avoid;
+    }
+}
