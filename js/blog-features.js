@@ -415,8 +415,35 @@
             'language-matlab': 'MATLAB',
             'language-diff': 'Diff',
             'language-plaintext': 'Text',
-            'language-text': 'Text'
+            'language-text': 'Text',
+            'language-txt': 'Text',
+            'language-dts': 'DTS',
+            'language-devicetree': 'DTS',
+            'language-makefile': 'Makefile',
+            'language-make': 'Makefile',
+            'language-cmake': 'CMake',
+            'language-ini': 'INI',
+            'language-toml': 'TOML',
+            'language-dockerfile': 'Docker',
+            'language-docker': 'Docker',
+            'language-console': 'Console'
         };
+
+        function detectLanguage(classStr) {
+            if (!classStr) return '';
+            var classes = classStr.split(/\s+/);
+            for (var j = 0; j < classes.length; j++) {
+                var cls = classes[j];
+                if (languageMap[cls]) return languageMap[cls];
+                if (cls.indexOf('highlight-source-') === 0) {
+                    return cls.replace('highlight-source-', '').toUpperCase();
+                }
+                if (cls.indexOf('language-') === 0 && cls.length > 9) {
+                    return cls.replace('language-', '').toUpperCase();
+                }
+            }
+            return '';
+        }
 
         // 查找所有代码块
         var codeBlocks = document.querySelectorAll('pre > code, div.highlight > pre');
@@ -430,25 +457,12 @@
                 return;
             }
 
-            // 识别语言
-            var language = 'Code';
+            // 识别语言（Rouge 默认把 language-xxx 放在外层 div.highlighter-rouge 上）
             var codeElement = pre.querySelector('code') || codeBlock;
-
-            if (codeElement.className) {
-                var classes = codeElement.className.split(' ');
-                for (var j = 0; j < classes.length; j++) {
-                    var cls = classes[j];
-                    if (languageMap[cls]) {
-                        language = languageMap[cls];
-                        break;
-                    }
-                    // 尝试匹配 highlight-source-xxx 格式
-                    if (cls.indexOf('highlight-source-') === 0) {
-                        language = cls.replace('highlight-source-', '').toUpperCase();
-                        break;
-                    }
-                }
-            }
+            var outerLangEl = pre.closest ? pre.closest('[class*="language-"]') : null;
+            var language = detectLanguage(codeElement.className) ||
+                (outerLangEl ? detectLanguage(outerLangEl.className) : '') ||
+                'Code';
 
             // 创建包装容器
             var wrapper = document.createElement('div');
@@ -614,10 +628,10 @@
             }).finally(function () { clearTimeout(timer); });
         }
 
-        // 超时的请求可能已在服务端计数, 重试会重复计数, 故只对明确的失败重试
+        // 超时的请求可能已在服务端计数, 重试会重复计数; 404 表示尚无计数记录, 无需重试
         function apiFetchRetry(path, retriesLeft) {
             return apiFetch(path).catch(function (err) {
-                if (err && err.name === 'AbortError') throw err;
+                if (err && (err.name === 'AbortError' || err.status === 404)) throw err;
                 if (retriesLeft <= 0) throw err;
                 return new Promise(function (resolve) { setTimeout(resolve, 600); })
                     .then(function () { return apiFetchRetry(path, retriesLeft - 1); });
@@ -664,7 +678,14 @@
                         countSettled = true;
                     }
                 })
-                .catch(function () { /* 服务不可用: 保留缓存值/占位符 */ });
+                .catch(function (err) {
+                    if (err && err.status === 404) {
+                        setCount(0);
+                        countSettled = true;
+                        return;
+                    }
+                    /* 服务不可用: 保留缓存值/占位符 */
+                });
         }
 
         // 初始化点赞状态

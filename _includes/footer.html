@@ -126,7 +126,7 @@
 {% endif %}
 
 <!-- Google Analytics (GA4) -->
-{% if site.ga_measurement_id %}
+{% if site.ga_measurement_id and site.ga_measurement_id != "" %}
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga_measurement_id }}"></script>
 <script>
     window.dataLayer = window.dataLayer || [];
