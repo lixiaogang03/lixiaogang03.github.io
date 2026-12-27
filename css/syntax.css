@@ -1,86 +1,163 @@
-/* Modified: allow code to wrap instead of scroll */
-/* Original from http://stackoverflow.com/a/23393920 */
-
-.highlight pre code * {
-  white-space: pre-wrap;    /* 允许子元素自动换行 */
-}
+/* Default to horizontal scroll so logs, ASCII diagrams, device trees and tables stay aligned */
 
 .highlight pre {
-  overflow-x: auto;       /* 保留横向滚动作为备选 */
+  overflow-x: auto;
+  background-color: var(--code-bg, #f6f8fa);
+  border: 1px solid var(--code-border, #dce3ea);
+  color: var(--code-text, #24292f);
+  padding: 12px 16px;
+  border-radius: 8px;
 }
 
-.highlight pre code {
-  white-space: pre-wrap;       /* 允许代码自动换行 */
-  word-wrap: break-word;       /* 允许单词内换行 */
-  word-break: break-word;      /* 确保长单词也能换行 */
+.highlight pre code,
+.highlight pre code * {
+  white-space: pre;
+  word-wrap: normal;
+  word-break: normal;
 }
 
+.code-block-wrapper.code-wrap pre code,
+.code-block-wrapper.code-wrap pre code * {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  word-break: break-word;
+}
 
 /*
- * GitHub style for Pygments syntax highlighter, for use with Jekyll
- * Courtesy of GitHub.com
+ * Light syntax theme (GitHub style for Rouge/Pygments)
  */
+pre,
+.highlight .hll {
+  background-color: var(--code-bg, #f6f8fa);
+  border: 1px solid var(--code-border, #dce3ea);
+  color: var(--code-text, #24292f);
+  padding: 6px 10px;
+  border-radius: 6px;
+}
 
-.highlight pre, pre, .highlight .hll { background-color: #f8f8f8; border: 1px solid #ccc; padding: 6px 10px; border-radius: 3px; }
-.highlight .c { color: #999988; font-style: italic; }
-.highlight .err { color: #a61717; background-color: #e3d2d2; }
-.highlight .k { font-weight: bold; }
-.highlight .o { font-weight: bold; }
-.highlight .cm { color: #999988; font-style: italic; }
-.highlight .cp { color: #999999; font-weight: bold; }
-.highlight .c1 { color: #999988; font-style: italic; }
-.highlight .cs { color: #999999; font-weight: bold; font-style: italic; }
-.highlight .gd { color: #000000; background-color: #ffdddd; }
-.highlight .gd .x { color: #000000; background-color: #ffaaaa; }
+.highlight .c { color: #6e7781; font-style: italic; }
+.highlight .err { color: #82071e; background-color: #ffebe9; }
+.highlight .k { color: #cf222e; font-weight: 600; }
+.highlight .o { color: #24292f; font-weight: 600; }
+.highlight .cm { color: #6e7781; font-style: italic; }
+.highlight .cp { color: #57606a; font-weight: 600; }
+.highlight .c1 { color: #6e7781; font-style: italic; }
+.highlight .cs { color: #6e7781; font-weight: 600; font-style: italic; }
+.highlight .gd { color: #82071e; background-color: #ffebe9; }
+.highlight .gd .x { color: #82071e; background-color: #ffd8d3; }
 .highlight .ge { font-style: italic; }
-.highlight .gr { color: #aa0000; }
-.highlight .gh { color: #999999; }
-.highlight .gi { color: #000000; background-color: #ddffdd; }
-.highlight .gi .x { color: #000000; background-color: #aaffaa; }
-.highlight .go { color: #888888; }
-.highlight .gp { color: #555555; }
+.highlight .gr { color: #cf222e; }
+.highlight .gh { color: #0550ae; font-weight: 600; }
+.highlight .gi { color: #116329; background-color: #dafbe1; }
+.highlight .gi .x { color: #116329; background-color: #aceebb; }
+.highlight .go { color: #57606a; }
+.highlight .gp { color: #57606a; }
 .highlight .gs { font-weight: bold; }
-.highlight .gu { color: #800080; font-weight: bold; }
-.highlight .gt { color: #aa0000; }
-.highlight .kc { font-weight: bold; }
-.highlight .kd { font-weight: bold; }
-.highlight .kn { font-weight: bold; }
-.highlight .kp { font-weight: bold; }
-.highlight .kr { font-weight: bold; }
-.highlight .kt { color: #445588; font-weight: bold; }
-.highlight .m { color: #009999; }
-.highlight .s { color: #dd1144; }
-.highlight .n { color: #333333; }
-.highlight .na { color: teal; }
-.highlight .nb { color: #0086b3; }
-.highlight .nc { color: #445588; font-weight: bold; }
-.highlight .no { color: teal; }
-.highlight .ni { color: purple; }
-.highlight .ne { color: #990000; font-weight: bold; }
-.highlight .nf { color: #990000; font-weight: bold; }
-.highlight .nn { color: #555555; }
-.highlight .nt { color: navy; }
-.highlight .nv { color: teal; }
-.highlight .ow { font-weight: bold; }
-.highlight .w { color: #bbbbbb; }
-.highlight .mf { color: #009999; }
-.highlight .mh { color: #009999; }
-.highlight .mi { color: #009999; }
-.highlight .mo { color: #009999; }
-.highlight .sb { color: #dd1144; }
-.highlight .sc { color: #dd1144; }
-.highlight .sd { color: #dd1144; }
-.highlight .s2 { color: #dd1144; }
-.highlight .se { color: #dd1144; }
-.highlight .sh { color: #dd1144; }
-.highlight .si { color: #dd1144; }
-.highlight .sx { color: #dd1144; }
-.highlight .sr { color: #009926; }
-.highlight .s1 { color: #dd1144; }
-.highlight .ss { color: #990073; }
-.highlight .bp { color: #999999; }
-.highlight .vc { color: teal; }
-.highlight .vg { color: teal; }
-.highlight .vi { color: teal; }
-.highlight .il { color: #009999; }
-.highlight .gc { color: #999; background-color: #EAF2F5; }
+.highlight .gu { color: #8250df; font-weight: 600; }
+.highlight .gt { color: #cf222e; }
+.highlight .kc { color: #0550ae; font-weight: 600; }
+.highlight .kd { color: #cf222e; font-weight: 600; }
+.highlight .kn { color: #cf222e; font-weight: 600; }
+.highlight .kp { color: #cf222e; font-weight: 600; }
+.highlight .kr { color: #cf222e; font-weight: 600; }
+.highlight .kt { color: #0550ae; font-weight: 600; }
+.highlight .m { color: #0550ae; }
+.highlight .s { color: #0a3069; }
+.highlight .n { color: #24292f; }
+.highlight .na { color: #0550ae; }
+.highlight .nb { color: #0550ae; }
+.highlight .nc { color: #953800; font-weight: 600; }
+.highlight .no { color: #0550ae; }
+.highlight .ni { color: #24292f; }
+.highlight .ne { color: #953800; font-weight: 600; }
+.highlight .nf { color: #8250df; font-weight: 600; }
+.highlight .nn { color: #24292f; }
+.highlight .nt { color: #116329; }
+.highlight .nv { color: #953800; }
+.highlight .ow { color: #cf222e; font-weight: 600; }
+.highlight .w { color: #6e7781; }
+.highlight .mf { color: #0550ae; }
+.highlight .mh { color: #0550ae; }
+.highlight .mi { color: #0550ae; }
+.highlight .mo { color: #0550ae; }
+.highlight .sb { color: #0a3069; }
+.highlight .sc { color: #0a3069; }
+.highlight .sd { color: #0a3069; }
+.highlight .s2 { color: #0a3069; }
+.highlight .se { color: #0550ae; }
+.highlight .sh { color: #0a3069; }
+.highlight .si { color: #0550ae; }
+.highlight .sx { color: #0a3069; }
+.highlight .sr { color: #116329; }
+.highlight .s1 { color: #0a3069; }
+.highlight .ss { color: #0550ae; }
+.highlight .bp { color: #0550ae; }
+.highlight .vc { color: #953800; }
+.highlight .vg { color: #953800; }
+.highlight .vi { color: #953800; }
+.highlight .il { color: #0550ae; }
+.highlight .gc { color: #57606a; background-color: #eef3f7; }
+
+/*
+ * Dark syntax theme (GitHub Dark Dimmed inspired)
+ */
+html[data-theme="dark"] .highlight .c { color: #8b949e; }
+html[data-theme="dark"] .highlight .err { color: #ffdcd7; background-color: #67060c; }
+html[data-theme="dark"] .highlight .k { color: #ff7b72; }
+html[data-theme="dark"] .highlight .o { color: #e6edf3; }
+html[data-theme="dark"] .highlight .cm { color: #8b949e; }
+html[data-theme="dark"] .highlight .cp { color: #8b949e; }
+html[data-theme="dark"] .highlight .c1 { color: #8b949e; }
+html[data-theme="dark"] .highlight .cs { color: #8b949e; }
+html[data-theme="dark"] .highlight .gd { color: #ffdcd7; background-color: rgba(248, 81, 73, 0.2); }
+html[data-theme="dark"] .highlight .gd .x { color: #ffdcd7; background-color: rgba(248, 81, 73, 0.35); }
+html[data-theme="dark"] .highlight .gr { color: #ff7b72; }
+html[data-theme="dark"] .highlight .gh { color: #79c0ff; }
+html[data-theme="dark"] .highlight .gi { color: #aff5b4; background-color: rgba(63, 185, 80, 0.2); }
+html[data-theme="dark"] .highlight .gi .x { color: #aff5b4; background-color: rgba(63, 185, 80, 0.35); }
+html[data-theme="dark"] .highlight .go { color: #8b949e; }
+html[data-theme="dark"] .highlight .gp { color: #8b949e; }
+html[data-theme="dark"] .highlight .gu { color: #d2a8ff; }
+html[data-theme="dark"] .highlight .gt { color: #ff7b72; }
+html[data-theme="dark"] .highlight .kc { color: #79c0ff; }
+html[data-theme="dark"] .highlight .kd { color: #ff7b72; }
+html[data-theme="dark"] .highlight .kn { color: #ff7b72; }
+html[data-theme="dark"] .highlight .kp { color: #ff7b72; }
+html[data-theme="dark"] .highlight .kr { color: #ff7b72; }
+html[data-theme="dark"] .highlight .kt { color: #79c0ff; }
+html[data-theme="dark"] .highlight .m { color: #79c0ff; }
+html[data-theme="dark"] .highlight .s { color: #a5d6ff; }
+html[data-theme="dark"] .highlight .n { color: #e6edf3; }
+html[data-theme="dark"] .highlight .na { color: #79c0ff; }
+html[data-theme="dark"] .highlight .nb { color: #79c0ff; }
+html[data-theme="dark"] .highlight .nc { color: #ffa657; }
+html[data-theme="dark"] .highlight .no { color: #79c0ff; }
+html[data-theme="dark"] .highlight .ni { color: #e6edf3; }
+html[data-theme="dark"] .highlight .ne { color: #ffa657; }
+html[data-theme="dark"] .highlight .nf { color: #d2a8ff; }
+html[data-theme="dark"] .highlight .nn { color: #e6edf3; }
+html[data-theme="dark"] .highlight .nt { color: #7ee787; }
+html[data-theme="dark"] .highlight .nv { color: #ffa657; }
+html[data-theme="dark"] .highlight .ow { color: #ff7b72; }
+html[data-theme="dark"] .highlight .w { color: #6e7681; }
+html[data-theme="dark"] .highlight .mf { color: #79c0ff; }
+html[data-theme="dark"] .highlight .mh { color: #79c0ff; }
+html[data-theme="dark"] .highlight .mi { color: #79c0ff; }
+html[data-theme="dark"] .highlight .mo { color: #79c0ff; }
+html[data-theme="dark"] .highlight .sb { color: #a5d6ff; }
+html[data-theme="dark"] .highlight .sc { color: #a5d6ff; }
+html[data-theme="dark"] .highlight .sd { color: #a5d6ff; }
+html[data-theme="dark"] .highlight .s2 { color: #a5d6ff; }
+html[data-theme="dark"] .highlight .se { color: #79c0ff; }
+html[data-theme="dark"] .highlight .sh { color: #a5d6ff; }
+html[data-theme="dark"] .highlight .si { color: #79c0ff; }
+html[data-theme="dark"] .highlight .sx { color: #a5d6ff; }
+html[data-theme="dark"] .highlight .sr { color: #7ee787; }
+html[data-theme="dark"] .highlight .s1 { color: #a5d6ff; }
+html[data-theme="dark"] .highlight .ss { color: #79c0ff; }
+html[data-theme="dark"] .highlight .bp { color: #79c0ff; }
+html[data-theme="dark"] .highlight .vc { color: #ffa657; }
+html[data-theme="dark"] .highlight .vg { color: #ffa657; }
+html[data-theme="dark"] .highlight .vi { color: #ffa657; }
+html[data-theme="dark"] .highlight .il { color: #79c0ff; }
+html[data-theme="dark"] .highlight .gc { color: #8b949e; background-color: #21262d; }

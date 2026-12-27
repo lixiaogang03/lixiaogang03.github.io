@@ -17,6 +17,74 @@
         }
     }
 
+    /* ===== 主题切换（浅色 / 深色，联动 Giscus 与系统偏好） ===== */
+    ready(function () {
+        var toggle = document.getElementById('theme-toggle');
+        var root = document.documentElement;
+        var THEME_KEY = 'blog-theme';
+        var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+        function getTheme() {
+            return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        }
+
+        function syncGiscus(theme) {
+            var iframe = document.querySelector('iframe.giscus-frame');
+            if (!iframe || !iframe.contentWindow) return;
+            iframe.contentWindow.postMessage({
+                giscus: {
+                    setConfig: {
+                        theme: theme === 'dark' ? 'dark_dimmed' : 'light'
+                    }
+                }
+            }, 'https://giscus.app');
+        }
+
+        function applyTheme(theme) {
+            var isDark = theme === 'dark';
+            root.setAttribute('data-theme', theme);
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', isDark ? '#0d1117' : '#007a94');
+            if (toggle) {
+                var icon = toggle.querySelector('i');
+                if (icon) {
+                    icon.className = isDark ? 'fa fa-sun-o' : 'fa fa-moon-o';
+                }
+                toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+                var label = isDark ? '切换为浅色主题' : '切换为深色主题';
+                toggle.setAttribute('aria-label', label);
+                toggle.setAttribute('title', label);
+            }
+            syncGiscus(theme);
+        }
+
+        applyTheme(getTheme());
+
+        if (toggle) {
+            toggle.addEventListener('click', function (e) {
+                e.preventDefault();
+                var next = getTheme() === 'dark' ? 'light' : 'dark';
+                try { localStorage.setItem(THEME_KEY, next); } catch (err) { /* ignore */ }
+                applyTheme(next);
+            });
+        }
+
+        if (media) {
+            var onSystemChange = function (e) {
+                try {
+                    var stored = localStorage.getItem(THEME_KEY);
+                    if (stored === 'dark' || stored === 'light') return;
+                } catch (err) { /* ignore */ }
+                applyTheme(e.matches ? 'dark' : 'light');
+            };
+            if (typeof media.addEventListener === 'function') {
+                media.addEventListener('change', onSystemChange);
+            } else if (typeof media.addListener === 'function') {
+                media.addListener(onSystemChange);
+            }
+        }
+    });
+
     /* ===== Search 搜索功能 ===== */
     ready(function () {
         var searchIcon = document.getElementById('search-icon');
@@ -185,8 +253,26 @@
             langLabel.className = 'code-language';
             langLabel.innerHTML = '<i class="fa fa-code"></i>' + language;
 
+            // 创建操作按钮组（换行切换 + 复制代码）
+            var actions = document.createElement('div');
+            actions.className = 'code-block-actions';
+
+            var wrapButton = document.createElement('button');
+            wrapButton.type = 'button';
+            wrapButton.className = 'wrap-code-button';
+            wrapButton.setAttribute('aria-pressed', 'false');
+            wrapButton.innerHTML = '<i class="fa fa-level-down"></i><span>换行</span>';
+            wrapButton.addEventListener('click', function () {
+                var wrapped = wrapper.classList.toggle('code-wrap');
+                wrapButton.classList.toggle('active', wrapped);
+                wrapButton.setAttribute('aria-pressed', wrapped ? 'true' : 'false');
+                var label = wrapButton.querySelector('span');
+                if (label) label.textContent = wrapped ? '取消换行' : '换行';
+            });
+
             // 创建复制按钮
             var copyButton = document.createElement('button');
+            copyButton.type = 'button';
             copyButton.className = 'copy-code-button';
             copyButton.innerHTML = '<i class="fa fa-copy"></i><span>复制代码</span>';
             copyButton.setAttribute('data-index', index);
@@ -210,8 +296,10 @@
             });
 
             // 组装元素
+            actions.appendChild(wrapButton);
+            actions.appendChild(copyButton);
             header.appendChild(langLabel);
-            header.appendChild(copyButton);
+            header.appendChild(actions);
 
             // 在原位置插入包装容器
             pre.parentNode.insertBefore(wrapper, pre);
