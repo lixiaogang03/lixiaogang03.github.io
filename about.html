@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "关于我"
-description: "Rome was not built in a day"
+description: "关于李晓刚：嵌入式系统研发工程师，专注 Android / Linux BSP、硬件驱动排错、ROS2 无人车与端侧 AI 工程实践。"
 header-img: "img/post-bg-rwd.jpg"
 ---
 
@@ -23,7 +23,7 @@ header-img: "img/post-bg-rwd.jpg"
         </div>
         <div class="profile-bio">
             <p>{{ site.sidebar-about-description }}</p>
-            <p>这是我使用 <a href="https://pages.github.com/" target="_blank">GitHub Pages</a> 与 <a href="http://jekyll.com.cn/" target="_blank">Jekyll</a> 搭建的个人技术博客，记录 Android / Linux 系统与 Rockchip、Allwinner BSP 研发、硬件驱动排错，以及 ROS2 无人车与端侧 AI 落地的真实工程经验。</p>
+            <p>这是我使用 <a href="https://pages.github.com/" target="_blank">GitHub Pages</a> 与 <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> 搭建的个人技术博客，记录 Android / Linux 系统与 Rockchip、Allwinner BSP 研发、硬件驱动排错，以及 ROS2 无人车与端侧 AI 落地的真实工程经验。初次访问建议从 <a href="{{ site.baseurl }}/featured/">精选代表作</a> 和 <a href="{{ site.baseurl }}/series/">技术系列</a> 开始阅读。</p>
         </div>
     </div>
 
@@ -104,40 +104,40 @@ header-img: "img/post-bg-rwd.jpg"
                 <div class="service-icon">
                     <i class="fa fa-android"></i>
                 </div>
-                <h4>Android 系统定制</h4>
-                <p>提供 Android 系统深度定制开发服务，包括 Framework 层修改、系统功能增强等。</p>
+                <h4>Android / Linux 系统定制</h4>
+                <p>Android Framework 深度定制、Rockchip / Allwinner BSP 移植与固件构建。</p>
             </div>
 
             <div class="service-card">
                 <div class="service-icon">
-                    <i class="fa fa-mobile"></i>
+                    <i class="fa fa-microchip"></i>
                 </div>
-                <h4>Android App 开发</h4>
-                <p>原生 Android 应用开发，从需求分析到上线发布，提供全流程开发服务。</p>
+                <h4>驱动与硬件排错</h4>
+                <p>Linux 内核子系统、外设驱动适配，RS485 / 相机 / 网络等软硬件联调排错。</p>
             </div>
 
             <div class="service-card">
                 <div class="service-icon">
-                    <i class="fa fa-cogs"></i>
+                    <i class="fa fa-road"></i>
                 </div>
-                <h4>性能优化</h4>
-                <p>应用和系统性能分析与优化，解决卡顿、内存泄漏、功耗等问题。</p>
+                <h4>ROS2 与机器人实践</h4>
+                <p>ROS2 开发环境搭建、RtabMap SLAM 仿真、无人车底盘与传感器集成。</p>
             </div>
 
             <div class="service-card">
                 <div class="service-icon">
                     <i class="fa fa-bug"></i>
                 </div>
-                <h4>问题诊断</h4>
-                <p>疑难问题分析与解决，系统 Crash、ANR 等问题的深度诊断。</p>
+                <h4>性能与稳定性诊断</h4>
+                <p>系统 Crash、ANR、内核死锁、内存与功耗等疑难问题深度定位。</p>
             </div>
 
             <div class="service-card">
                 <div class="service-icon">
                     <i class="fa fa-graduation-cap"></i>
                 </div>
-                <h4>技术咨询</h4>
-                <p>Android 系统架构设计、技术选型、团队培训等咨询服务。</p>
+                <h4>端侧 AI 与技术咨询</h4>
+                <p>大模型本地部署与端侧落地、嵌入式架构设计与技术选型咨询。</p>
             </div>
         </div>
 
@@ -301,45 +301,6 @@ header-img: "img/post-bg-rwd.jpg"
     padding: 40px;
     margin-bottom: 30px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-.skills-grid {
-    display: grid;
-    gap: 20px;
-}
-
-.skill-item {
-    margin-bottom: 10px;
-}
-
-.skill-header {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 8px;
-}
-
-.skill-name {
-    font-weight: 500;
-    color: #333;
-}
-
-.skill-level {
-    color: #0085a1;
-    font-weight: bold;
-}
-
-.skill-bar {
-    height: 12px;
-    background: #f0f0f0;
-    border-radius: 6px;
-    overflow: hidden;
-}
-
-.skill-progress {
-    height: 100%;
-    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
-    border-radius: 6px;
-    transition: width 1.5s ease;
 }
 
 /* 服务说明 */
@@ -539,17 +500,5 @@ document.addEventListener('DOMContentLoaded', function() {
     const daysDiff = Math.floor((today - firstPostDate) / (1000 * 60 * 60 * 24));
     document.getElementById('days-count').textContent = daysDiff;
     {% endif %}
-
-    // 技能条动画
-    const skillBars = document.querySelectorAll('.skill-progress');
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.width = entry.target.style.width;
-            }
-        });
-    });
-
-    skillBars.forEach(bar => observer.observe(bar));
 });
 </script>

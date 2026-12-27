@@ -11,6 +11,9 @@ series: android-framework
 featured: true
 type: source-analysis
 featured_reason: "Android 11 属性系统全链路，系统开发必备"
+home_pin: true
+applies_to: "Android 11 / AOSP init 与属性系统"
+last_verified: 2020-12-21
 tags:
     - Android
 ---

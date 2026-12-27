@@ -6,8 +6,10 @@
  * Register service worker.
  * ========================================================== */
 
-const PRECACHE = 'precache-v2';
-const RUNTIME = 'runtime-v2';
+const PRECACHE = 'precache-v3';
+const RUNTIME = 'runtime-v3';
+const MAX_CACHE_BYTES = 1048576; // 1MB
+const SKIP_CACHE_EXT_RE = /\.(gif|mp4|webm|pdf)$/i;
 const HOSTNAME_WHITELIST = [
   self.location.hostname,
   "cdnjs.cloudflare.com"
@@ -15,30 +17,39 @@ const HOSTNAME_WHITELIST = [
 
 
 // The Util Function to hack URLs of intercepted requests
-const getFixedUrl = (req) => {
-  var now = Date.now();
-  url = new URL(req.url)
+const getFixedUrl = (req, bustCache = false) => {
+  const url = new URL(req.url);
 
   // 1. fixed http URL
   // Just keep syncing with location.protocol 
   // fetch(httpURL) belongs to active mixed content. 
   // And fetch(httpRequest) is not supported yet.
-  url.protocol = self.location.protocol
+  url.protocol = self.location.protocol;
 
-  // 2. add query for caching-busting.
-  // Github Pages served with Cache-Control: max-age=600
-  // max-age on mutable content is error-prone, with SW life of bugs can even extend.
-  // Until cache mode of Fetch API landed, we have to workaround cache-busting with query string.
-  // Cache-Control-Bug: https://bugs.chromium.org/p/chromium/issues/detail?id=453190
-  url.search += (url.search ? '&' : '?') + 'cache-bust=' + now;
-  return url.href
+  // 2. add query for cache-busting only on mutable HTML / search index requests
+  if (bustCache) {
+    url.search += (url.search ? '&' : '?') + 'cache-bust=' + Date.now();
+  }
+  return url.href;
+}
+
+const shouldCacheResponse = (req, resp) => {
+  if (!resp || !resp.ok) return false;
+  const pathname = new URL(req.url).pathname;
+  if (SKIP_CACHE_EXT_RE.test(pathname)) return false;
+  const len = resp.headers.get('content-length');
+  if (len && Number(len) > MAX_CACHE_BYTES) return false;
+  return true;
 }
 
 // The Util Function to detect and polyfill req.mode="navigate"
 // request.mode of 'navigate' is unfortunately not supported in Chrome
 // versions older than 49, so we need to include a less precise fallback,
 // which checks for a GET request with an Accept: text/html header.
-const isNavigationReq = (req) => (req.mode === 'navigate' || (req.method === 'GET' && req.headers.get('accept').includes('text/html')))
+const isNavigationReq = (req) => (
+  req.mode === 'navigate' ||
+  (req.method === 'GET' && (req.headers.get('accept') || '').includes('text/html'))
+)
 
 // The Util Function to detect if a req is end with extension
 // Accordin to Fetch API spec <https://fetch.spec.whatwg.org/#concept-request-destination>
@@ -61,7 +72,7 @@ const shouldRedirect = (req) => (isNavigationReq(req) && new URL(req.url).pathna
 // `${url}/` would mis-add "/" in the end of query, so we use URL object.
 // P.P.S. Always trust url.pathname instead of the whole url string.
 const getRedirectUrl = (req) => {
-  url = new URL(req.url)
+  const url = new URL(req.url)
   url.pathname += "/"
   return url.href
 }
@@ -123,9 +134,9 @@ self.addEventListener('fetch', event => {
     // Keep search index fresh so new posts are immediately searchable.
     if (requestUrl.pathname.endsWith('/search.json')) {
       event.respondWith(
-        fetch(getFixedUrl(event.request), {cache: "no-store"})
+        fetch(getFixedUrl(event.request, true), {cache: "no-store"})
           .then(response => {
-            if (response && response.ok) {
+            if (shouldCacheResponse(event.request, response)) {
               const copy = response.clone();
               caches.open(RUNTIME).then(cache => cache.put(event.request, copy));
             }
@@ -148,10 +159,12 @@ self.addEventListener('fetch', event => {
     // visit - i.e. different browsers could run different (older) versions of a page.
     if (isNavigationReq(event.request)) {
       event.respondWith(
-        fetch(getFixedUrl(event.request), {cache: "no-store"})
+        fetch(getFixedUrl(event.request, true), {cache: "no-store"})
           .then(response => {
-            const copy = response.clone();
-            caches.open(RUNTIME).then(cache => cache.put(event.request, copy));
+            if (shouldCacheResponse(event.request, response)) {
+              const copy = response.clone();
+              caches.open(RUNTIME).then(cache => cache.put(event.request, copy));
+            }
             return response;
           })
           .catch(_ => caches.match(event.request).then(cached => cached || caches.match('offline.html')))
@@ -159,28 +172,39 @@ self.addEventListener('fetch', event => {
       return;
     }
 
-    // Stale-while-revalidate 
-    // similar to HTTP's stale-while-revalidate: https://www.mnot.net/blog/2007/12/12/stale
-    // Upgrade from Jake's to Surma's: https://gist.github.com/surma/eb441223daaedf880801ad80006389f1
+    const fixedUrl = getFixedUrl(event.request, false);
+
+    // Versioned static assets (?v=...): cache-first (busting is handled by asset_version).
+    if (requestUrl.searchParams.has('v')) {
+      event.respondWith(
+        caches.match(event.request).then(cached => {
+          if (cached) return cached;
+          return fetch(fixedUrl).then(response => {
+            if (shouldCacheResponse(event.request, response)) {
+              const copy = response.clone();
+              caches.open(RUNTIME).then(cache => cache.put(event.request, copy));
+            }
+            return response;
+          });
+        }).catch(_ => caches.match('offline.html'))
+      );
+      return;
+    }
+
+    // Other static assets: stale-while-revalidate without cache-bust query strings.
     const cached = caches.match(event.request);
-    const fixedUrl = getFixedUrl(event.request);
-    const fetched = fetch(fixedUrl, {cache: "no-store"});
+    const fetched = fetch(fixedUrl);
     const fetchedCopy = fetched.then(resp => resp.clone());
 
-    // Call respondWith() with whatever we get first.
-    // If the fetch fails (e.g disconnected), wait for the cache.
-    // If there’s nothing in cache, wait for the fetch. 
-    // If neither yields a response, return offline pages.
     event.respondWith(
       Promise.race([fetched.catch(_ => cached), cached])
         .then(resp => resp || fetched)
         .catch(_ => caches.match('offline.html'))
     );
 
-    // Update the cache with the version we fetched (only for ok status)
     event.waitUntil(
       Promise.all([fetchedCopy, caches.open(RUNTIME)])
-        .then(([response, cache]) => response.ok && cache.put(event.request, response))
+        .then(([response, cache]) => shouldCacheResponse(event.request, response) && cache.put(event.request, response))
         .catch(_ => {/* eat any errors */})
     );
   }

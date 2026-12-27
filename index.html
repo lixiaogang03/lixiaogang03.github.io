@@ -24,6 +24,8 @@ subtitle: "嵌入式系统（Android / Linux / BSP）· 机器人与端侧 AI �
         <!-- 左侧: 精选置顶 + 最新技术文章 -->
         <div class="col-lg-8 col-md-8">
             {% assign featured_posts = site.posts | where: "featured", true %}
+            {% assign pinned_posts = featured_posts | where: "home_pin", true %}
+            {% if pinned_posts.size == 0 %}{% assign pinned_posts = featured_posts %}{% endif %}
             {% if featured_posts.size > 0 %}
             <section class="home-featured-section">
                 <div class="home-section-header">
@@ -33,7 +35,7 @@ subtitle: "嵌入式系统（Android / Linux / BSP）· 机器人与端侧 AI �
                     <a class="home-section-more" href="{{ site.baseurl }}/featured/">全部 {{ featured_posts.size }} 篇精选 <i class="fa fa-angle-right"></i></a>
                 </div>
                 <div class="home-featured-grid">
-                    {% for post in featured_posts limit: 4 %}
+                    {% for post in pinned_posts limit: 4 %}
                     <a class="home-featured-card" href="{{ post.url | prepend: site.baseurl }}">
                         <div class="home-featured-title">{{ post.title }}</div>
                         {% assign f_summary = post.featured_reason | default: post.description | default: post.subtitle %}

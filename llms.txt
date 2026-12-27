@@ -8,7 +8,7 @@ permalink: /llms.txt
 
 ## 核心入口
 
-- [首页]({{ site.url }}{{ site.baseurl }}/)：最新 20 篇文章与年份导航
+- [首页]({{ site.url }}{{ site.baseurl }}/)：精选代表作置顶与最新 12 篇技术文章
 - [精选代表作]({{ site.url }}{{ site.baseurl }}/featured/)：经过真机验证的源码分析、排错与工程实践文章
 - [技术系列]({{ site.url }}{{ site.baseurl }}/series/)：按专题整理的体系化阅读路径
 - [全部归档]({{ site.url }}{{ site.baseurl }}/archive/)：按年月归档的全部 {{ site.posts | size }} 篇文章
@@ -24,5 +24,5 @@ permalink: /llms.txt
 - [{{ post.title }}]({{ site.url }}{{ site.baseurl }}{{ post.url }}) ({{ post.date | date: "%Y-%m-%d" }}){% if summary and summary != "" %}：{{ summary | strip_newlines }}{% endif %}{% endfor %}
 
 ## 近期更新（最新 20 篇）
-{% for post in site.posts limit: 20 %}
-- [{{ post.title }}]({{ site.url }}{{ site.baseurl }}{{ post.url }}) ({{ post.date | date: "%Y-%m-%d" }}){% if post.tags.size > 0 %} [{{ post.tags | join: ", " }}]{% endif %}{% endfor %}
+{% assign llms_count = 0 %}{% for post in site.posts %}{% if llms_count < 20 %}{% assign skip_llms = false %}{% if post.hidden_from_home == true or post.type == "note" %}{% assign skip_llms = true %}{% elsif post.tags contains "随笔" or post.tags contains "游记" %}{% assign skip_llms = true %}{% endif %}{% unless skip_llms %}{% assign llms_count = llms_count | plus: 1 %}
+- [{{ post.title }}]({{ site.url }}{{ site.baseurl }}{{ post.url }}) ({{ post.date | date: "%Y-%m-%d" }}){% if post.tags.size > 0 %} [{{ post.tags | join: ", " }}]{% endif %}{% endunless %}{% endif %}{% endfor %}

@@ -37,7 +37,7 @@
                 searchInput: searchInput,
                 resultsContainer: resultsContainer,
                 json: CONFIG.baseurl + '/search.json?v=' + CONFIG.version,
-                searchResultTemplate: '<div class="search-result"><a href="{url}"><div class="search-result-title">{title}</div><div class="search-result-date"><i class="fa fa-calendar"></i> {date}</div><div class="search-result-tags"><i class="fa fa-tags"></i> {tags}</div></a></div>',
+                searchResultTemplate: '<div class="search-result"><a href="{url}"><div class="search-result-title">{title}</div><div class="search-result-content">{description}</div><div class="search-result-date"><i class="fa fa-calendar"></i> {date}</div><div class="search-result-tags"><i class="fa fa-tags"></i> {tags}</div></a></div>',
                 noResultsText: '<div class="search-no-results"><i class="fa fa-search"></i><p>没有找到相关文章</p><p>试试其他关键词吧</p></div>',
                 limit: 100,
                 fuzzy: false,
@@ -484,24 +484,6 @@
             }
         }
 
-        // 双击点赞（额外的交互方式）
-        var postContainer = document.querySelector('.post-container');
-        if (postContainer) {
-            var lastTap = 0;
-            postContainer.addEventListener('dblclick', function (e) {
-                var currentTime = new Date().getTime();
-                var tapLength = currentTime - lastTap;
-
-                if (tapLength < 500 && tapLength > 0) {
-                    e.preventDefault();
-                    if (localStorage.getItem(likeKey) !== 'true') {
-                        likeButton.click();
-                    }
-                }
-                lastTap = currentTime;
-            });
-        }
-
         // 初始化
         initLikeStatus();
     });
@@ -525,7 +507,8 @@
                 }
 
                 // 更新进度环（可选）
-                var scrollPercentage = (window.pageYOffset / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+                var scrollable = document.documentElement.scrollHeight - window.innerHeight;
+                var scrollPercentage = scrollable > 0 ? (window.pageYOffset / scrollable) * 100 : 0;
                 backToTopBtn.style.setProperty('--scroll-percentage', scrollPercentage + '%');
             }, 100);
         });

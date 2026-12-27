@@ -68,7 +68,7 @@ tags:
 
 ## lmkd
 
-![lmk_arch](/images/lmk/lmk_arch.png)
+![lmk_arch](/images/performance/lmk/lmk_arch.png)
 
 ## Binder
 

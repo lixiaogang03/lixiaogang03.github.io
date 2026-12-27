@@ -11,6 +11,8 @@ series: android-framework
 featured: true
 type: source-analysis
 featured_reason: "bugreport 抓取与日志解读，问题定位利器"
+applies_to: "Android / adb bugreport & dumpstate"
+last_verified: 2020-12-13
 tags:
     - Android
 ---

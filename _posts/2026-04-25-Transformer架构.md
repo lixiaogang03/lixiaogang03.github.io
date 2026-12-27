@@ -11,6 +11,8 @@ series: ai-practice
 featured: true
 type: ai-practice
 featured_reason: "Transformer 架构深度笔记"
+applies_to: "深度学习 / Transformer 架构"
+last_verified: 2026-04-25
 tags:
     - AI
 ---

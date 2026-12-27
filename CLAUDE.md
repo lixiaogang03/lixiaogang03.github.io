@@ -67,7 +67,7 @@ The site automatically deploys to GitHub Pages when pushing to the `master` bran
   - `blog-features.js`: Hand-maintained feature bundle (search overlay, code-block copy button, like button, back-to-top); reads `window.__BLOG__` (baseurl/version) injected by `footer.html`
 
 ### Key Features
-- **Home / Archive**: Homepage shows a 4-card pinned featured section (`featured: true`) followed by the latest 12 technical posts (automatically filtering out `hidden_from_home: true`, `type: note`, and `随笔`/`游记` tags); the full year/month directory lives at `archive/index.html` (`/archive/`). Keep heavy archive markup out of `index.html`
+- **Home / Archive**: Homepage shows a 4-card pinned featured section (`home_pin: true`, falling back to `featured: true`) followed by the latest 12 technical posts (automatically filtering out `hidden_from_home: true`, `type: note`, and `随笔`/`游记` tags); the full year/month directory lives at `archive/index.html` (`/archive/`). Keep heavy archive markup out of `index.html`
 - **Series**: `_data/series.yml` defines series (`title` + `intro`); posts join a series with `series: <key>` in front matter. `/series/` lists all series, and posts show a series nav with prev/next (`_includes/series-nav.html`)
 - **Featured**: `/featured/` groups posts with `featured: true` by `type` (`source-analysis|troubleshooting|project|ai-practice|tutorial|other`); optional `featured_reason` is shown under the title
 - **Giscus Comments**: GitHub Discussions-based comments (configured under `giscus:` in `_config.yml`)
@@ -78,7 +78,7 @@ The site automatically deploys to GitHub Pages when pushing to the `master` bran
 - **Code Blocks**: Language label + copy button enhancement; blocks over 60 lines (long logs/configs) are collapsed by default with an expand toggle in `js/blog-features.js` / `css/blog-features.css`
 - **Back to Top**: Floating button with scroll progress ring
 - **SEO / GEO**: Open Graph/Twitter Card meta in `_includes/head.html`, single JSON-LD `BlogPosting` block in `_layouts/post.html`, `sitemap.xml`, `robots.txt`, and dynamic `llms.txt` (`/llms.txt`) for AI search/agents
-- **PWA Support**: Progressive web app with service worker (`sw.js`)
+- **PWA Support**: Progressive web app with service worker (`sw.js`); versioned static assets (`?v=`) are cache-first, and responses >1MB or `.gif`/`.mp4`/`.webm`/`.pdf` are skipped from runtime cache
 
 ## Working with Content
 
@@ -96,6 +96,7 @@ header-img: img/post-bg-image.jpg
 catalog: true
 series: android-framework   # optional: key defined in _data/series.yml
 featured: true              # optional: show on /featured/
+home_pin: true              # optional (with featured): pin into the 4-card homepage featured grid
 type: tutorial              # optional: source-analysis|troubleshooting|project|ai-practice|tutorial|note|other
 featured_reason: "一句话推荐理由"   # optional (with featured)
 applies_to: "RK3588 / Kernel 5.10" # optional: shown as top version/hardware banner in post.html
@@ -124,7 +125,7 @@ Edit the navigation bar in `_includes/nav.html`. The footer links are in `_inclu
 - **Comments**: Giscus comments are tied to GitHub Discussions in this repository
 - **MathJax**: Disabled site-wide (`mathjax: false`); enable per post with `mathjax: true`
 - **Analytics**: GA4 only; set `ga_measurement_id` in `_config.yml` (empty by default, script not loaded)
-- **No Pagination**: jekyll-paginate is not enabled (it would generate duplicate `/page2..N/`); the homepage shows the latest 20 posts and links to `/archive/`
+- **No Pagination**: jekyll-paginate is not enabled (it would generate duplicate `/page2..N/`); the homepage shows pinned featured posts plus the latest 12 technical posts and links to `/archive/`
 - **Markdown Engine**: Uses kramdown with GFM (GitHub Flavored Markdown)
 - **Syntax Highlighting**: Uses rouge highlighter
 
@@ -142,7 +143,6 @@ Edit the navigation bar in `_includes/nav.html`. The footer links are in `_inclu
 ## Important Files to Preserve
 
 - `_config.yml`: Core site configuration
-- `CNAME`: Custom domain configuration for GitHub Pages (bare domain, no scheme)
 - `sw.js`: Service worker for PWA functionality
 - `search.json`: Search index template (title/url/date/tags/description/series)
 - `_data/series.yml`: Series definitions (title/intro) used by `/series/` and the in-post series nav

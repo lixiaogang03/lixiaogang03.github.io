@@ -11,6 +11,8 @@ series: android-framework
 featured: true
 type: source-analysis
 featured_reason: "Android StateMachine 状态机原理，Activity 与 WMS 的基础"
+applies_to: "Android 7.1.2 (AOSP frameworks/base)"
+last_verified: 2019-08-28
 tags:
     - Android
 ---
