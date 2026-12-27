@@ -22,7 +22,7 @@ layout: default
     }
     {% endif %}
 </style>
-<header class="intro-header" >
+<header class="intro-header{% if page.header-mask %} has-custom-mask{% endif %}" >
     <div class="header-mask"></div>
     <div class="container">
         <div class="row">
@@ -30,7 +30,7 @@ layout: default
                 <div class="post-heading">
                     <div class="tags">
                         {% for tag in page.tags %}
-                        <a class="tag" href="{{ site.baseurl }}/tags/#{{ tag }}" title="{{ tag }}">{{ tag }}</a>
+                        <a class="tag" href="{{ site.baseurl }}/tags/#tag-{{ tag }}" title="{{ tag }}">{{ tag }}</a>
                         {% endfor %}
                     </div>
                     <h1>{{ page.title }}</h1>
@@ -189,14 +189,6 @@ layout: default
                 </div>
             </div>
         {% endif %}
-
-    <!-- Sidebar Container -->
-            <div class="
-                col-lg-9 col-lg-offset-1
-                col-md-10 col-md-offset-1
-                sidebar-container">
-
-            </div>
         </div>
     </div>
 </article>

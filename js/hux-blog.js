@@ -27,9 +27,8 @@
 //  $("img").addClass("img-responsive");
 // });
 
-// responsive tables
+// responsive tables (scrolling wrapper is handled by blog-features.js)
 $(document).ready(function() {
-    $("table").wrap("<div class='table-responsive'></div>");
     $("table").addClass("table");
 });
 

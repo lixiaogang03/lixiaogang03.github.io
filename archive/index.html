@@ -130,11 +130,24 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // 滚动高亮当前月份: 缓存 offsetTop, 避免滚动时反复触发布局计算
     const months = Array.prototype.slice.call(document.querySelectorAll('.archive-month'));
+    const navScrollBox = document.querySelector('.month-navigation');
     let isScrolling = false;
     let scrollTicking = false;
 
     function updateOffsets() {
         months.forEach(function(m) { m.dataset.offsetTop = m.offsetTop; });
+    }
+
+    function keepActiveVisible(activeLink) {
+        if (!navScrollBox || !activeLink) return;
+        if (navScrollBox.scrollHeight <= navScrollBox.clientHeight) return;
+        const boxRect = navScrollBox.getBoundingClientRect();
+        const linkRect = activeLink.getBoundingClientRect();
+        if (linkRect.top < boxRect.top) {
+            navScrollBox.scrollTop -= (boxRect.top - linkRect.top + 12);
+        } else if (linkRect.bottom > boxRect.bottom) {
+            navScrollBox.scrollTop += (linkRect.bottom - boxRect.bottom + 12);
+        }
     }
 
     function highlight() {
@@ -144,7 +157,13 @@ document.addEventListener('DOMContentLoaded', function() {
             const monthBottom = monthTop + months[i].offsetHeight;
             if (scrollPosition >= monthTop && scrollPosition < monthBottom) {
                 const href = '#' + months[i].id;
-                monthLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === href));
+                let activeLink = null;
+                monthLinks.forEach(link => {
+                    const isActive = link.getAttribute('href') === href;
+                    link.classList.toggle('active', isActive);
+                    if (isActive) activeLink = link;
+                });
+                keepActiveVisible(activeLink);
                 break;
             }
         }

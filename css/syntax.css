@@ -2,17 +2,17 @@
 /* Original from http://stackoverflow.com/a/23393920 */
 
 .highlight pre code * {
-  white-space: pre-wrap;    // 允许子元素自动换行
+  white-space: pre-wrap;    /* 允许子元素自动换行 */
 }
 
 .highlight pre {
-  overflow-x: auto;       // 保留横向滚动作为备选
+  overflow-x: auto;       /* 保留横向滚动作为备选 */
 }
 
 .highlight pre code {
-  white-space: pre-wrap;       // 允许代码自动换行
-  word-wrap: break-word;       // 允许单词内换行
-  word-break: break-word;      // 确保长单词也能换行
+  white-space: pre-wrap;       /* 允许代码自动换行 */
+  word-wrap: break-word;       /* 允许单词内换行 */
+  word-break: break-word;      /* 确保长单词也能换行 */
 }
 
 

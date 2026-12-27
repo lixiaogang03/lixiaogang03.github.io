@@ -63,7 +63,7 @@ header-img: "img/tag-bg.jpg"
                     </div>
                     <div class="stats-content">
                         {% if site.posts.size > 0 %}
-                        <div class="stats-number">{{ site.posts.first.date | date: "%m-%d" }}</div>
+                        <div class="stats-number">{{ site.posts.first.date | date: "%Y-%m-%d" }}</div>
                         <div class="stats-label">最近更新</div>
                         {% endif %}
                     </div>
@@ -114,14 +114,17 @@ header-img: "img/tag-bg.jpg"
                     <i class="fa fa-fire"></i> 热门标签 TOP 10
                 </h2>
                 <div class="tag-stats">
-                    {% assign sorted_tags = site.tags | sort %}
-                    {% for tag in sorted_tags limit:10 %}
+                    {% capture tag_sort_str %}{% for tag in site.tags %}{{ tag[1].size | plus: 100000 }}::{{ tag[0] }}{% unless forloop.last %}||{% endunless %}{% endfor %}{% endcapture %}
+                    {% assign top_tags = tag_sort_str | split: "||" | sort | reverse %}
+                    {% for item in top_tags limit:10 %}
+                    {% assign tag_name = item | split: "::" | last %}
+                    {% assign tag_posts = site.tags[tag_name] %}
                     <div class="tag-stat-item">
-                        <a href="{{ site.baseurl }}/tags/#tag-{{ tag[0] }}" class="tag-stat-link">
+                        <a href="{{ site.baseurl }}/tags/#tag-{{ tag_name }}" class="tag-stat-link">
                             <div class="tag-stat-name">
-                                <i class="fa fa-tag"></i> {{ tag[0] }}
+                                <i class="fa fa-tag"></i> {{ tag_name }}
                             </div>
-                            <div class="tag-stat-count">{{ tag[1].size }}</div>
+                            <div class="tag-stat-count">{{ tag_posts.size }}</div>
                         </a>
                     </div>
                     {% endfor %}
@@ -277,6 +280,10 @@ header-img: "img/tag-bg.jpg"
     font-weight: bold;
     color: #333;
     line-height: 1;
+}
+
+.stats-card-4 .stats-number {
+    font-size: 26px;
 }
 
 .stats-label {

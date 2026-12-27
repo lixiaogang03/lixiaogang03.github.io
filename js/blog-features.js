@@ -494,24 +494,29 @@
 
         if (!backToTopBtn) return;
 
-        // 监听滚动事件
-        var scrollTimeout;
-        window.addEventListener('scroll', function () {
-            // 防抖优化
-            clearTimeout(scrollTimeout);
-            scrollTimeout = setTimeout(function () {
-                if (window.pageYOffset > 300) {
-                    backToTopBtn.classList.add('show');
-                } else {
-                    backToTopBtn.classList.remove('show');
-                }
+        // 监听滚动事件（rAF 节流，让进度环随滚动平滑刷新）
+        var scrollTicking = false;
+        function updateBackToTop() {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
 
-                // 更新进度环（可选）
-                var scrollable = document.documentElement.scrollHeight - window.innerHeight;
-                var scrollPercentage = scrollable > 0 ? (window.pageYOffset / scrollable) * 100 : 0;
-                backToTopBtn.style.setProperty('--scroll-percentage', scrollPercentage + '%');
-            }, 100);
-        });
+            // 更新进度环
+            var scrollable = document.documentElement.scrollHeight - window.innerHeight;
+            var scrollPercentage = scrollable > 0 ? Math.min(100, Math.max(0, (window.pageYOffset / scrollable) * 100)) : 0;
+            backToTopBtn.style.setProperty('--scroll-percentage', scrollPercentage + '%');
+        }
+        window.addEventListener('scroll', function () {
+            if (scrollTicking) return;
+            scrollTicking = true;
+            window.requestAnimationFrame(function () {
+                scrollTicking = false;
+                updateBackToTop();
+            });
+        }, { passive: true });
+        updateBackToTop();
 
         // 点击返回顶部
         backToTopBtn.addEventListener('click', function () {
@@ -570,7 +575,8 @@
 
         // 2. wrap tables so wide tables scroll horizontally
         Array.prototype.forEach.call(container.querySelectorAll('table'), function (table) {
-            if (table.parentNode.classList && table.parentNode.classList.contains('table-scroll')) return;
+            table.classList.add('table');
+            if (table.parentNode.classList && (table.parentNode.classList.contains('table-scroll') || table.parentNode.classList.contains('table-responsive'))) return;
             var wrap = document.createElement('div');
             wrap.className = 'table-scroll';
             table.parentNode.insertBefore(wrap, table);

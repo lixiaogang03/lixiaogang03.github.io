@@ -33,6 +33,16 @@ header-img: "img/post-bg-rwd.jpg"
             <i class="fa fa-code"></i> 技术方向
         </h3>
         <div class="direction-grid">
+            {% assign linux_hw_count = 0 %}
+            {% assign bsp_count = 0 %}
+            {% for post in site.posts %}
+                {% if post.tags contains "Linux" or post.tags contains "驱动" or post.tags contains "硬件" %}
+                    {% assign linux_hw_count = linux_hw_count | plus: 1 %}
+                {% endif %}
+                {% if post.tags contains "Rockchip" or post.tags contains "Allwinner" %}
+                    {% assign bsp_count = bsp_count | plus: 1 %}
+                {% endif %}
+            {% endfor %}
             <!-- TODO(站长): 修改每个方向的一两行说明; 标签名需与文章 tags 一致 -->
             <div class="direction-card">
                 <h4>Android 系统 / Framework</h4>
@@ -42,12 +52,12 @@ header-img: "img/post-bg-rwd.jpg"
             <div class="direction-card">
                 <h4>Linux / 驱动 / 硬件</h4>
                 <p>内核、驱动开发与硬件调试。</p>
-                <div class="direction-meta">{{ site.tags["Linux"] | size }} + {{ site.tags["驱动"] | size }} + {{ site.tags["硬件"] | size }} 篇 · <a href="{{ site.baseurl }}/series/#linux-driver">系列</a></div>
+                <div class="direction-meta">{{ linux_hw_count }} 篇 · <a href="{{ site.baseurl }}/series/#linux-driver">系列</a></div>
             </div>
             <div class="direction-card">
                 <h4>Rockchip / Allwinner BSP</h4>
                 <p>平台适配、固件制作与系统定制。</p>
-                <div class="direction-meta">{{ site.tags["Rockchip"] | size }} + {{ site.tags["Allwinner"] | size }} 篇 · <a href="{{ site.baseurl }}/series/#rockchip-bsp">系列</a></div>
+                <div class="direction-meta">{{ bsp_count }} 篇 · <a href="{{ site.baseurl }}/series/#rockchip-bsp">系列</a></div>
             </div>
             <div class="direction-card">
                 <h4>ROS2 / 机器人</h4>
@@ -203,7 +213,6 @@ header-img: "img/post-bg-rwd.jpg"
 
 <style>
 .about-container {
-    max-width: 900px;
     margin: 0 auto;
 }
 

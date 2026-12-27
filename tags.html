@@ -109,6 +109,10 @@ header-img: "img/tag-bg.jpg"
 </div>
 
 <style>
+.one-tag-list {
+    scroll-margin-top: 80px;
+}
+
 .tag-post:hover {
     border-left-color: #0085a1;
     transition: border-color 0.3s;
@@ -189,7 +193,7 @@ document.addEventListener('DOMContentLoaded', function() {
         link.addEventListener('click', function(e) {
             e.preventDefault();
             const targetId = this.getAttribute('href');
-            const targetElement = document.querySelector(targetId);
+            const targetElement = targetId && targetId.charAt(0) === '#' ? document.getElementById(targetId.slice(1)) : null;
 
             if (targetElement) {
                 // 移除所有活动状态
@@ -249,5 +253,25 @@ document.addEventListener('DOMContentLoaded', function() {
             setTimeout(() => { isScrolling = false; }, 1000);
         });
     });
+
+    // 首次带 hash 进入（兼容中文标签 percent-encoding）
+    if (window.location.hash && window.location.hash.length > 1) {
+        let rawId = window.location.hash.slice(1);
+        try {
+            rawId = decodeURIComponent(rawId);
+        } catch (e) {
+            // 保留原始 hash
+        }
+        const initialTarget = document.getElementById(rawId);
+        if (initialTarget) {
+            isScrolling = true;
+            const offsetTop = initialTarget.offsetTop - 80;
+            window.scrollTo({ top: offsetTop, behavior: 'auto' });
+            document.querySelectorAll('.tag-nav-link').forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + rawId);
+            });
+            setTimeout(() => { isScrolling = false; }, 300);
+        }
+    }
 });
 </script>

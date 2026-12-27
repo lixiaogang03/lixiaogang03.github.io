@@ -538,9 +538,11 @@
     right: 40px;
     width: 50px;
     height: 50px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: 3px solid transparent;
+    background:
+        linear-gradient(135deg, #667eea 0%, #764ba2 100%) padding-box,
+        conic-gradient(#0085a1 var(--scroll-percentage, 0%), rgba(0, 133, 161, 0.22) 0) border-box;
     color: white;
-    border: none;
     border-radius: 50%;
     cursor: pointer;
     display: none;
@@ -575,25 +577,6 @@
         opacity: 1;
         transform: translateY(0);
     }
-}
-
-/* 滚动进度环 */
-.back-to-top-btn::before {
-    content: '';
-    position: absolute;
-    top: -4px;
-    left: -4px;
-    right: -4px;
-    bottom: -4px;
-    border-radius: 50%;
-    border: 3px solid transparent;
-    border-top-color: #fff;
-    opacity: 0.3;
-    transition: transform 0.3s ease;
-}
-
-.back-to-top-btn:hover::before {
-    transform: rotate(180deg);
 }
 
 /* 移动端适配 */
@@ -679,7 +662,23 @@
 .archive-year-header { border-bottom: 2px solid #0085a1; padding-bottom: 10px; margin-bottom: 20px; color: #0085a1; }
 .archive-year-count { font-size: 16px; color: #999; }
 .archive-month-header { color: #0085a1; margin-top: 25px; margin-bottom: 15px; }
-.month-navigation-wrap { position: sticky; top: 80px; }
+.month-navigation-wrap {
+    position: sticky;
+    top: 80px;
+    max-height: calc(100vh - 100px);
+    display: flex;
+    flex-direction: column;
+}
+.month-navigation {
+    overflow-y: auto;
+    flex: 1;
+    padding-right: 6px;
+}
+.month-navigation::-webkit-scrollbar { width: 6px; }
+.month-navigation::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 3px; }
+.month-navigation::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 3px; }
+.month-navigation::-webkit-scrollbar-thumb:hover { background: #999; }
+.archive-year, .archive-month, .series-section { scroll-margin-top: 80px; }
 .year-nav { margin-bottom: 15px; }
 .year-nav-title { color: #0085a1; margin-bottom: 10px; font-weight: bold; }
 .year-nav-title a { color: inherit; }
@@ -695,7 +694,7 @@
 .series-subtitle { color: #888; font-size: 13px; }
 
 @media (max-width: 991px) {
-    .home-sidebar, .month-navigation-wrap { position: relative; top: 0; margin-top: 30px; }
+    .home-sidebar, .month-navigation-wrap { position: relative; top: 0; margin-top: 30px; max-height: none; }
 }
 @media (max-width: 768px) {
     .post-card { padding: 20px; }
@@ -755,4 +754,24 @@
 .home-featured-meta { display: flex; justify-content: space-between; font-size: 12px; color: #888; }
 @media (max-width: 768px) {
     .home-featured-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== Hero 头图默认暗色遮罩（保证白字对比度） ===== */
+header.intro-header {
+    position: relative;
+}
+header.intro-header:not(.has-custom-mask)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0.58) 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+header.intro-header > .container {
+    position: relative;
+    z-index: 1;
+}
+.page-fullscreen footer {
+    z-index: 2;
 }
